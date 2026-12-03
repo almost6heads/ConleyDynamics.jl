@@ -69,9 +69,8 @@ block's conservative-splittability is tested via `connected_split_deltas`
 `AP^d(X)`); see `is_top_layer`.
 
 Returns `Dict{Vector{Int},Vector{Int}}`, in the same shape as
-`stratum_partition`, but every value is filtered down to just the indices
-in the top layer of that stratum (a subset of `stratum_partition(lc,
-ap)[M]`).
+`stratum_partition`, but every value is filtered down to just the indices in
+the top layer of that stratum (a subset of `stratum_partition(lc, ap)[M]`).
 
 A block's rigidity is memoized across the whole call (many partitions,
 possibly across different strata, reuse identical blocks), so each

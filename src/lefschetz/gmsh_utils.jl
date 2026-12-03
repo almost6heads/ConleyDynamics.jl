@@ -12,16 +12,15 @@ The complex is over the rationals if `p=0`, and over `GF(p)` if `p>0`.
 The function reads the mesh elements of dimension `dim` from the current
 model, which has to be meshed already, for example by calling
 `gmsh.model.mesh.generate(3)`. For `dim=3`, these are the tetrahedra, and
-the result is a tetrahedral mesh. For `dim=2`, the triangles are used,
-which gives a surface complex embedded in three dimensions, and for
-`dim=1`, the edges are used, which gives a graph. All faces of
-these elements are added automatically. Since `Gmsh` only stores the
-triangles on the surfaces and the edges on the curves of the model, and
-not the interior faces of the tetrahedra, `dim=2` gives only the
-triangles on the surfaces of the model, and `dim=1` only the edges on
-its curves. If `physical=(pdim, ptag)` is
-given, only the elements of the physical group with dimension `pdim` and
-tag `ptag` are used, and `pdim` has to equal `dim`.
+the result is a tetrahedral mesh. For `dim=2`, the triangles are used, which
+gives a surface complex embedded in three dimensions, and for `dim=1`, the
+edges are used, which gives a graph. All faces of these elements are added
+automatically. Since `Gmsh` only stores the triangles on the surfaces and
+the edges on the curves of the model, and not the interior faces of the
+tetrahedra, `dim=2` gives only the triangles on the surfaces of the model,
+and `dim=1` only the edges on its curves. If `physical=(pdim, ptag)` is
+given, only the elements of the physical group with dimension `pdim` and tag
+`ptag` are used, and `pdim` has to equal `dim`.
 
 Only linear simplices are supported, i.e., edges, triangles, and
 tetrahedra whose nodes are their vertices. If the elements of dimension
@@ -35,14 +34,13 @@ converted with `dim=1`. Nodes which do not belong to
 any of the used elements are dropped. Vertex labels are zero-padded
 decimal strings as in `tetmesh_to_euclidean`.
 
-If two distinct nodes of the used elements have the same coordinates,
-a warning is printed. This usually means that touching or intersecting
-entities were meshed separately, without `gmsh_common_refinement` or
-a `gmsh.model.occ.fragment` operation, so that the complex is not
-connected across them. A warning
-is also printed if some of the used entities of dimension `dim`, i.e.,
-surfaces for `dim=2` and volumes for `dim=3`, contain no mesh
-elements. This happens if the meshing failed for them, so that the
+If two distinct nodes of the used elements have the same coordinates, a
+warning is printed. This usually means that touching or intersecting
+entities were meshed separately, without `gmsh_common_refinement` or a
+`gmsh.model.occ.fragment` operation, so that the complex is not connected
+across them. A warning is also printed if some of the used entities of
+dimension `dim`, i.e., surfaces for `dim=2` and volumes for `dim=3`, contain
+no mesh elements. This happens if the meshing failed for them, so that the
 complex has holes there.
 
 The function only reads the current model. It neither initializes nor

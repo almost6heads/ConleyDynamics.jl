@@ -15,15 +15,16 @@ The vector `cubes` contains a list of all the highest-dimensional cubes
 necessary to define the cubical complex. Every cube is represented as a
 string as follows:
 
-* d integers, which correspond to the coordinates of a point in d-dimensional Euclidean space
+* d integers, which correspond to the coordinates of a point in
+  d-dimensional Euclidean space
 * a point `.`
 * d integers 0 or 1, which give the interval length in the respective dimension
 
-The first d integers all have to occupy the same number of characters. In addition,
-if the occupied space is L characters for each coordinate, the coordinates only
-can take values from 0 to 10^L - 2. This is due to the fact that the boundary
-operator will add one to certain coordinates, and they still need to be
-representable withing the same L digits.
+The first d integers all have to occupy the same number of characters. In
+addition, if the occupied space is L characters for each coordinate, the
+coordinates only can take values from 0 to 10^L - 2. This is due to the fact
+that the boundary operator will add one to certain coordinates, and they
+still need to be representable withing the same L digits.
 
 For example, the string `030600.101` corresponds to the point `(3,6,0)` in
 three dimensions. The dimensions are 1, 0, and 1, and therefore this string

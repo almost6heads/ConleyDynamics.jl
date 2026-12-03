@@ -6,8 +6,9 @@ export extract_multivectors
 
 Extract all multivectors containing a provided selection of cells.
 
-The function returns all multivectors which contain at least one of the cells
-in the input vector `scells`. The return argument has type `Vector{Vector{Int}}`.
+The function returns all multivectors which contain at least one of the
+cells in the input vector `scells`. The return argument has type
+`Vector{Vector{Int}}`.
 """
 function extract_multivectors(lc::AbstractComplex, mvf::Vector{Vector{Int}},
                               scells::Vector{Int})
@@ -47,8 +48,9 @@ end
 
 Extract all multivectors containing a provided selection of cells.
 
-The function returns all multivectors which contain at least one of the cells
-in the input vector `scells`. The return argument has type `Vector{Vector{String}}`.
+The function returns all multivectors which contain at least one of the
+cells in the input vector `scells`. The return argument has type
+`Vector{Vector{String}}`.
 """
 function extract_multivectors(lc::AbstractComplex, mvf::Vector{Vector{String}},
                               scells::Vector{String})

@@ -5,12 +5,13 @@ export lefschetz_reduction
 
 Apply a sequence of elementary reductions to a Lefschetz complex.
 
-The reduction pairs have to be specified in the argument `redpairs`. Each entry
-has to be a vector of length two which contains an elementary reduction pair
-in index form. In particular, the dimensions of the two cells in the pair have
-to differ by one, and once the pair is reached in the reduction sequence, one cell
-has to be a face of the other. The function returns a new Lefschetz complex, where
-all cells in `redpairs` have been removed.
+The reduction pairs have to be specified in the argument `redpairs`. Each
+entry has to be a vector of length two which contains an elementary
+reduction pair in index form. In particular, the dimensions of the two cells
+in the pair have to differ by one, and once the pair is reached in the
+reduction sequence, one cell has to be a face of the other. The function
+returns a new Lefschetz complex, where all cells in `redpairs` have been
+removed.
 """
 function lefschetz_reduction(lc::AbstractComplex, redpairs::Vector{Vector{Int}})
     #
@@ -98,12 +99,13 @@ end
 
 Apply a sequence of elementary reductions to a Lefschetz complex.
 
-The reduction pairs have to be specified in the argument `redpairs`. Each entry
-has to be a vector of length two which contains an elementary reduction pair
-in label form. In particular, the dimensions of the two cells in the pair have
-to differ by one, and once the pair is reached in the reduction sequence, one cell
-has to be a face of the other. The function returns a new Lefschetz complex, where
-all cells in `redpairs` have been removed.
+The reduction pairs have to be specified in the argument `redpairs`. Each
+entry has to be a vector of length two which contains an elementary
+reduction pair in label form. In particular, the dimensions of the two cells
+in the pair have to differ by one, and once the pair is reached in the
+reduction sequence, one cell has to be a face of the other. The function
+returns a new Lefschetz complex, where all cells in `redpairs` have been
+removed.
 """
 function lefschetz_reduction(lc::AbstractComplex, redpairs::Vector{Vector{String}})
     #
@@ -124,8 +126,9 @@ end
 
 Apply a single elementary reduction to a Lefschetz complex.
 
-This method expects that the two cells `r1` and `r2` which form the reduction
-pair are given in index form. The function returns the reduced Lefschetz complex.
+This method expects that the two cells `r1` and `r2` which form the
+reduction pair are given in index form. The function returns the reduced
+Lefschetz complex.
 """
 lefschetz_reduction(lc::AbstractComplex, r1::Int, r2::Int) = lefschetz_reduction(lc,[[r1,r2]])
 
@@ -134,8 +137,9 @@ lefschetz_reduction(lc::AbstractComplex, r1::Int, r2::Int) = lefschetz_reduction
 
 Apply a single elementary reduction to a Lefschetz complex.
 
-This method expects that the two cells `r1` and `r2` which form the reduction
-pair are given in label form. The function returns the reduced Lefschetz complex.
+This method expects that the two cells `r1` and `r2` which form the
+reduction pair are given in label form. The function returns the reduced
+Lefschetz complex.
 """
 lefschetz_reduction(lc::AbstractComplex, r1::String, r2::String) = lefschetz_reduction(lc,[[r1,r2]])
 

@@ -22,8 +22,8 @@ The struct has the following fields:
   endpoints and their marker.
 
 The mesh can be converted into an `EuclideanComplex` with
-`tetgen_to_simplicial`, and the cells on constraint surfaces and curves,
-or in regions, can be found with `tetgen_marker_cells` and
+`tetgen_to_simplicial`, and the cells on constraint surfaces and curves, or
+in regions, can be found with `tetgen_marker_cells` and
 `tetgen_region_cells`.
 """
 struct TetGenResult
@@ -84,15 +84,14 @@ can make the construction of multivector fields fragile. The values of
 `maxvolume`, `minratio`, and `mindihedral` have to be finite, otherwise
 an `ArgumentError` is raised.
 
-If the facets of the domain intersect, or if the quality bounds are
-too strict, `TetGen` fails, and an `ArgumentError` is raised. In that
-case, check the constraint surfaces and curves, relax the quality
-bounds, or use `Gmsh.jl` for intersecting geometry. The debugging files
-`tetgen-tmpfile*` which `TetGen` writes into the current directory in
-such cases are removed. An
-`ArgumentError` is also raised if the mesh does not contain any
-tetrahedra, which happens if the outer boundary is not closed, or if
-a hole point does not lie inside a closed constraint surface.
+If the facets of the domain intersect, or if the quality bounds are too
+strict, `TetGen` fails, and an `ArgumentError` is raised. In that case,
+check the constraint surfaces and curves, relax the quality bounds, or use
+`Gmsh.jl` for intersecting geometry. The debugging files `tetgen-tmpfile*`
+which `TetGen` writes into the current directory in such cases are removed.
+An `ArgumentError` is also raised if the mesh does not contain any
+tetrahedra, which happens if the outer boundary is not closed, or if a hole
+point does not lie inside a closed constraint surface.
 
 The resulting `TetGenResult` can be converted into an `EuclideanComplex`
 with `tetgen_to_simplicial`.
@@ -236,11 +235,10 @@ attribute.
 
 The complex `ec` has to be created from `res` via `tetgen_to_simplicial`,
 otherwise an `ArgumentError` is raised, and the domain has to contain
-regions, see `tetgen_domain_add_region`
-and `tetgen_domain_add_surface`. The function returns the indices of all
-tetrahedra with region attribute `attr`. If `closure=true` (default),
-all faces of these tetrahedra are included as well, so the result is a
-closed subcomplex.
+regions, see `tetgen_domain_add_region` and `tetgen_domain_add_surface`. The
+function returns the indices of all tetrahedra with region attribute `attr`.
+If `closure=true` (default), all faces of these tetrahedra are included as
+well, so the result is a closed subcomplex.
 
 Note that `TetGen` assigns new attributes, larger than all given ones,
 to the parts of the domain which do not contain a region point. For
