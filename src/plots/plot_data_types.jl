@@ -32,7 +32,8 @@ end
 """
     SimplicialMorsePlot
 
-Wrapper type for plotting a planar simplicial complex with Morse sets via Plots.jl.
+Wrapper type for plotting a planar simplicial complex with Morse sets via
+Plots.jl.
 """
 struct SimplicialMorsePlot
     complex      :: EuclideanComplex
@@ -93,10 +94,12 @@ end
 """
     plot_simplicial(ec::EuclideanComplex; kwargs...) -> Plots.Plot
 
-Plot a planar simplicial complex. Requires `using Plots` before `using ConleyDynamics`.
+Plot a planar simplicial complex. Requires `using Plots` before
+`using ConleyDynamics`.
 
 Optional keyword arguments:
-- `mvf::CellSubsets=[]`: Forman vector field to overlay (arrows + critical cells)
+- `mvf::CellSubsets=[]`: Forman vector field to overlay (arrows + critical
+  cells)
 - `labeldir::Vector{<:Real}=[]`: label directions per cell (0=E,1=N,2=W,3=S)
 - `labeldis::Real=0.05`: label offset in data-space units
 - `pdim::Vector{Bool}=[true,true,true]`: which dimensions (0,1,2) to draw
@@ -106,10 +109,12 @@ function plot_simplicial end
 """
     plot_cubical(ec::EuclideanComplex; kwargs...) -> Plots.Plot
 
-Plot a planar cubical complex. Requires `using Plots` before `using ConleyDynamics`.
+Plot a planar cubical complex. Requires `using Plots` before
+`using ConleyDynamics`.
 
 Optional keyword arguments:
-- `mvf::CellSubsets=[]`: multivector field to overlay (arrows + critical-cell dots)
+- `mvf::CellSubsets=[]`: multivector field to overlay (arrows +
+  critical-cell dots)
 - `pdim::Vector{Bool}=[true,true,true]`: which dimensions (0,1,2) to draw
 """
 function plot_cubical end
@@ -125,7 +130,8 @@ Requires `using Plots` before `using ConleyDynamics`.
 Optional keyword arguments:
 - `pdim::Vector{Bool}=[false,true,true]`: which dimensions (0,1,2) to draw
 - `ci::Bool=false`: color Morse sets by their Conley index
-- `addcritical::Bool=false`: when true, cells absent from morsesets are shown as implicit singletons
+- `addcritical::Bool=false`: when true, cells absent from morsesets are
+  shown as implicit singletons
 """
 function plot_simplicial_morse end
 
@@ -140,7 +146,8 @@ Requires `using Plots` before `using ConleyDynamics`.
 Optional keyword arguments:
 - `pdim::Vector{Bool}=[false,true,true]`: which dimensions (0,1,2) to draw
 - `ci::Bool=false`: color Morse sets by their Conley index
-- `addcritical::Bool=false`: when true, cells absent from morsesets are shown as implicit singletons
+- `addcritical::Bool=false`: when true, cells absent from morsesets are
+  shown as implicit singletons
 """
 function plot_cubical_morse end
 
@@ -156,11 +163,14 @@ Requires `using Plots` before `using ConleyDynamics`.
 Optional keyword arguments:
 - `pdim::Vector{Bool}=[true,true,true]`: which dimensions to show in background
 - `tubefac::Real=0.05`: tube half-width as fraction of average edge length
-- `mvfcolor::Union{String,Vector{String}}="darkorange"`: color(s) for multivector regions;
-  a single string applies to all, a vector cycles through multivectors in order
+- `mvfcolor::Union{String,Vector{String}}="darkorange"`: color(s) for
+  multivector regions; a single string applies to all, a vector cycles
+  through multivectors in order
 - `mvfalpha::Real=0.3`: fill opacity (0.0 = transparent, 1.0 = opaque)
-- `addcritical::Bool=true`: when true, cells absent from the MVF are shown as implicit singletons
-- `ci::Bool=false`: color each multivector by its Conley index instead of using `mvfcolor`
+- `addcritical::Bool=true`: when true, cells absent from the MVF are shown
+  as implicit singletons
+- `ci::Bool=false`: color each multivector by its Conley index instead of
+  using `mvfcolor`
 """
 function plot_simplicial_mvf end
 
@@ -174,10 +184,13 @@ Requires `using Plots` before `using ConleyDynamics`.
 Optional keyword arguments:
 - `pdim::Vector{Bool}=[true,true,true]`: which dimensions to show in background
 - `tubefac::Real=0.05`: tube half-width as fraction of average edge length
-- `mvfcolor::Union{String,Vector{String}}="darkorange"`: color(s) for multivector regions
+- `mvfcolor::Union{String,Vector{String}}="darkorange"`: color(s) for
+  multivector regions
 - `mvfalpha::Real=0.3`: fill opacity (0.0 = transparent, 1.0 = opaque)
-- `addcritical::Bool=true`: when true, cells absent from the MVF are shown as implicit singletons
-- `ci::Bool=false`: color each multivector by its Conley index instead of using `mvfcolor`
+- `addcritical::Bool=true`: when true, cells absent from the MVF are shown
+  as implicit singletons
+- `ci::Bool=false`: color each multivector by its Conley index instead of
+  using `mvfcolor`
 """
 function plot_cubical_mvf end
 

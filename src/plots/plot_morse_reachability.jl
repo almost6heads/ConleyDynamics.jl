@@ -12,17 +12,16 @@ in `plot_morse_strata` -- distinct Morse vectors, drawn as circles labeled
 `(M)` and `n=...`, placed by level sum(M).
 
 Because eventual reachability is transitive, `stratum_reachability` reports
-an edge for *every* comparable pair of strata reachable by some chain --
-far denser than the single-step covering relation `plot_morse_strata`
-draws. To keep the picture legible, only the *transitive reduction* of
-that relation is drawn, computed by `_stratum_transitive_reduction`.
-An edge `M2 -> M1` is omitted whenever it is already implied by some
-other drawn path `M2 -> ... -> M1`. This means the *absence* of a drawn
-edge between two strata does not mean one is unreachable from the
-other -- only that a shown path already establishes it. The full
-(unreduced) edge set and
-underlying element-level reachability are both available in the return
-value for anything needing the raw data.
+an edge for *every* comparable pair of strata reachable by some chain -- far
+denser than the single-step covering relation `plot_morse_strata` draws. To
+keep the picture legible, only the *transitive reduction* of that relation
+is drawn, computed by `_stratum_transitive_reduction`. An edge `M2 -> M1` is
+omitted whenever it is already implied by some other drawn path
+`M2 -> ... -> M1`. This means the *absence* of a drawn edge between two
+strata does not mean one is unreachable from the other -- only that a shown
+path already establishes it. The full (unreduced) edge set and underlying
+element-level reachability are both available in the return value for
+anything needing the raw data.
 
 Edges are labeled `|c|=<weight>, <covered>/<total>` (how many of the
 coarser stratum's partitions *eventually* reach the finer one, out of how

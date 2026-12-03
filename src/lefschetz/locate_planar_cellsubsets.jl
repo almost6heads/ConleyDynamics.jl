@@ -162,10 +162,9 @@ end
 Determine the location of a cell subset relative to a circle.
 
 For the Lefschetz complex `lc`, with vertex coordinates `coords`, this
-function determines the location of the closure of the cellsubset
-given in `csubset` relative to the circle specified by the
-center point `c` and the radius `r`.
-The function returns
+function determines the location of the closure of the cellsubset given in
+`csubset` relative to the circle specified by the center point `c` and the
+radius `r`. The function returns
 * 1 if the set lies in the interior of the circle,
 * 2 of the set intersects the circle, and
 * 3 if the set lies in the exterior of the circle.
@@ -436,9 +435,9 @@ end
 
 Compute the distance of a cell subset from a point for a `EuclideanComplex`.
 
-For the `EuclideanComplex` `ec`, this function computes the smallest distance
-of the vertices in the closure of the cell subset given in `csubset`
-from the point given in `dpoint`. Vertex coordinates are taken
+For the `EuclideanComplex` `ec`, this function computes the smallest
+distance of the vertices in the closure of the cell subset given in
+`csubset` from the point given in `dpoint`. Vertex coordinates are taken
 directly from the embedded `ec.coords` field.
 """
 function cellsubset_distance(ec::EuclideanComplex,
@@ -705,12 +704,12 @@ end
 
 Locate cell subsets relative to a planar rectangle for a `EuclideanComplex`.
 
-For the `EuclideanComplex` `ec` and the cell subsets in `csubsets`
-this function extracts the indices of all cell subset closures which lie in the
-interior, or intersect the boundary of the rectangle specified by the minimal
-and maximal corners `rmin` and `rmax`,
-respectively. Vertex coordinates are taken directly from the embedded
-`ec.coords` field. The function returns
+For the `EuclideanComplex` `ec` and the cell subsets in `csubsets` this
+function extracts the indices of all cell subset closures which lie in the
+interior, or intersect the boundary of the rectangle specified by the
+minimal and maximal corners `rmin` and `rmax`, respectively. Vertex
+coordinates are taken directly from the embedded `ec.coords` field. The
+function returns
 * `indexI::Vector{Int}`: indices of cell subset closures inside the rectangle,
 * `indexB::Vector{Int}`: indices of cell subset closures which intersect the
   rectangle boundary.
@@ -739,11 +738,11 @@ end
 
 Locate cell subsets relative to a planar circle for a `EuclideanComplex`.
 
-For the `EuclideanComplex` `ec` and the cell subsets in `csubsets`
-this function extracts the indices of all cell subset closures which lie in the
-interior, or intersect the boundary of the circle specified by the center point
-`c` and radius `r`. Vertex coordinates are taken
-directly from the embedded `ec.coords` field. The function returns
+For the `EuclideanComplex` `ec` and the cell subsets in `csubsets` this
+function extracts the indices of all cell subset closures which lie in the
+interior, or intersect the boundary of the circle specified by the center
+point `c` and radius `r`. Vertex coordinates are taken directly from the
+embedded `ec.coords` field. The function returns
 * `indexI::Vector{Int}`: indices of cell subset closures inside the circle,
 * `indexB::Vector{Int}`: indices of cell subset closures which intersect the
   circle.
@@ -774,12 +773,10 @@ end
 
 Compute the signed distance from a point to a rectangle.
 
-The point in question is given as `p`.
-The rectangle has to be parallel to the coordinate axes and is
-given via its lower left corner `rmin` and its
-upper right corner `rmax`. The function returns
-the signed distance, which is negative inside the rectangle,
-and positive outside.
+The point in question is given as `p`. The rectangle has to be parallel to
+the coordinate axes and is given via its lower left corner `rmin` and its
+upper right corner `rmax`. The function returns the signed distance, which
+is negative inside the rectangle, and positive outside.
 """
 function signed_distance_rectangle(p::Vector{<:Real},
                                    rmin::Vector{<:Real},

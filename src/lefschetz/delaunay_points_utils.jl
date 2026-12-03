@@ -100,11 +100,13 @@ function delaunay_points_add_segment end
     delaunay_points_add_nodes(points, newpoints)
         -> Vector{Tuple{Float64,Float64}}
 
-Append a list of interior nodes to the given points for a Delaunay triangulation.
+Append a list of interior nodes to the given points for a Delaunay
+triangulation.
 
 `newpoints` is a `Vector{Vector{<:Real}}` where each element `[x, y]` is a
-2D point which describes an interior node. All points in `newpoints` are appended
-to `points` (converted to `Float64`), and the function returns the updated `points`.
+2D point which describes an interior node. All points in `newpoints` are
+appended to `points` (converted to `Float64`), and the function returns the
+updated `points`.
 
 This function is only available when `DelaunayTriangulation.jl` is loaded.
 

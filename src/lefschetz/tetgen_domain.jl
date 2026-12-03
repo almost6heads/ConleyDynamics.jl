@@ -28,8 +28,8 @@ A `TetDomain` is usually created with `tetgen_domain_box` or
 `tetgen_domain_from_surface`, and then extended with the functions
 `tetgen_domain_add_nodes`, `tetgen_domain_add_surface`,
 `tetgen_domain_add_curve`, `tetgen_domain_add_hole`, and
-`tetgen_domain_add_region`. None of these functions require `TetGen.jl`.
-The domain is then meshed with `tetgen_mesh`.
+`tetgen_domain_add_region`. None of these functions require `TetGen.jl`. The
+domain is then meshed with `tetgen_mesh`.
 
 All facets have to be non-intersecting, except along shared vertices
 and edges. In particular, constraint surfaces cannot cross each other
@@ -73,8 +73,8 @@ end
     tetgen_domain_box(bmin::AbstractVector{<:Real}, bmax::AbstractVector{<:Real};
                       markers::AbstractVector{<:Integer}=zeros(Int,6)) -> TetDomain
 
-Create a `TetDomain` for the box `[bmin[1],bmax[1]] x [bmin[2],bmax[2]] x
-[bmin[3],bmax[3]]`.
+Create a `TetDomain` for the box
+`[bmin[1],bmax[1]] x [bmin[2],bmax[2]] x [bmin[3],bmax[3]]`.
 
 The domain consists of the eight corners of the box and its six faces,
 which are quadrilateral facets with outward orientation. By default, all
@@ -204,27 +204,26 @@ cannot be combined:
   `maxvol` (use a nonpositive value for no volume constraint). The
   tetrahedra in this region can be found with `tetgen_region_cells`.
 
-In both cases, the surface has to be closed and consistently oriented,
-and a point inside the surface is determined automatically. This point
-avoids the surfaces which are already part of the domain, so that a
-region bounded by a sphere around a previously added hole is the shell
-between the two surfaces. If the surface consists of several connected
-components, such as two disjoint spheres, one point is determined for
-every component, so that all of them become holes or regions. Note that for nested components, such as
+In both cases, the surface has to be closed and consistently oriented, and a
+point inside the surface is determined automatically. This point avoids the
+surfaces which are already part of the domain, so that a region bounded by a
+sphere around a previously added hole is the shell between the two surfaces.
+If the surface consists of several connected components, such as two
+disjoint spheres, one point is determined for every component, so that all
+of them become holes or regions. Note that for nested components, such as
 two concentric spheres, both the inner ball and the shell between the
-spheres are removed or marked. If this is not intended, add the
-surfaces separately, starting with the inner one, or use
-`tetgen_domain_add_hole` or `tetgen_domain_add_region` with explicit
-points.
+spheres are removed or marked. If this is not intended, add the surfaces
+separately, starting with the inner one, or use `tetgen_domain_add_hole` or
+`tetgen_domain_add_region` with explicit points.
 
 Vertices of the surface which coincide exactly with each other or with
-existing points of the domain are identified, before the surface is
-checked. Triangles which then have repeated vertices are rejected, and
-vertices which do not belong to any triangle are ignored. Apart from
-such shared vertices and edges, the surface must not intersect other
-surfaces or the boundary of the domain. For intersecting surfaces, use `Gmsh.jl`
-instead, see the manual. The function returns a new `TetDomain`, and the
-original domain is not changed.
+existing points of the domain are identified, before the surface is checked.
+Triangles which then have repeated vertices are rejected, and vertices which
+do not belong to any triangle are ignored. Apart from such shared vertices
+and edges, the surface must not intersect other surfaces or the boundary of
+the domain. For intersecting surfaces, use `Gmsh.jl` instead, see the
+manual. The function returns a new `TetDomain`, and the original domain is
+not changed.
 """
 function tetgen_domain_add_surface(dom::TetDomain, V::AbstractVector, T::AbstractVector;
                                    marker::Union{Int,Nothing}=nothing,
@@ -293,13 +292,13 @@ end
 
 Add a polygonal constraint curve to a `TetDomain`.
 
-The vector `curve` contains the consecutive points of the curve, as
-vectors or tuples of length three. If the first and the last point
-agree up to `1e-9` times the size of the curve, the curve is closed.
-Every segment of the curve becomes a facet of the domain, so the final mesh will
-contain the curve as a union of edges. Repeated consecutive points and
-segments which occur more than once are ignored. The facets get the marker
-`marker`, and if no marker is given, the next free marker is used as in
+The vector `curve` contains the consecutive points of the curve, as vectors
+or tuples of length three. If the first and the last point agree up to
+`1e-9` times the size of the curve, the curve is closed. Every segment of
+the curve becomes a facet of the domain, so the final mesh will contain the
+curve as a union of edges. Repeated consecutive points and segments which
+occur more than once are ignored. The facets get the marker `marker`, and if
+no marker is given, the next free marker is used as in
 `tetgen_domain_add_surface`.
 
 Vertices of the curve which coincide exactly with existing points of

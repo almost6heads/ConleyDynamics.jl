@@ -9,25 +9,24 @@ rest of the poset.
 
 Uses the same merge-based search as `construct_ap_space`, but prunes a
 branch the moment its current Morse vector fails to dominate `target` in
-every coordinate: refinement never decreases the Morse vector (`delta =
-beta(A)+beta(B)-beta(C) >= 0` for any merge of two blocks `A`, `B` into
-`C`; this monotonicity holds for all refinements, not only atomic ones),
-so once some coordinate has dropped below `target[k]`, no further merge
-can ever bring it back and the branch can safely be dropped. Nodes whose
-Morse vector matches `target` exactly are still expanded further, since
-additional Morse-vector-
-preserving (`delta=0`) merges can still produce further distinct
-partitions belonging to the same stratum.
+every coordinate: refinement never decreases the Morse vector
+(`delta = beta(A)+beta(B)-beta(C) >= 0` for any merge of two blocks `A`, `B`
+into `C`; this monotonicity holds for all refinements, not only atomic
+ones), so once some coordinate has dropped below `target[k]`, no further
+merge can ever bring it back and the branch can safely be dropped. Nodes
+whose Morse vector matches `target` exactly are still expanded further,
+since additional Morse-vector-preserving (`delta=0`) merges can still
+produce further distinct partitions belonging to the same stratum.
 
-Each accepted merge updates the running Morse vector incrementally from
-the two merged blocks' already-known Conley indices (`beta(A)+beta(B) -
-beta(C)`, memoized in a shared cache keyed by block) rather than
-recomputing the whole partition's Morse vector from scratch at every node.
-This incremental update is only ever applied to blocks belonging to an
-already-`mvf_is_acyclic`-accepted partition -- `conley_index` errors on a
-subset that is not locally closed, and a *rejected* merge candidate's
-merged block carries no such guarantee, so the acyclicity check always
-runs first.
+Each accepted merge updates the running Morse vector incrementally from the
+two merged blocks' already-known Conley indices
+(`beta(A)+beta(B) - beta(C)`, memoized in a shared cache keyed by block)
+rather than recomputing the whole partition's Morse vector from scratch at
+every node. This incremental update is only ever applied to blocks belonging
+to an already-`mvf_is_acyclic`-accepted partition -- `conley_index` errors
+on a subset that is not locally closed, and a *rejected* merge candidate's
+merged block carries no such guarantee, so the acyclicity check always runs
+first.
 
 Whether this is actually faster than calling `construct_ap_space` and
 filtering by Morse vector afterward is target-dependent, not automatic:

@@ -7,8 +7,9 @@ export Cell, Cells, CellSubsets
 
 Abstract base type for Lefschetz complexes.
 
-Both `LefschetzComplex` and `EuclideanComplex` are subtypes of `AbstractComplex`.
-All topology, homology, and dynamics functions accept any `AbstractComplex`.
+Both `LefschetzComplex` and `EuclideanComplex` are subtypes of
+`AbstractComplex`. All topology, homology, and dynamics functions accept any
+`AbstractComplex`.
 """
 abstract type AbstractComplex end
 
