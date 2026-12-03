@@ -13,6 +13,37 @@ description, etc.
 
 Release notes:
 
+## v0.9.0 (December 3, 2026)
+
+This release adds strongly accumulating multivector fields and a
+combinatorial criterion for the existence of periodic orbits. For more
+details, see the new section `Strong Isolation and Periodicity` in the
+manual. Many of the underlying ideas, as well as the starting point of the
+code, are due to Justin Thorpe, see pull request #10.
+
+* New functions `planar_transitions` and `spatial_transitions`, which
+  compute the sampled dynamical transitions of a vector field.
+* New functions `create_strong_mvf`, `create_planar_strong_mvf`, and
+  `create_spatial_strong_mvf`, which compute the finest strongly
+  accumulating multivector field and its dual. The closure of every
+  multivector of such a field is a strong isolating block. The new
+  functions `mvf_dual_set`, `mvf_dual`, `mvf_is_strongly_accumulating`,
+  and `strong_isoblock_sets` provide duals and independent checks.
+* New functions `mvf_with_singletons`, `mvf_digraph`,
+  `cyclic_partition_angular`, `cyclic_partition_bfs`,
+  `check_cyclic_conditions`, `check_brick_lyapunov`, and
+  `cyclic_local_cycles` for checking the hypotheses of the criterion
+  for periodic orbits.
+* New example `example_ouroboros`, which shows that the closure of a
+  multivector of an accumulating multivector field need not be a strong
+  isolating block.
+* `create_planar_mvf` and `create_spatial_mvf` accept the new keyword
+  `npts` for the number of sample points, and `create_planar_mvf` also
+  the keyword `nontransverse`. The planar vertex test is more precise now,
+  since it no longer loses small components of the vector field.
+
+This release contains no breaking changes.
+
 ## v0.8.2 (November 20, 2026)
 
 Bug fix release
