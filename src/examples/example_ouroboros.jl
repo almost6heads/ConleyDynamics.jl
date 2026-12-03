@@ -6,16 +6,16 @@ export example_ouroboros
 Create the Ouroboros example of Justin Thorpe.
 
 The example consists of a triangulation `ec` of the rectangle
-`[0,4] x [0,5]`, which is created by `create_simplicial_rectangle(4, 5,
-euclidean=true)`, and a planar vector field `vf`. The vector field points
-toward the point `(2.1, 2.5)`, except near a few edge midpoints, where it
-is modified so that the flow-induced multivector field contains a
-multivector whose closure winds around the center and touches itself at a
-single vertex. The closure of this multivector is an isolating block whose
-entry set is not closed, i.e., it is not a strong isolating block. This
-example appears in the dissertation *Periodic Orbits in the Setting of
-Combinatorial Dynamics* by Justin Thorpe (George Mason University, 2026),
-and it was contributed in pull request #10.
+`[0,4] x [0,5]`, which is created by
+`create_simplicial_rectangle(4, 5, euclidean=true)`, and a planar vector
+field `vf`. The vector field points toward the point `(2.1, 2.5)`, except
+near a few edge midpoints, where it is modified so that the flow-induced
+multivector field contains a multivector whose closure winds around the
+center and touches itself at a single vertex. The closure of this
+multivector is an isolating block whose entry set is not closed, i.e., it is
+not a strong isolating block. This example appears in the dissertation
+*Periodic Orbits in the Setting of Combinatorial Dynamics* by Justin Thorpe
+(George Mason University, 2026), and it was contributed in pull request #10.
 
 The flow enters the rectangle through every boundary edge. The
 accumulating multivector field contains the Ouroboros multivector, while

@@ -71,10 +71,10 @@ keys:
   which are toplexes, in increasing order.
 * `"multivectors not given by immediate futures"`: The analogous check in
   the reverse direction. The indices refer to the list which consists of
-  `dualmvf`, followed by the singletons of `dualmvf` which are toplexes,
-  in increasing order. If the multivectors overlap, then these two
-  entries are not computed, and they contain the string `"not checked,
-  since the multivectors overlap"` instead.
+  `dualmvf`, followed by the singletons of `dualmvf` which are toplexes, in
+  increasing order. If the multivectors overlap, then these two entries are
+  not computed, and they contain the string
+  `"not checked, since the multivectors overlap"` instead.
 * `"closures differ"`: The multivectors of `mvf` which contain a toplex,
   and whose closure differs from the closure of the corresponding
   multivector of `dualmvf`.

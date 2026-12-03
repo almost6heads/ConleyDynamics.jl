@@ -4,13 +4,12 @@ The functions [`create_planar_mvf`](@ref) and [`create_spatial_mvf`](@ref)
 turn a classical vector field into a multivector field, and the closures
 of the Morse sets of this multivector field are isolating blocks for the
 flow. For many purposes this is all one needs. In order to prove the
-existence of a *periodic orbit*, however, one needs more: The isolating
-blocks have to be *strong* isolating blocks, i.e., both their exit sets
-and their entry sets have to be closed, and they have to fit together
-like the bricks of a wall around the orbit. This section of the manual
-describes the tools of
-[ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-for this purpose. More precisely, we discuss the following topics:
+existence of a *periodic orbit*, however, the isolating blocks have to be
+*strong* isolating blocks, i.e., both their exit sets and their entry sets
+have to be closed, and they have to fit together like the bricks of a wall
+around the orbit. This section of the manual describes the tools of
+[ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl) for
+this purpose. More precisely, we discuss the following topics.
 
 * The computation of the dynamical transitions of a vector field, which
   are the raw material for all multivector fields induced by flows.
@@ -50,11 +49,15 @@ the region, the *immediate future* of ``\sigma`` is then defined as
      \bigcup_{\tau \in \mathrm{fti}(x)} \mathrm{Star}\,\tau ,
 ```
 
-where ``\mathring{\sigma}`` denotes the interior of the cell ``\sigma``.
-In other words, the immediate future is the union of the stars of all
-cells which solutions starting in ``\sigma`` enter at arbitrarily small
-positive times, i.e., the smallest open collection of cells which contains
-all of these cells. The set
+where ``\mathring{\sigma}`` denotes the interior of the cell ``\sigma``,
+and where the *star* ``\mathrm{Star}\,\tau`` of a cell ``\tau`` is the
+collection of all cells which have ``\tau`` as a face, including ``\tau``
+itself. The star is the smallest open set which contains ``\tau``, i.e.,
+the open hull of ``\{\tau\}``, and it can be computed with
+[`lefschetz_openhull`](@ref). In other words, the immediate future is
+the union of the stars of all cells which solutions starting in
+``\sigma`` enter at arbitrarily small positive times, i.e., the smallest
+open collection of cells which contains all of these cells. The set
 ``D_\sigma = \{\sigma\} \cup \mathrm{Ift}(\sigma)`` is called the
 *dynamical transition* of ``\sigma``. It describes in a set-valued way
 where the flow can go from the cell ``\sigma`` in short forward time. For
@@ -63,18 +66,26 @@ the flow, then its immediate future consists of the triangle into which
 the flow enters, while the immediate future of an edge at which the flow
 is tangent can contain both adjacent triangles.
 
-A multivector field is called *accumulating*, if every multivector
-contains the immediate futures of all of its cells. Thus, in an
-accumulating multivector field, every cell together with all cells that
-can be reached from it in short forward time lie in a single multivector.
-The flow-induced multivector field, i.e., the smallest multivector field
-which contains every dynamical transition in a single multivector, is the
-finest accumulating multivector field, and it can be constructed with the
-function [`create_mvf_hull`](@ref). This is exactly what
-[`create_planar_mvf`](@ref) and [`create_spatial_mvf`](@ref) do
-internally. For the constructions of this section, however, we need the
-dynamical transitions themselves, and they are available through the
-following two functions:
+!!! tip "Definition: Accumulating multivector field"
+    Let ``\varphi`` be a flow on ``\mathbf{X}``, and let ``\mathcal{X}``
+    be a cellular decomposition of ``\mathbf{X}`` as above. A multivector
+    field ``\mathcal{V}`` on ``\mathcal{X}`` is called *accumulating* with
+    respect to the flow ``\varphi``, if every multivector
+    ``V \in \mathcal{V}`` contains the immediate futures of all of its
+    cells with respect to ``\varphi``, i.e., if
+    ``\mathrm{Ift}(\sigma) \subset V`` holds for every cell
+    ``\sigma \in V``.
+
+Thus, in an accumulating multivector field, every cell together with all
+cells that can be reached from it in short forward time lie in a single
+multivector. The flow-induced multivector field, i.e., the smallest
+multivector field which contains every dynamical transition in a single
+multivector, is the finest accumulating multivector field, and it can be
+constructed with the function [`create_mvf_hull`](@ref). This is exactly
+what [`create_planar_mvf`](@ref) and [`create_spatial_mvf`](@ref) do
+internally. For some of the constructions of this section, however, we
+need the dynamical transitions themselves, and they are available through
+the following two functions.
 
 * [`planar_transitions`](@ref) computes the dynamical transitions of a
   planar vector field on a planar Lefschetz complex. Its arguments are the
@@ -99,11 +110,11 @@ the trivial transitions of the toplexes are omitted as well. It suffices
 to list the toplexes, since every cell of ``\mathrm{Ift}(c)`` lies between
 `c` and one of the toplexes in ``\mathrm{Ift}(c)``. Thus, these cells are
 added automatically when the transitions are turned into locally closed
-multivectors. The dynamical transitions of the *reversed* flow, which approximate the *immediate past*
-``\mathrm{Ipt}(\sigma)`` of the cells, are obtained by passing the
-negative vector field `x -> -vf(x)`. Since both computations use the same
-sample points, the forward and backward transitions are consistent with
-each other.
+multivectors. The dynamical transitions of the *reversed* flow, which
+approximate the *immediate past* ``\mathrm{Ipt}(\sigma)`` of the cells,
+are obtained by passing the negative vector field `x -> -vf(x)`. Since
+both computations use the same sample points, the forward and backward
+transitions are consistent with each other.
 
 We illustrate these functions with an example which is included in the
 package. The function [`example_ouroboros`](@ref) returns a small
@@ -150,47 +161,95 @@ The closure of every locally closed union of multivectors of an
 accumulating multivector field is an isolating block for the flow, whose
 exit set is the support of the mouth of the union, and whose Conley index
 agrees with the combinatorial Conley index. The entry set of such a block,
-however, need not be closed. This was observed by Justin Thorpe, who
-constructed the following example, see [thorpe:26a](@cite). It is named
-after the Ouroboros, the ancient symbol of a snake which eats its own
-tail.
+however, need not be closed. This was observed by Justin Thorpe
+[thorpe:26a](@cite), and the underlying idea is illustrated in the
+following image. Its left panel shows the Ouroboros, the ancient symbol of
+a snake which eats its own tail, in a drawing from a late medieval
+Byzantine Greek alchemical manuscript [ouroboros:1478a](@cite). The right
+panel shows a set ``N`` which resembles it.
 
-![Left: the complete accumulating multivector field of the Ouroboros example. Right: the complete finest strongly accumulating multivector field](img/ouroboros.png)
+![The Ouroboros in a Byzantine Greek alchemical manuscript (left) and a set which resembles it, which is an isolating block but not a strong isolating block (right)](img/ouroboros_snake.png)
+
+Consider a planar flow which is directed radially inward toward the
+center, as indicated by the green arrows, and the lightly shaded set
+``N``. This set is a curved strip which winds around the center once, and
+whose head touches its tail at a single point, the blue vertex. The inner
+boundary of the strip, together with the segment which forms the end of
+the head, constitutes the exit set ``N^-``, which is closed and shown in
+blue. The outer boundary of the strip forms the entry set ``N^+``, which
+is shown in vermillion, and the two sets intersect only at the black
+vertex. Every boundary point of ``N`` is an exit or an entry point, and
+therefore ``N`` is an isolating block. However, the outer boundary of the
+tail ends at the blue vertex, and this vertex is not an entry point, since
+its backward solution immediately enters the head of the strip. Thus, the
+entry set ``N^+`` is not closed, and ``N`` is not a strong isolating
+block.
+
+Justin Thorpe showed that this situation can be realized for a suitable
+vector field on a triangulation, in such a way that ``N`` is the closure
+of a single multivector of an accumulating multivector field. The
+triangulation and the vector field returned by
+[`example_ouroboros`](@ref) are of this type, as the next image shows.
+
+![The complete accumulating multivector field (left) and the complete finest strongly accumulating multivector field (right) of the Ouroboros example](img/ouroboros.png)
 
 The left panel of the image shows the complete accumulating multivector
 field `mvf` from above, including all singletons, and the arrows indicate
 the direction of the vector field at the midpoints of the edges. The large
-multivector in gold is a curved strip which winds around the center of
-the rectangle, and its head touches its tail at a single vertex. The small
-multivector in red lies just in front of its head. Outside of the strip,
-the vector field is directed toward the center, so that the flow leaves
-the closure of the gold multivector through its inner boundary, and
-enters it through its outer boundary. However, the vertex at which the
-head touches the tail is not an entry point, since its backward solution
-immediately enters the head. Thus, the entry set of the isolating block is
-not closed, and the block is not a strong isolating block. Since this
-defect is caused by the global shape of the multivector, it cannot be
-detected by looking at the dynamical transitions of individual cells.
+multivector in gold is a curved strip which winds around the center of the
+rectangle, and its head touches its tail at a single vertex. The small
+multivector in red lies just in front of its head. The closure of the gold
+multivector is a triangulated version of the set ``N`` from the previous
+image. Outside of the strip, the vector field is directed toward the
+center, and for the same reason as before, the entry set of this isolating
+block is not closed, i.e., the block is not a strong isolating block.
+Since this defect is caused by the global shape of the multivector, it
+cannot be detected by looking at the dynamical transitions of individual
+cells.
 
-Both panels were created with the function [`plot_simplicial_mvf`](@ref),
-see [Plotting Multivector Field Regions](@ref), and the vector `mvfcolor`
-of colors was used to highlight the two multivectors. The complete script
-can be found in the file `misc/examples/strong_mvf/ouroboros_figure.jl` of
-the package repository.
+Both panels of this image were created with the function
+[`plot_simplicial_mvf`](@ref), see
+[Plotting Multivector Field Regions](@ref), and the vector `mvfcolor` of
+colors was used to highlight the two multivectors. The complete script can
+be found in the file `misc/examples/strong_mvf/ouroboros_figure.jl` of the
+package repository.
 
 ## Strong Accumulation
 
 The remedy for the defect of the Ouroboros example is to impose the
 analogous condition for the reversed flow, and to couple the two resulting
-multivector fields via their toplexes. A multivector field on the cells
-which are not entrance cells is called *backward accumulating*, if every
-multivector contains the immediate pasts of all of its cells. An
-accumulating multivector field ``\mathcal{V}`` is called *strongly
-accumulating*, if there exists a backward accumulating multivector field
-``\mathcal{V}^*``, the *dual* multivector field, such that the
-multivectors of ``\mathcal{V}`` and of ``\mathcal{V}^*`` contain exactly
-the same groups of toplexes. In this case, the dual multivector field is
-uniquely determined, and the dual of a multivector ``V`` is given by
+multivector fields via their toplexes. For this, the boundary of the
+region has to be compatible with the flow. More precisely, every boundary
+point has to be a *strong exit point*, through which the flow leaves the
+region immediately, a *strong entrance point*, through which it enters
+immediately, or a point of *external tangency*, at which the flow touches
+the region from outside. The boundary cells which consist of exit or
+tangency points are the *exit cells*, and the ones which consist of
+entrance or tangency points are the *entrance cells*. Both families have
+to be closed. The multivector fields of this section are defined on all
+cells except the exit cells, and their duals, which are introduced below,
+on all cells except the entrance cells.
+
+!!! tip "Definition: Backward accumulating multivector field"
+    A multivector field ``\mathcal{W}`` on the cells which are not
+    entrance cells is called *backward accumulating* with respect to the
+    flow ``\varphi``, if every multivector ``W \in \mathcal{W}`` contains
+    the immediate pasts of all of its cells with respect to ``\varphi``,
+    i.e., if ``\mathrm{Ipt}(\sigma) \subset W`` holds for every cell
+    ``\sigma \in W``.
+
+!!! tip "Definition: Strongly accumulating multivector field"
+    A multivector field ``\mathcal{V}`` which is accumulating with
+    respect to the flow ``\varphi`` is called *strongly accumulating* with
+    respect to ``\varphi``, if there exists a multivector field
+    ``\mathcal{V}^*`` which is backward accumulating with respect to
+    ``\varphi``, and such that the multivectors of ``\mathcal{V}``
+    and of ``\mathcal{V}^*`` contain exactly the same groups of toplexes.
+    In this case, ``\mathcal{V}^*`` is called the *dual multivector field*
+    of ``\mathcal{V}``.
+
+The dual multivector field is uniquely determined, and the dual of a
+multivector ``V`` is given by
 
 ```math
    V^* \; = \; \left\{ \sigma \; \mid \;
@@ -199,14 +258,14 @@ uniquely determined, and the dual of a multivector ``V`` is given by
 
 i.e., it consists of all cells whose immediate past reaches into ``V``.
 The multivector ``V`` and its dual ``V^*`` have the same closure, and they
-differ only along the boundary of this closure: ``V`` contains the boundary
-cells through which the flow enters, and ``V^*`` the ones through which
-it leaves. The most important consequence is that for every multivector
-of a strongly accumulating multivector field, the closure of ``V`` is a
-strong isolating block, whose exit set is given by the mouth of ``V``,
-and whose entry set is given by the mouth of ``V^*``.
+differ only along the boundary of this closure. More precisely, ``V``
+contains the boundary cells through which the flow enters, and ``V^*`` the
+ones through which it leaves. The most important consequence is that for
+every multivector ``V`` of a strongly accumulating multivector field, the
+closure of ``V`` is a strong isolating block, whose exit set is given by
+the mouth of ``V``, and whose entry set is given by the mouth of ``V^*``.
 
-The duals can be computed with the following two functions:
+The duals can be computed with the following two functions.
 
 * [`mvf_dual_set`](@ref) computes the dual of a single set of cells with
   respect to given backward transitions, i.e., all cells whose immediate
@@ -230,34 +289,23 @@ and we will see below that the dual of the gold multivector is not
 locally closed. This is precisely the combinatorial reflection of the
 missing vertex in the entry set.
 
-Every flow which satisfies the standing assumptions on the boundary of the
-region, see the next paragraph, gives rise to a unique *finest* strongly
-accumulating multivector field. It is constructed by an iteration which
-alternates between the two time directions: Starting with the partition of
-the toplexes into singletons, one computes the smallest accumulating
-multivector field and the smallest backward accumulating multivector
-field which contain the dynamical transitions and the current groups of
-toplexes. Then the groups of toplexes are replaced by the finest
-partition of the toplexes in which the toplexes of every multivector of
-either field lie in a single group, and this is repeated until nothing
-changes. The result is strongly
-accumulating, and every strongly accumulating multivector field is a
-coarsening of it. In addition, all of its multivectors are connected.
-This construction formalizes the iterative merging procedure of Justin
-Thorpe [thorpe:26a](@cite).
-
-The boundary of the region has to be compatible with the flow. More
-precisely, every boundary point has to be a *strong exit point*, through
-which the flow leaves the region immediately, a *strong entrance point*,
-through which it enters immediately, or a point of *external tangency*,
-at which the flow touches the region from outside. The boundary cells which
-consist of exit or tangency points are the *exit cells*, and the ones which
-consist of entrance or tangency points are the *entrance cells*. Both
-families have to be closed. The multivector field is defined on all cells
-except the exit cells, and its dual on all cells except the entrance cells.
+Every flow which satisfies the above standing assumptions on the boundary
+of the region gives rise to a unique *finest* strongly accumulating
+multivector field. It is constructed by an iteration which alternates
+between the two time directions. Starting with the partition of the
+toplexes into singletons, one computes the smallest accumulating
+multivector field and the smallest backward accumulating multivector field
+which contain the dynamical transitions and the current groups of
+toplexes. Then the groups of toplexes are replaced by the finest partition
+of the toplexes in which the toplexes of every multivector of either field
+lie in a single group, and this is repeated until nothing changes. The
+result is strongly accumulating, and every strongly accumulating
+multivector field is a coarsening of it. In addition, all of its
+multivectors are connected. This construction formalizes the iterative
+merging procedure of Justin Thorpe [thorpe:26a](@cite).
 
 The finest strongly accumulating multivector field is computed by the
-following functions:
+following functions.
 
 * [`create_strong_mvf`](@ref) expects a Lefschetz complex, the forward
   transitions, and the backward transitions, as computed above. It returns
@@ -265,17 +313,17 @@ following functions:
   `dualmvf`. As usual, only multivectors with at least two cells are
   listed. With the keyword `details=true`, the function returns in
   addition a dictionary `info`, whose entries are described below.
-* [`create_planar_strong_mvf`](@ref) and [`create_spatial_strong_mvf`](@ref)
-  are convenience functions which compute the forward and backward
-  transitions with [`planar_transitions`](@ref) or
-  [`spatial_transitions`](@ref), and then call [`create_strong_mvf`](@ref).
-  They accept the same arguments as [`create_planar_mvf`](@ref) and
-  [`create_spatial_mvf`](@ref), together with the keywords of the
-  transition functions and of [`create_strong_mvf`](@ref), including
-  `details`.
+* [`create_planar_strong_mvf`](@ref) and
+  [`create_spatial_strong_mvf`](@ref) are convenience functions which
+  compute the forward and backward transitions with
+  [`planar_transitions`](@ref) or [`spatial_transitions`](@ref), and then
+  call [`create_strong_mvf`](@ref). They accept the same arguments as
+  [`create_planar_mvf`](@ref) and [`create_spatial_mvf`](@ref), together
+  with the keywords of the transition functions and of
+  [`create_strong_mvf`](@ref), including `details`.
 
 The dictionary `info`, which is returned by these functions if
-`details=true`, has the following entries:
+`details=true`, has the following entries.
 
 * `"exit cells"` and `"entrance cells"` are the sorted vectors of the exit
   cells and of the entrance cells, which were defined above. The next
@@ -298,8 +346,8 @@ The dictionary `info`, which is returned by these functions if
 
 The exit cells and the entrance cells are usually inferred automatically
 from the transitions of the boundary faces of codimension one, i.e., of
-the faces which belong to exactly one toplex: A boundary face is an exit
-face if only its backward transition enters the adjacent toplex, an
+the faces which belong to exactly one toplex. Such a boundary face is an
+exit face if only its backward transition enters the adjacent toplex, an
 entrance face if only its forward transition does, and both if neither
 does. The exit cells are then the closure of the exit faces, and the
 entrance cells are the closure of the entrance faces. In this way, the
@@ -309,10 +357,29 @@ dimensions, are classified as well. Their own transitions are not used
 for this purpose. In particular, a boundary cell which lies in the
 closure of both an exit face and an entrance face, such as a vertex
 shared by an exit face and an entrance face, is both an exit cell and an
-entrance cell. If a boundary face has transitions into its toplex in both
-directions, then the flow crosses the boundary in both directions within
-this face, the assumptions are violated, and an error is raised. In this
-case one can refine the mesh near the boundary, or one can specify the two
+entrance cell, i.e., it is treated as a point of external tangency.
+
+At a tangency, the normal component of the vector field changes its sign
+along the boundary. For an external tangency, the flow moves along the
+boundary from the part where it points inward to the part where it points
+outward, while for an internal tangency it moves in the opposite
+direction. The classification above only uses the faces on either side of
+the tangency, and it therefore cannot distinguish between the two cases.
+Thus, an internal tangency at a cell of higher codimension is classified
+in the same way as an external one, and it is *not detected*. The standing
+assumption that the boundary contains no points of internal tangency is
+not checked by the package, and it has to be verified separately. If it is
+violated, then the cells at the internal tangency are treated as exit
+cells, even though the solutions through them stay in the region.
+
+If a boundary face has transitions into its toplex in both directions,
+then the flow crosses the boundary in both directions within this face,
+the assumptions are violated, and an error is raised. This happens in
+particular if the face contains a point of tangency, regardless of whether
+this tangency is internal or external. Tangencies are therefore only
+handled automatically if they lie in boundary cells of higher
+codimension, such as the vertices of a planar complex. Otherwise, one can
+adapt the mesh so that this is the case, or one can specify the two
 families explicitly with the keywords `exitcells` and `entrancecells`. In
 addition, the function raises an error if a cell which is not an exit cell
 has no forward transition, or if a cell which is not an entrance cell has
@@ -333,7 +400,7 @@ info["couplings"]
 
 There are no exit cells, since the flow enters the rectangle everywhere,
 and the 36 entrance cells form its boundary. Compared to the accumulating
-multivector field, there is one multivector less: The gold and the red
+multivector field, there is one multivector less, since the gold and the red
 multivectors in the left panel of the Ouroboros image in [Dynamical
 Transitions](@ref strongmvf_transitions) have been merged into the single
 gold multivector shown in its right panel, and the closure of this
@@ -349,7 +416,7 @@ is usually more expensive than the construction itself.
 
 Since the construction above relies on a fairly intricate algorithm,
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-also provides independent checks:
+also provides two independent checks.
 
 * [`mvf_is_strongly_accumulating`](@ref) checks whether a multivector
   field is strongly accumulating with a given dual, with respect to given
@@ -382,7 +449,7 @@ only if the corresponding condition is satisfied. The result `ok` is
 list are empty. Cells and multivectors are given by their indices, where
 multivector indices refer to the positions in the multivector field `mvf`
 or in its dual `dualmvf`, respectively. The dictionary has the following
-keys:
+keys.
 
 * `"overlapping cells"` and `"dual overlapping cells"` contain the cells
   which lie in more than one multivector of `mvf` or `dualmvf`,
@@ -431,7 +498,7 @@ keys:
   immediate futures and pasts, which sampling cannot guarantee.
 
 For the Ouroboros example, the accumulating multivector field fails the
-test, and the report pinpoints the reason:
+test, and the report pinpoints the reason.
 
 ```julia
 ok, report = mvf_is_strongly_accumulating(lc, mvf, duals, fwd, bwd; details=true);
@@ -447,7 +514,7 @@ mvf_is_strongly_accumulating(lc, smvf, sdual, fwd, bwd)
 The eighth multivector of `mvf` is the gold Ouroboros multivector, and
 its dual is not locally closed. Applying [`strong_isoblock_sets`](@ref)
 to this multivector, viewed as a set of the accumulating multivector field
-with the duals computed above, leads to the same conclusion:
+with the duals computed above, leads to the same conclusion.
 
 ```julia
 mouth, dualset, dualmouth, islc = strong_isoblock_sets(lc, mvf[8], mvf, duals);
@@ -481,7 +548,9 @@ sampling.
 
 We illustrate this with a planar vector field which has an attracting
 periodic orbit, the circle of radius one around the point ``(2,2)``, as
-well as an unstable focus at its center:
+well as an unstable focus at its center. Its finest strongly accumulating
+multivector field on a triangulation of the square ``[0,4]^2`` is computed
+via
 
 ```julia
 function cyclevf(x::Vector{Float64})
@@ -501,7 +570,7 @@ length(mvf)
 
 Suppose that we want to merge two neighboring multivectors with indices
 `199` and `200`, each of which contains four cells. Then we pass their
-union as a merge set:
+union as a merge set to [`create_strong_mvf`](@ref).
 
 ```julia
 merge = [vcat(mvf[199], mvf[200])]
@@ -515,7 +584,7 @@ the two multivectors forces further merges, since the result has to be
 strongly accumulating again, and the function automatically finds the
 smallest such coarsening. The function [`mvf_is_strongly_accumulating`](@ref)
 accepts the same keyword `merge`, and then also checks that every merge
-set lies in a single multivector:
+set lies in a single multivector. For the example above we obtain
 
 ```julia
 ok, report = mvf_is_strongly_accumulating(ec, mvf2, dual2, fwd, bwd;
@@ -544,7 +613,7 @@ split into ``p`` subcollections ``\mathcal{C}_1, \ldots, \mathcal{C}_p``,
 which are numbered cyclically, i.e., the subcollection after
 ``\mathcal{C}_p`` is ``\mathcal{C}_1``. Then the closure of
 ``\mathcal{U}`` contains a periodic orbit of the flow, if the following
-hypotheses are satisfied:
+hypotheses are satisfied.
 
 * **(D)** No solution of the flow stays in one of the sets ``B_V`` for
   all times.
@@ -554,8 +623,8 @@ hypotheses are satisfied:
   ``\dim H_{2n+r}(\mathcal{U}) = \dim H_{2n+1+r}(\mathcal{U})`` for all
   integers ``n``. In other words, the dimensions agree in pairs of
   consecutive degrees, either in the pairs ``(0,1), (2,3), \ldots`` or in
-  the pairs ``(1,2), (3,4), \ldots``. This is for example the case for
-  the Conley index of an attracting periodic orbit, which has dimensions
+  the pairs ``(1,2), (3,4), \ldots``. This is for example the case for the
+  Conley index of an attracting periodic orbit, which has dimensions
   ``1, 1, 0, \ldots``, and for the index of a repelling periodic orbit in
   the plane, which has dimensions ``0, 1, 1``.
 * **(C1)** The number of subcollections satisfies ``p \ge 3``.
@@ -587,7 +656,7 @@ multivectors, and which contains an edge from ``V`` to ``W`` if the mouth
 of ``V`` intersects ``W``. Since the only way to leave a multivector is
 through its mouth, this digraph describes the dynamics of the multivector
 field at the level of multivectors. The following functions are
-available:
+available.
 
 * [`mvf_with_singletons`](@ref) adds the omitted singletons to a
   multivector field. The order of the original multivectors is preserved,
@@ -606,7 +675,7 @@ available:
   check is performed by [`check_cyclic_conditions`](@ref).
 
 For the periodic orbit of `cyclevf` from above, we first determine the
-Morse decomposition:
+Morse decomposition via
 
 ```julia
 ms = morse_sets(ec, mvf);
@@ -620,10 +689,25 @@ ms = morse_sets(ec, mvf);
 
 The first Morse set has the Conley index of an attracting periodic orbit,
 and the last one the Conley index of the unstable focus at the center. The
-two Morse sets with trivial Conley index are artifacts of the fairly
-coarse mesh, which do not affect the following discussion. The collection
-``\mathcal{C}`` of the multivectors in the first Morse set is obtained
-from the digraph of the complete multivector field:
+two Morse sets with trivial Conley index are artifacts of the regular
+mesh, and they do not affect the following discussion. They are thin rings
+between the focus and the periodic orbit, see the image further below, and
+they arise since the combinatorial flow can circulate around the center.
+Its transitions follow the rotation of the vector field around such a
+ring, and in each step they can spread sideways by about one triangle,
+while the actual solutions cross the ring only slowly. Such artificial
+Morse sets can be removed by more irregular meshes, or by building
+barriers into the triangulation. These barriers are *firewalls*, i.e.,
+closed curves of edges which the flow crosses in only one direction, and
+which therefore prevent the merging of multivectors across them, together
+with *dams*, i.e., arcs between consecutive firewalls which are crossed by
+the flow against its sense of rotation, and which therefore block the
+circulation in the annuli between the firewalls. This approach is
+described in detail in [thorpe:wanner:p25a; Section 2.2](@cite), where it
+is applied to the van der Pol equation.
+
+The collection ``\mathcal{C}`` of the multivectors in the first Morse set
+is obtained from the digraph of the complete multivector field.
 
 ```julia
 full = mvf_with_singletons(ec, mvf);
@@ -637,7 +721,7 @@ Hypothesis (L) requires the Lefschetz homology over the rationals, while
 the complex above uses the default field ``GF(2)``. Since the cells of a
 complex and their order do not depend on the field, the same complex over
 the rationals can be used to compute it. The vertex coordinates play no
-role in this computation, and they therefore do not have to be rescaled:
+role in this computation, and they therefore do not have to be rescaled.
 
 ```julia
 ecQ = create_simplicial_rectangle(30, 30, euclidean=true, p=0)
@@ -650,7 +734,7 @@ conley_index(ecQ, ms[1])
 
 Moreover, the mouth of the Morse set is empty, since it is an attractor,
 and [`strong_isoblock_sets`](@ref) confirms that its closure is a strong
-isolating block whose entry set is described by the mouth of its dual:
+isolating block whose entry set is described by the mouth of its dual.
 
 ```julia
 mouth, dualset, dualmouth, islc = strong_isoblock_sets(ec, ms[1], mvf, dual);
@@ -661,7 +745,7 @@ length(mouth), length(dualmouth), islc
 **Splitting into subcollections.** There are several ways to split the
 collection ``\mathcal{C}`` into subcollections. All of them return a
 vector `labels` with `labels[k]` between `1` and `p`, which gives the
-subcollection of the multivector `C[k]`:
+subcollection of the multivector `C[k]`.
 
 * [`cyclic_partition_angular`](@ref) uses the geometry of the plane. For
   every multivector, it computes the barycenter of its vertices, and it
@@ -683,7 +767,7 @@ subcollection of the multivector `C[k]`:
 
 **Checking the hypotheses.** The combinatorial hypotheses (C2), (C3),
 and (C4), as well as hypothesis (D) up to sampling, can be checked with
-the following two functions:
+the following two functions.
 
 * [`check_cyclic_conditions`](@ref) checks the hypotheses (C2), (C3), and
   (C4). It expects the Lefschetz complex, the complete multivector field,
@@ -727,8 +811,7 @@ multivector in ``\mathcal{C}``, and ``f = 1`` means that the path has
 already visited ``\mathcal{C}_{i+2}`` since its start, while ``f = 0``
 means that it has not. Every path starts with ``f = 0``. When the path
 moves along an edge from ``V`` to the next multivector ``W``, the flag is
-updated by the following rule: If ``W`` belongs to
-``\mathcal{C}_{i+2}``, then the flag is switched on, and otherwise it
+switched on if ``W`` belongs to ``\mathcal{C}_{i+2}``, and otherwise it
 keeps its previous value. In particular, once the flag has been switched
 on, it stays on for the rest of the path. For example, if ``V`` lies in
 ``\mathcal{C}_i``, ``W`` in ``\mathcal{C}_{i+2}``, and ``X`` in
@@ -738,14 +821,14 @@ records that this path has reached ``\mathcal{C}_{i+1}`` only after
 passing through ``\mathcal{C}_{i+2}``, which violates (C4). In contrast,
 a direct edge from ``V`` to ``X`` leads from ``(V, 0)`` to ``(X, 0)``.
 
-A pair ``(V, f)`` is a *goal* if either the mouth of ``V`` lies in the mouth of
-``\mathcal{U}``, or if ``V \in \mathcal{C}_{i+1}`` and ``f = 0``.
+A pair ``(V, f)`` is a *goal* if either the mouth of ``V`` lies in the
+mouth of ``\mathcal{U}``, or if ``V \in \mathcal{C}_{i+1}`` and ``f = 0``.
 Finally, a pair is called *safe* if every maximal path starting at it
-reaches a goal. The safe pairs are characterized by the following
-recursive rule: A pair is safe if and only if it is a goal, or if it has
-at least one successor and all of its successors are safe. Note that a
-pair without successors corresponds to the end of a maximal path, and it
-is therefore only safe if it is a goal.
+reaches a goal. The safe pairs can be characterized recursively, since a
+pair is safe if and only if it is a goal, or if it has at least one
+successor and all of its successors are safe. Note that a pair without
+successors corresponds to the end of a maximal path, and it is therefore
+only safe if it is a goal.
 
 For a fixed index ``i``, the iteration considers all ``2 |\mathcal{C}|``
 pairs ``(V, f)`` with ``V \in \mathcal{C}``, i.e., two copies of every
@@ -753,7 +836,7 @@ multivector, and all edges of the multivector digraph between
 multivectors in ``\mathcal{C}``. Every such edge from ``V`` to ``W``
 gives one edge starting at ``(V, 0)`` and one edge starting at
 ``(V, 1)``, whose targets are determined by the flag rule above. The
-computation then proceeds in the following steps:
+computation then proceeds in the following three steps.
 
 * *Initialization.* Every goal is marked as safe and put on a to-do list.
   Every other pair is marked as not yet safe, and it receives a counter,
@@ -769,24 +852,24 @@ computation then proceeds in the following steps:
   on the to-do list as well. The information thus travels against the
   direction of the edges, which explains the term *backward*.
 * *Termination.* The propagation is repeated until the to-do list is
-  empty. At this point, applying the recursive rule does not mark any new
-  pair as safe, i.e., a fixed point has been reached, and all pairs which
-  have not been marked are not safe.
+  empty. At this point, applying the recursive characterization does not
+  mark any new pair as safe, i.e., a fixed point has been reached, and all
+  pairs which have not been marked are not safe.
 
-The order in which the pairs are taken from the to-do list does not
-affect the result, since a pair is marked as safe exactly when all of its
+The order in which the pairs are taken from the to-do list does not affect
+the result, since a pair is marked as safe exactly when all of its
 successors have been marked, regardless of the order in which this
 happens. Every pair enters the to-do list at most once, and therefore
 every edge between pairs is processed at most once. Since every edge of
-the multivector digraph gives exactly two edges between pairs, the cost
-of the iteration is linear in the size of the multivector digraph, i.e.,
+the multivector digraph gives exactly two edges between pairs, the cost of
+the iteration is linear in the size of the multivector digraph, i.e.,
 proportional to the number of multivectors in ``\mathcal{C}`` plus the
-number of edges between them, for every index ``i``. Pairs on a cycle which never reaches a goal wait
-for each other, their counters never reach zero, and they are correctly
-classified as not safe. Similarly, a pair without successors which is not
-a goal starts with the counter zero, but since it never enters the to-do
-list, it is not marked as safe. This is correct, since a maximal path
-ends at such a pair without reaching a goal.
+number of edges between them, for every index ``i``. Pairs on a cycle
+which never reaches a goal wait for each other, their counters never reach
+zero, and they are correctly classified as not safe. Similarly, a pair
+without successors which is not a goal starts with the counter zero, but
+since it never enters the to-do list, it is not marked as safe. This is
+correct, since a maximal path ends at such a pair without reaching a goal.
 
 Hypothesis (C4) holds for ``\mathcal{C}_i`` if and only if the pair
 ``(V, 0)`` is safe for every ``V \in \mathcal{C}_i``, and the entry
@@ -797,7 +880,7 @@ the attractor computation in reachability games.
 
 For the periodic orbit of `cyclevf`, the angular partition works for all
 tested values of `p`. Since the orbit is traversed counterclockwise, we use
-the default numbering:
+the default numbering and obtain
 
 ```julia
 labels = cyclic_partition_angular(ec, full, C, 4; center=[2.0, 2.0]);
@@ -807,7 +890,7 @@ check_cyclic_conditions(ec, full, C, labels, 4; out=out, mouths=mouths)
 ```
 
 If the subcollections are numbered against the direction of the flow,
-then (C4) fails for every start multivector, as it should:
+then (C4) fails for every start multivector, as it should.
 
 ```julia
 labels = cyclic_partition_angular(ec, full, C, 4; center=[2.0, 2.0],
@@ -818,7 +901,7 @@ check_cyclic_conditions(ec, full, C, labels, 4; out=out, mouths=mouths)
 ```
 
 Finally, the direction test for (D) succeeds for every multivector, with
-a comfortable margin:
+a comfortable margin.
 
 ```julia
 values, diameters = check_brick_lyapunov(ec, full, C, cyclevf);
@@ -832,6 +915,21 @@ minimum(values)
 Thus, up to the sampling in the computation of the transitions and in the
 direction test, all hypotheses are satisfied, and the closure of the first
 Morse set contains a periodic orbit.
+
+![The Morse sets of the planar periodic orbit example (left) and the four subcollections of the Morse set of the periodic orbit (right)](img/strongmvf_cycle2d.png)
+
+The image shows the result of these computations. The left panel contains
+the four Morse sets, colored by their Conley indices. The Morse set of the
+periodic orbit is the large annulus, the Morse set of the unstable focus
+lies at the center, and the two thin rings between them are the artificial
+Morse sets with trivial Conley index discussed above. The right panel
+shows the multivectors of the first Morse set, where every subcollection
+of the angular partition is drawn in its own color. The subcollections
+follow each other counterclockwise, which is the direction of the flow.
+The image was created with [`plot_simplicial_morse`](@ref) and
+[`plot_simplicial_mvf`](@ref), and the complete script can be found in the
+file `misc/examples/strong_mvf/periodic2d_figure.jl` of the package
+repository.
 
 **Removing small cycles.** On coarse or unstructured meshes, the
 multivector digraph sometimes contains small cycles along which the flow
@@ -850,7 +948,7 @@ set, and the checks can be repeated for the resulting coarser multivector
 field. Since the result is again strongly accumulating, the criterion for
 periodic orbits applies to it as well. The price for the merging is that
 the merged multivectors are larger, so that hypothesis (D) has to be
-checked for them again. In the example above, no such cycles exist:
+checked for them again. In the example above, no such cycles exist.
 
 ```julia
 theta = zeros(length(C))
@@ -867,7 +965,7 @@ If `cycles` were not empty, the corrected multivector field would be
 computed via
 
 ```julia
-merge = [reduce(vcat, full[cyc]) for cyc in cycles]
+merge = Vector{Int}[reduce(vcat, full[cyc]) for cyc in cycles]
 mvf2, dual2 = create_strong_mvf(ec, fwd, bwd; merge=merge);
 ```
 
@@ -886,7 +984,7 @@ end
 The periodic orbit is the unit circle in the plane ``x_3 = 0``, and the
 origin is an unstable focus. We use a tetrahedral mesh of the box
 ``[-2,2]^2 \times [-1,1]``, see [Meshing in 3D](@ref meshing3d_loading)
-for the package `TetGen.jl`:
+for the package `TetGen.jl`.
 
 ```julia
 using TetGen
@@ -913,7 +1011,7 @@ The first Morse set contains the periodic orbit, and the second one the
 unstable focus. The angular partition of the previous example is only
 available in the plane. We therefore compute the angle of the barycenter
 of every multivector directly, and we use it both for the labels and for
-the search for small cycles:
+the search for small cycles.
 
 ```julia
 full = mvf_with_singletons(ec, mvf);
@@ -937,21 +1035,35 @@ minimum(values), count(<=(0), values)
 # (0.29924759805640333, 0)
 ```
 
-All hypotheses are satisfied, up to sampling. We would like to point out
-that the factor `4.0` in the vector field is important for this example.
-Without it, the rotation rate of the unstable focus at the origin equals
-its expansion rate, and on this mesh the finest strongly accumulating
-multivector field then consists of a single Morse set which contains both
-the focus and the periodic orbit. Near such *strongly rotating foci*, the
-merging of multivectors propagates around the equilibrium, and one has to
-use meshes which are adapted to the flow, see [thorpe:wanner:p25a](@cite)
-for a detailed discussion and for examples.
+All hypotheses are satisfied, up to sampling.
+
+![The Morse sets of the periodic orbit example in three dimensions, clipped at x₂ = 0 (left), and the six subcollections of the Morse set of the periodic orbit, seen from above (right)](img/strongmvf_cycle3d.png)
+
+In the left panel, the tetrahedral mesh and the two Morse sets are clipped
+at the plane ``{x_2 = 0}``, so that the Morse set of the unstable focus
+becomes visible inside the Morse set of the periodic orbit. The right
+panel shows the Morse set of the periodic orbit from above, where each of
+the six subcollections is drawn in its own color. The image was created
+with the function [`plot_simplicial3d_morse`](@ref), see the section
+[Three-Dimensional Plotting with Makie](@ref), and the complete script can
+be found in the file `misc/examples/strong_mvf/periodic3d_figure.jl` of
+the package repository.
+
+We would like to point out that the factor `4.0` in the vector field is
+important for this example. Without it, the rotation rate of the unstable
+focus at the origin equals its expansion rate, and on this mesh the finest
+strongly accumulating multivector field then consists of a single Morse
+set which contains both the focus and the periodic orbit. Near such
+*strongly rotating foci*, the merging of multivectors propagates around
+the equilibrium, and one has to use meshes which are adapted to the flow,
+see [thorpe:wanner:p25a](@cite) for a detailed discussion and for
+examples.
 
 ## [References](@id refstrongmvf)
 
 See the [full bibliography](@ref References) for a complete list
 of references cited throughout this documentation. This section cites
-the following references:
+the following references.
 
 ```@bibliography
 Pages = ["strongmvf.md"]

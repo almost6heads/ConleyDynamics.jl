@@ -67,38 +67,44 @@ used to remove combinatorial artifacts of a mesh, for example a small
 cycle in the multivector digraph (see `mvf_digraph`) which does not
 reflect the dynamics, by merging the union of its multivectors.
 
-The boundary of the domain is described by the *exit cells*, through
-which the flow leaves the domain, and the *entrance cells*, through which
-it enters. Cells at which the flow touches the boundary from outside belong
-to both families. If `exitcells` and `entrancecells` are not given, they
-are inferred from the transitions of the boundary faces of codimension
-one: Such a face is an exit cell if only its backward transition reaches
-its toplex, an entrance cell if only its forward transition does, and both
-if neither does. The two families are then the closures of these faces. A
+The boundary of the domain is described by the *exit cells*, through which
+the flow leaves the domain, and the *entrance cells*, through which it
+enters. Cells at which the flow touches the boundary from outside belong to
+both families. If `exitcells` and `entrancecells` are not given, they are
+inferred from the transitions of the boundary faces of codimension one:
+Such a face is an exit cell if only its backward transition reaches its
+toplex, an entrance cell if only its forward transition does, and both if
+neither does. The two families are then the closures of these faces. A
 boundary face whose transitions reach its toplex in both directions
-violates the assumptions, and leads to an error. The forward field is
-defined on all cells except the exit cells, and the dual field on all cells
-except the entrance cells. Thus, the exit cells do not belong to any
-multivector of `mvf`, and if there are exit cells, then Morse sets and
-Conley indices have to be computed on the complex without them, see for
-example `remove_exit_set`. The function raises an error if one of the
-families is not closed, if a cell outside the exit cells has no forward
-transition, or if a cell outside the entrance cells has no backward
-transition. The last two conditions are sampled versions of the
-assumption that every cell can be left in forward and in backward time.
+violates the assumptions, and leads to an error. This includes faces which
+contain a point of tangency, internal or external. A tangency in a boundary
+cell of higher codimension, such as a vertex shared by an exit face and an
+entrance face, makes this cell both an exit and an entrance cell, i.e., it
+is treated as an external tangency. Internal tangencies are therefore not
+detected, and the assumption that there are none has to be verified
+separately. The forward field is defined on all cells except the exit
+cells, and the dual field on all cells except the entrance cells. Thus, the
+exit cells do not belong to any multivector of `mvf`, and if there are exit
+cells, then Morse sets and Conley indices have to be computed on the
+complex without them, see for example `remove_exit_set`. The function
+raises an error if one of the families is not closed, if a cell outside the
+exit cells has no forward transition, or if a cell outside the entrance
+cells has no backward transition. The last two conditions are sampled
+versions of the assumption that every cell can be left in forward and in
+backward time.
 
-The construction, including the keyword `merge`, is Theorem "Finest
-strongly accumulating multivector field" of the paper *Global dynamics via multivector fields on Lefschetz
-complexes*. It formalizes the merging procedure of Justin Thorpe in his
-dissertation *Periodic Orbits in the Setting of Combinatorial Dynamics*
-(George Mason University, 2026), which was implemented in pull request #10.
-The implementation keeps one union-find structure for each of the two
-multivector fields. Whenever two blocks containing toplexes are merged in
-one field, the corresponding toplexes are merged in the other field, and
-local closedness is restored incrementally, by checking only the closure
-and the star of the cells of the smaller block after each merge. Every
-merge is forced, so the result is the finest multivector field with the
-required properties.
+The construction, including the keyword `merge`, is Theorem "Finest strongly
+accumulating multivector field" of the paper *Global dynamics via
+multivector fields on Lefschetz complexes*. It formalizes the merging
+procedure of Justin Thorpe in his dissertation *Periodic Orbits in the
+Setting of Combinatorial Dynamics* (George Mason University, 2026), which
+was implemented in pull request #10. The implementation keeps one union-find
+structure for each of the two multivector fields. Whenever two blocks
+containing toplexes are merged in one field, the corresponding toplexes are
+merged in the other field, and local closedness is restored incrementally,
+by checking only the closure and the star of the cells of the smaller block
+after each merge. Every merge is forced, so the result is the finest
+multivector field with the required properties.
 """
 function create_strong_mvf(lc::AbstractComplex, fwd::Vector{Vector{Int}},
                            bwd::Vector{Vector{Int}};
@@ -151,7 +157,8 @@ function create_strong_mvf(lc::AbstractComplex, fwd::Vector{Vector{Int}},
 
     for S in merge
         all(c -> 1 <= c <= ncells, S) ||
-            throw(ArgumentError("create_strong_mvf: a merge set contains an invalid cell index"))
+            throw(ArgumentError("create_strong_mvf: a merge set contains " *
+                                "an invalid cell index"))
         if any(c -> isexit[c], S)
             throw(ArgumentError("create_strong_mvf: the merge set starting with cell " *
                                 "$(S[1]) contains exit cells"))
@@ -305,8 +312,9 @@ function create_strong_mvf(lc::AbstractComplex, fwd::Vector{Vector{Int}},
             excluded[t[1]] && continue
             for m in 2:length(t)
                 if excluded[t[m]]
-                    throw(ArgumentError("create_strong_mvf: the $name transition " *
-                                        "of cell $(t[1]) reaches the boundary cell $(t[m])"))
+                    throw(ArgumentError("create_strong_mvf: the $name " *
+                                        "transition of cell $(t[1]) reaches " *
+                                        "the boundary cell $(t[m])"))
                 end
                 push!(queue, (f, t[1], t[m]))
             end
@@ -366,12 +374,16 @@ function create_strong_mvf(lc::AbstractComplex, fwd::Vector{Vector{Int}},
     mvf2dual = zeros(Int, length(mvf))
     for k in 1:length(mvf)
         t = toprep[1][findroot(1, mvf[k][1])]
-        t == 0 || (mvf2dual[k] = dualindex[findroot(2, t)])
+        if t != 0
+            mvf2dual[k] = dualindex[findroot(2, t)]
+        end
     end
     dual2mvf = zeros(Int, length(dualmvf))
     for k in 1:length(dualmvf)
         t = toprep[2][findroot(2, dualmvf[k][1])]
-        t == 0 || (dual2mvf[k] = mvfindex[findroot(1, t)])
+        if t != 0
+            dual2mvf[k] = mvfindex[findroot(1, t)]
+        end
     end
 
     # Return the multivector fields and the information
@@ -463,7 +475,8 @@ with the optional boundary cells, merge sets, and the keyword `details`.
 See `create_strong_mvf` for a description of the result, and of the
 dictionary `info` which is returned in addition if `details=true`.
 """
-function create_spatial_strong_mvf(lc::AbstractComplex, coords::Vector{<:Vector{<:Real}}, vf;
+function create_spatial_strong_mvf(lc::AbstractComplex,
+                                   coords::Vector{<:Vector{<:Real}}, vf;
                                    npts::Int=3, exitcells=nothing, entrancecells=nothing,
                                    merge::Vector{Vector{Int}}=Vector{Vector{Int}}(),
                                    details::Bool=false)
@@ -545,8 +558,9 @@ function strong_mvf_boundary_cells(lc::AbstractComplex, fwd::Vector{Vector{Int}}
     if !isempty(mixed)
         throw(ArgumentError("create_strong_mvf: the flow enters and leaves the " *
                             "domain through $(length(mixed)) boundary faces, for " *
-                            "example the cells $(mixed[1:min(5,end)]). Refine the " *
-                            "mesh near these faces, or specify exitcells and " *
+                            "example the cells $(mixed[1:min(5,end)]). Adapt the " *
+                            "mesh so that boundary tangencies lie at cells of " *
+                            "higher codimension, or specify exitcells and " *
                             "entrancecells"))
     end
 

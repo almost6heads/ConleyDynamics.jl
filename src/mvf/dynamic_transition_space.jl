@@ -194,7 +194,8 @@ function strong_mvf_dual_merging(lc::AbstractComplex, fwd::Vector{Vector{Int}},
                     firstdual[c] = k
                 elseif firstdual[c] != k
                     clean = false
-                    t1 = first(c2 for c2 in allmvf[firstdual[c]] if lc.dimensions[c2] == lc.dim)
+                    t1 = first(c2 for c2 in allmvf[firstdual[c]]
+                               if lc.dimensions[c2] == lc.dim)
                     t2 = first(c2 for c2 in allmvf[k] if lc.dimensions[c2] == lc.dim)
                     push!(base, [t1, t2])
                 end

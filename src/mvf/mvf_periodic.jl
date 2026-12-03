@@ -78,9 +78,11 @@ function check_cyclic_conditions(lc::AbstractComplex, mvf::Vector{Vector{Int}},
     #
     p >= 3 || throw(ArgumentError("check_cyclic_conditions: p has to be at least 3"))
     length(labels) == length(C) ||
-        throw(ArgumentError("check_cyclic_conditions: labels and C must have the same length"))
+        throw(ArgumentError("check_cyclic_conditions: labels and C must have " *
+                            "the same length"))
     all(l -> 1 <= l <= p, labels) ||
-        throw(ArgumentError("check_cyclic_conditions: the labels have to lie between 1 and p"))
+        throw(ArgumentError("check_cyclic_conditions: the labels have to lie " *
+                            "between 1 and p"))
     if (out === nothing) || (mouths === nothing)
         out, _, mouths = mvf_digraph(lc, mvf)
     else
@@ -206,6 +208,10 @@ function check_brick_lyapunov(lc::AbstractComplex, coords::Vector{<:Vector{<:Rea
     diameters = zeros(length(C))
 
     Threads.@threads for k in 1:length(C)
+
+        # Collect the vertices X of all cells of the multivector, and the
+        # normalized vector field samples G on the barycentric grids
+
         G = Vector{Vector{Float64}}()
         X = Vector{Vector{Float64}}()
         for c in mvf[C[k]]
@@ -223,9 +229,17 @@ function check_brick_lyapunov(lc::AbstractComplex, coords::Vector{<:Vector{<:Rea
         diameters[k] = isempty(X) ? 0.0 : maximum(norm(a - b) for a in X, b in X)
         isempty(G) && continue
 
+        # Determine the direction v, and the smallest inner product of v
+        # with the samples. For method=:optimal, the point x of smallest
+        # norm in the convex hull of G is found by the Frank-Wolfe
+        # iteration, which moves x toward the sample with the smallest
+        # inner product with x.
+
         if method == :mean
             s = sum(G)
-            norm(s) > 0 && (values[k] = minimum(dot(s / norm(s), g) for g in G))
+            if norm(s) > 0
+                values[k] = minimum(dot(s / norm(s), g) for g in G)
+            end
         else
             x = sum(G) / length(G)
             for _ in 1:iters
@@ -241,6 +255,8 @@ function check_brick_lyapunov(lc::AbstractComplex, coords::Vector{<:Vector{<:Rea
             end
         end
     end
+
+    # Return the smallest inner products and the diameters
 
     return values, diameters
 end
@@ -271,19 +287,19 @@ Find the cycles of a digraph which stay within short windows of a cyclic
 parameter.
 
 The adjacency lists `out` describe a digraph, for example the multivector
-digraph from `mvf_digraph`, `C` is a set of its vertices, and `param[k]`
-is a parameter in `[0,1)` of the vertex `C[k]`, for example the relative
+digraph from `mvf_digraph`, `C` is a set of its vertices, and `param[k]` is
+a parameter in `[0,1)` of the vertex `C[k]`, for example the relative
 position along a periodic orbit. For each of the `nwindows` windows of
 length `width`, which start at the points `w / nwindows`, the function
-computes the strongly connected components of the subgraph induced by
-the vertices of `C` with parameter in the window. It returns the vector
-`cycles` of the components with more than one vertex, without
-repetitions. Every component is a sorted vector of vertices of the
-digraph, i.e., of elements of `C` such as multivector indices, and not of
-positions in `C`. The components are sorted by their smallest vertex, and
-the result is empty if there are no such cycles. Such a component is a cycle in the digraph along
-which the parameter does not advance, and it prevents hypothesis (C4) of
-`check_cyclic_conditions`. If it is an artifact of the mesh, the union
+computes the strongly connected components of the subgraph induced by the
+vertices of `C` with parameter in the window. It returns the vector
+`cycles` of the components with more than one vertex, without repetitions.
+Every component is a sorted vector of vertices of the digraph, i.e., of
+elements of `C` such as multivector indices, and not of positions in `C`.
+The components are sorted by their smallest vertex, and the result is empty
+if there are no such cycles. Such a component is a cycle in the digraph
+along which the parameter does not advance, and it prevents hypothesis (C4)
+of `check_cyclic_conditions`. If it is an artifact of the mesh, the union
 of its multivectors can be passed to `create_strong_mvf` as a merge set.
 """
 function cyclic_local_cycles(out::Vector{Vector{Int}}, C::Vector{Int},
@@ -293,11 +309,19 @@ function cyclic_local_cycles(out::Vector{Vector{Int}}, C::Vector{Int},
     # Strongly connected components within windows of the parameter
     #
     length(param) == length(C) ||
-        throw(ArgumentError("cyclic_local_cycles: param and C must have the same length"))
+        throw(ArgumentError("cyclic_local_cycles: param and C must have the " *
+                            "same length"))
+
+    # Map the vertices of C to their positions
+
     pos = Dict{Int,Int}()
     for k in 1:length(C)
         pos[C[k]] = k
     end
+
+    # For every window, build the subgraph induced by the positions S of
+    # the vertices in the window, and find its strongly connected components
+
     found = Set{Vector{Int}}()
     for w in 0:(nwindows - 1)
         S = [k for k in 1:length(C) if mod(param[k] - w / nwindows, 1.0) < width]
@@ -317,5 +341,8 @@ function cyclic_local_cycles(out::Vector{Vector{Int}}, C::Vector{Int},
             length(comp) > 1 && push!(found, sort(C[S[comp]]))
         end
     end
+
+    # Return the components, sorted by their smallest vertex
+
     return sort(collect(found), by=first)
 end
