@@ -92,10 +92,12 @@ function check_cyclic_conditions(lc::AbstractComplex, mvf::Vector{Vector{Int}},
 
     # (C2) and (C3): closures of the unions of the subcollections
 
-    Ucells = reduce(vcat, mvf[C]; init=Int[])
+    # The keyword init of reduce would disable the fast method of
+    # reduce(vcat, ...), which then takes quadratic time
+    cellunion(V) = isempty(V) ? Int[] : reduce(vcat, V)
+    Ucells = cellunion(mvf[C])
     moU = Set(setdiff(lefschetz_closure(lc, Ucells), Ucells))
-    cls = [Set(lefschetz_closure(lc, reduce(vcat, mvf[C[labels .== i]]; init=Int[])))
-           for i in 1:p]
+    cls = [Set(lefschetz_closure(lc, cellunion(mvf[C[labels .== i]]))) for i in 1:p]
     C2 = all(!isempty(intersect(cls[i], cls[mod1(i + 1, p)])) for i in 1:p)
     C3 = all(isempty(intersect(cls[i], cls[j])) for i in 1:p, j in 1:p
              if !(mod(j - i, p) in (0, 1, p - 1)))

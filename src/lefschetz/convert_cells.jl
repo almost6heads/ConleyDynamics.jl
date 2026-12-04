@@ -98,7 +98,8 @@ function cellsubsets_to_cells(lc::AbstractComplex, css::CellSubsets)
 
     # Merge the sets
 
-    csI = sort(unique(reduce(vcat, cssI; init=Int[])))
+    # (no init keyword in reduce: it disables the fast reduce(vcat, ...))
+    csI = isempty(cssI) ? Int[] : sort(unique(reduce(vcat, cssI)))
 
     # Return the result
 

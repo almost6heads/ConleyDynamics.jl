@@ -39,7 +39,9 @@ function mvf_neighborhood(lc::AbstractComplex, mvf::CellSubsets,
 
     # Append the missing singletons to the mvf
 
-    critical = setdiff(collect(1:lc.ncells), reduce(vcat, mvfI; init=Int[]))
+    # (no init keyword in reduce: it disables the fast reduce(vcat, ...))
+    mvfcells = isempty(mvfI) ? Int[] : reduce(vcat, mvfI)
+    critical = setdiff(collect(1:lc.ncells), mvfcells)
     for k in critical
         push!(mvfI, [k])
     end

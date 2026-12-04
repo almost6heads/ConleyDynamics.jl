@@ -617,12 +617,17 @@ function morse_delta(bnd::SparseMatrix, match::Matching; parallel::Bool=false)
         end
     end
 
-    # Construct the new boundary matrix
+    # Construct the new boundary matrix (no init keyword in reduce: it
+    # disables the fast reduce(vcat, ...))
 
-    D = sparse_from_lists(lproj, lproj, bnd.char, bnd.zero, bnd.one,
-                          reduce(vcat, rlists; init=Int[]),
-                          reduce(vcat, clists; init=Int[]),
-                          reduce(vcat, vlists; init=Vector{typeof(bnd.zero)}()))
+    if nchunks == 0
+        rows, cols, vals = Int[], Int[], Vector{typeof(bnd.zero)}()
+    else
+        rows = reduce(vcat, rlists)
+        cols = reduce(vcat, clists)
+        vals = reduce(vcat, vlists)
+    end
+    D = sparse_from_lists(lproj, lproj, bnd.char, bnd.zero, bnd.one, rows, cols, vals)
     return D, cproj
 end
 
