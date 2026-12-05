@@ -68,10 +68,14 @@ end
     # --- Multivector regions, one series per role ---
     # A multivector which is only partly in S is drawn hatched as "split".
     # This only happens if S is not an isolating block.
-    roles = ((:other, "outside", mv -> _isoblock_part(mv, inS) == 0,               0.35, :solid),
-             (:block, "block",   mv -> _isoblock_part(mv, inS) == 2 && !inI[mv[1]], 0.55, :solid),
-             (:inv,   "Inv S",   mv -> _isoblock_part(mv, inS) == 2 && inI[mv[1]],  0.8,  :solid),
-             (:block, "split",   mv -> _isoblock_part(mv, inS) == 1,               0.9,  :x))
+    isout(mv)   = _isoblock_part(mv, inS) == 0
+    isblock(mv) = (_isoblock_part(mv, inS) == 2) && !inI[mv[1]]
+    isinv(mv)   = (_isoblock_part(mv, inS) == 2) && inI[mv[1]]
+    issplit(mv) = _isoblock_part(mv, inS) == 1
+    roles = ((:other, "outside", isout,   0.35, :solid),
+             (:block, "block",   isblock, 0.55, :solid),
+             (:inv,   "Inv S",   isinv,   0.8,  :solid),
+             (:block, "split",   issplit, 0.9,  :x))
     for (role, name, sel, alpha, fs) in roles
         xs, ys = _isoblock_regions(ec, filter(sel, data.mvs), r)
         isempty(xs) && continue
