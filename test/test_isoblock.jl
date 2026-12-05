@@ -167,7 +167,7 @@ using Random
         rng = MersenneTwister(33)
         for trial in 1:30
             lc = random_simplicial(rng)
-            mvs, _ = ConleyDynamics.isoblock_partition(lc, random_mvf(lc, rng))
+            mvs, _ = ConleyDynamics.isoblock_partition(lc, random_mvf(lc, rng), "test")
             n = lc.ncells
             nxt = zeros(Int, n)
             for mv in mvs
@@ -291,7 +291,7 @@ using Random
             _, res = largest_isoblock(lc, mvf, A, B; weight=w, details=true)
             @test (res.status != :infeasible) == !any(in(Bsat), H)
             res.status == :infeasible && continue
-            mvs, mvid = ConleyDynamics.isoblock_partition(lc, mvf)
+            mvs, mvid = ConleyDynamics.isoblock_partition(lc, mvf, "test")
             Hind = ConleyDynamics.isoblock_vhull(lc, mvs, mvid, ConleyDynamics.isoblock_indicator(n, A))
             @test findall(Hind) == sort(H)
 
@@ -335,6 +335,16 @@ using Random
         @test_throws ArgumentError largest_isoblock(lc, [[j["a"], j["abc"]]], [], [])
         @test_throws ArgumentError largest_isoblock(lc, [[j["a"], j["ab"]], [j["ab"], j["abc"]]], [], [])
         @test_throws ArgumentError IsoblockDetails(0, 0, :given)
+
+        # Indices out of range and Bool vectors are rejected, and the
+        # messages name the function which was called
+
+        @test_throws ArgumentError largest_isoblock(lc, [], [lc.ncells + 1], [])
+        @test_throws ArgumentError largest_isoblock(lc, [], [0], [])
+        @test_throws ArgumentError largest_isoblock(lc, [], trues(3), [])
+        msg = "largest_isoblock: The multivectors overlap in cell $(j["ab"])"
+        @test_throws ArgumentError(msg) largest_isoblock(lc, [[j["a"], j["ab"]],
+                                                              [j["ab"], j["abc"]]], [], [])
     end
 
     @testset "invariant_part" begin
@@ -400,6 +410,7 @@ using Random
         w[i["3"]] = 1.0
         @test isoblock_component(lc, [], S; weight=w) == c1
         @test_throws ArgumentError isoblock_component(lc, [], [i["1"]], [i["2"]])
+        @test_throws ArgumentError isoblock_component(lc, [], S, [lc.ncells + 1])
 
         # The input has to be an isolating block
 
@@ -461,6 +472,13 @@ using Random
               for c in convert_spatial_coordinates(coords, [0.0, 0.0, 0.0], [1.0, 1.0, 1.0])]
         eb = lefschetz_to_euclidean(lc, cP)
         @test sum(cell_measures(eb)[eb.dimensions .== 3]) ≈ 1.0
+
+        # The vertices of a hexahedron can be listed in any order
+
+        cperm = [eb.dimensions[c] == 3 ? eb.coords[c][randperm(rng, 8)] : eb.coords[c]
+                 for c in 1:eb.ncells]
+        ep = EuclideanComplex(eb.labels, eb.dimensions, eb.boundary, cperm)
+        @test cell_measures(ep) ≈ cell_measures(eb)
         b4 = lefschetz_to_euclidean(lc, [vcat(p, 0.0) for p in coords])
         @test_throws ArgumentError cell_measures(b4, [findfirst(==(3), b4.dimensions)])
     end
@@ -480,6 +498,8 @@ using Random
         @test_throws ArgumentError largest_isoblock(lcp, [], [], []; weight=:measure)
         @test_throws ArgumentError largest_isoblock(lcp, [], [], []; weight=[1, -1, 1])
         @test_throws ArgumentError largest_isoblock(lcp, [], [], []; weight=:nonsense)
+        @test_throws ArgumentError largest_isoblock(lcp, [], [], []; weight=Any[1, "a", 1])
+        @test largest_isoblock(lcp, [], [], []; weight=Any[1, 2.5, 1]) == [1, 2, 3]
 
         # Real weights are optimal for the trivial field
 

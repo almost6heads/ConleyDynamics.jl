@@ -69,8 +69,8 @@ end
     # A multivector which is only partly in S is drawn hatched as "split".
     # This only happens if S is not an isolating block.
     isout(mv)   = _isoblock_part(mv, inS) == 0
-    isblock(mv) = (_isoblock_part(mv, inS) == 2) && !inI[mv[1]]
-    isinv(mv)   = (_isoblock_part(mv, inS) == 2) && inI[mv[1]]
+    isblock(mv) = (_isoblock_part(mv, inS) == 2) && (_isoblock_part(mv, inI) < 2)
+    isinv(mv)   = (_isoblock_part(mv, inS) == 2) && (_isoblock_part(mv, inI) == 2)
     issplit(mv) = _isoblock_part(mv, inS) == 1
     roles = ((:other, "outside", isout,   0.35, :solid),
              (:block, "block",   isblock, 0.55, :solid),
@@ -164,7 +164,7 @@ function _isoblock_plotdata(ec::EuclideanComplex, S::AbstractVector,
     ConleyDynamics._check_coords2d(ec, fname)
     SI = ConleyDynamics.isoblock_cells(ec, S, fname)
     mvfI = ConleyDynamics.isoblock_cellsubsets(ec, mvf, fname)
-    mvs, _ = ConleyDynamics.isoblock_partition(ec, mvfI)
+    mvs, _ = ConleyDynamics.isoblock_partition(ec, mvfI, fname)
     if inv === :auto
         invI = invariant_part(ec, mvfI, SI)
     elseif inv === nothing

@@ -126,7 +126,7 @@ function isoblock_compute(lc::AbstractComplex, mvf::AbstractVector,
     wr = isoblock_raw_weights(lc, weight, fname)
     w, w0, scale, K = isoblock_weights(wr)
     report(x) = scale == 1.0 ? x : round(x / scale; sigdigits=12)
-    mvs, mvid = isoblock_partition(lc, isoblock_cellsubsets(lc, mvf, fname))
+    mvs, mvid = isoblock_partition(lc, isoblock_cellsubsets(lc, mvf, fname), fname)
     Aind = isoblock_indicator(n, isoblock_cells(lc, A, fname))
     Bind = isoblock_saturate(isoblock_indicator(n, isoblock_cells(lc, B, fname)), mvs)
 

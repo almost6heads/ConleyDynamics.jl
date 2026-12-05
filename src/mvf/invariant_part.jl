@@ -24,7 +24,7 @@ function invariant_part(lc::AbstractComplex, mvf::AbstractVector, S::AbstractVec
     #
     fname  = "invariant_part"
     n      = lc.ncells
-    mvs, mvid = isoblock_partition(lc, isoblock_cellsubsets(lc, mvf, fname))
+    mvs, mvid = isoblock_partition(lc, isoblock_cellsubsets(lc, mvf, fname), fname)
     inS    = isoblock_indicator(n, isoblock_cells(lc, S, fname))
     facets = lc.boundary.columns::Vector{Vector{Int}}
 

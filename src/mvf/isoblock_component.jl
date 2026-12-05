@@ -29,7 +29,7 @@ function isoblock_component(lc::AbstractComplex, mvf::AbstractVector,
     #
     fname = "isoblock_component"
     n = lc.ncells
-    mvs, mvid = isoblock_partition(lc, isoblock_cellsubsets(lc, mvf, fname))
+    mvs, mvid = isoblock_partition(lc, isoblock_cellsubsets(lc, mvf, fname), fname)
     inS = isoblock_indicator(n, isoblock_cells(lc, S, fname))
     AI  = isoblock_cells(lc, A, fname)
 

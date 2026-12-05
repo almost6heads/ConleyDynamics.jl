@@ -15,8 +15,9 @@ Lengths, areas, and the volumes of tetrahedra are computed in any
 ambient dimension. The area of a quadrilateral is the area of the
 polygon which is bounded by its four edges, so that it is correct also
 for planar quadrilaterals which are not convex. Hexahedra need ambient
-dimension 3 and the binary vertex order of `create_cubical_box`, and
-their volume is the exact volume of the trilinear image of the unit cube.
+dimension 3, and their volume is the exact volume of the trilinear image
+of the unit cube. The order of their vertices is determined from their
+edges, so that the coordinates of a cell can be listed in any order.
 """
 function cell_measures(ec::EuclideanComplex, cells=1:ec.ncells)
     #
@@ -47,7 +48,7 @@ function cell_measures(ec::EuclideanComplex, cells=1:ec.ncells)
                     throw(ArgumentError("cell_measures: Hexahedra need " *
                                         "ambient dimension 3"))
                 end
-                m[i] = cell_hex_volume(P)
+                m[i] = cell_hex_volume(cell_hex_order(ec, c))
             else
                 throw(ArgumentError("cell_measures: The 3-cell $(ec.labels[c]) " *
                                     "is neither a tetrahedron nor a hexahedron"))
@@ -117,6 +118,56 @@ function cell_quad_cycle(ec::EuclideanComplex, c::Int)
     end
 
     return [ec.coords[v][1] for v in cyc]
+end
+
+function cell_hex_order(ec::EuclideanComplex, c::Int)
+    #
+    # Return the coordinates of the vertices of the hexahedron c in
+    # binary order, i.e., the corner (a,b,c) has the index 4a + 2b + c + 1.
+    # The order is determined from the edge graph of the hexahedron, which
+    # has to be the graph of a cube. The labeling is unique up to a
+    # symmetry of the cube, which does not change the volume.
+    #
+    facets = ec.boundary.columns::Vector{Vector{Int}}
+    fname  = "cell_measures"
+    edges  = unique([e for f in facets[c] for e in facets[f]])
+    verts  = unique([v for e in edges for v in facets[e]])
+    if (length(edges) != 12) || (length(verts) != 8) ||
+       !all(e -> length(facets[e]) == 2, edges)
+        throw(ArgumentError(fname * ": The 3-cell $(ec.labels[c]) " *
+                            "is not a hexahedron"))
+    end
+
+    # Determine the neighbors of every vertex in the edge graph
+
+    nbrs = Dict(v => Vector{Int}() for v in verts)
+    for e in edges
+        p, q = facets[e]
+        push!(nbrs[p], q)
+        push!(nbrs[q], p)
+    end
+    if !all(v -> length(nbrs[v]) == 3, verts)
+        throw(ArgumentError(fname * ": The edges of $(ec.labels[c]) " *
+                            "do not form a cube"))
+    end
+
+    # Label the vertices. The corner 000 and its three neighbors are
+    # chosen, every other corner is the common neighbor of two labeled
+    # corners which is not labeled yet.
+
+    order = zeros(Int, 8)
+    order[1] = verts[1]
+    order[5], order[3], order[2] = nbrs[verts[1]]
+    for (k, i, j) in ((7, 5, 3), (6, 5, 2), (4, 3, 2), (8, 7, 6))
+        common = setdiff(intersect(nbrs[order[i]], nbrs[order[j]]), order)
+        if length(common) != 1
+            throw(ArgumentError(fname * ": The edges of $(ec.labels[c]) " *
+                                "do not form a cube"))
+        end
+        order[k] = common[1]
+    end
+
+    return [ec.coords[v][1] for v in order]
 end
 
 function cell_tet_volume(a, b, c, d)

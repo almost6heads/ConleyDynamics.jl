@@ -6,8 +6,8 @@ function isoblock_raw_weights(lc::AbstractComplex, weight, fname::String)
     #
     # Determine the cell weights in their original units. The criterion
     # weight is one of :cells, :measure (the measure of the cells of top
-    # dimension, and zero for all other cells), a vector, or a function
-    # of the cell index.
+    # dimension, and zero for all other cells), a vector of real numbers,
+    # or a function or other callable object of the cell index.
     #
     n = lc.ncells
     if weight === :cells
@@ -20,13 +20,17 @@ function isoblock_raw_weights(lc::AbstractComplex, weight, fname::String)
         top = lc.dimensions .== lc.dim
         wr  = zeros(n)
         wr[top] .= cell_measures(lc, findall(top))
-    elseif weight isa AbstractVector{<:Real}
+    elseif weight isa AbstractVector
         if length(weight) != n
             throw(ArgumentError(fname * ": The weight vector needs " *
                                 "one entry per cell"))
         end
+        if !all(x -> x isa Real, weight)
+            throw(ArgumentError(fname * ": The weight vector has to " *
+                                "contain real numbers"))
+        end
         wr = Float64.(weight)
-    elseif weight isa Function
+    elseif !(weight isa Symbol) && applicable(weight, 1)
         wr = Float64[weight(c) for c in 1:n]
     else
         throw(ArgumentError(fname * ": Unknown weight criterion $(repr(weight))"))
