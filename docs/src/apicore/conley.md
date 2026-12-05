@@ -63,6 +63,15 @@ restrict_dynamics
 remove_exit_set
 ```
 
+## Isolating Blocks
+
+```@docs
+largest_isoblock
+IsoblockDetails
+invariant_part
+isoblock_component
+```
+
 ## Connection Matrix Computation
 
 ```@docs

@@ -29,6 +29,7 @@ include("test_ap.jl")
 include("test_conley.jl")
 include("test_meshing.jl")
 include("test_plot3d_geometry.jl")
+include("test_isoblock.jl")
 
 @testset "Tutorial" begin
     #

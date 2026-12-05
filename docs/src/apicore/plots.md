@@ -30,6 +30,7 @@ SimplicialMorsePlot
 CubicalMorsePlot
 MVFPlot
 MVRegionPlot
+IsoblockPlot
 ```
 
 ## Visualizing Simplicial Complexes (Plots.jl)
@@ -48,6 +49,14 @@ plot_cubical
 plot_cubical_morse
 plot_cubical_mvf
 plot_cubical_mv
+```
+
+## Visualizing Isolating Blocks (Plots.jl)
+
+```@docs
+plot_isoblock
+plot_isoblock!
+ISOBLOCK_COLORS
 ```
 
 ## Visualizing Complexes in Three Dimensions (Makie)

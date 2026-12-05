@@ -466,6 +466,21 @@ as follows:
   - `"N multivectors"` contains the number of multivectors
     in the isolated invariant set.
 
+## Isolating Blocks
+
+The characterization of isolated invariant sets also leads to the
+notion of an *isolating block*, i.e., a set ``N \subset X`` such that
+every path ``x, y, z`` with ``x, z \in N`` satisfies ``y \in N``.
+These are exactly the locally closed and ``\mathcal{V}``-compatible
+sets, and the invariant part of an isolating block is an isolated
+invariant set, whose Conley index can be computed from the block. The
+function [`largest_isoblock`](@ref) finds a large isolating block which
+contains a given set of cells and avoids another one. Isolating blocks
+and the related functions [`invariant_part`](@ref) and
+[`isoblock_component`](@ref) are discussed in detail, and with a
+number of examples, in the separate chapter
+[Isolating Blocks](@ref isoblocks_chapter).
+
 ## Morse Decompositions
 
 We now turn our attention to the global dynamics of a combinatorial

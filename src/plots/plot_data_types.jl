@@ -224,3 +224,75 @@ export plot_simplicial, plot_cubical,
        plot_simplicial_morse, plot_cubical_morse,
        plot_simplicial_mvf, plot_cubical_mvf,
        plot_simplicial_mv, plot_cubical_mv
+
+# Isolating block plots
+
+export IsoblockPlot, ISOBLOCK_COLORS,
+       plot_isoblock, plot_isoblock!
+
+"""
+    ISOBLOCK_COLORS
+
+Colors of the isolating block plots, from the color-blind safe palette
+of Okabe and Ito. They are given as hex strings for the roles `:inv`
+(the invariant part), `:block` (the rest of the block), `:exit` (the
+exit set), `:A` and `:B` (the multivectors which meet the sets `A`
+and `B`), as well as `:other` (the multivectors outside the block).
+"""
+const ISOBLOCK_COLORS = (inv = "#0072B2", block = "#56B4E9", exit = "#D55E00",
+                         A = "#009E73", B = "#E69F00", other = "#BBBBBB")
+
+"""
+    IsoblockPlot
+
+Wrapper type for plotting an isolating block on a planar complex via
+Plots.jl.
+
+Constructed automatically by `plot_isoblock`. All cell sets are given
+by indices, and `mvs` contains all multivectors, including the singletons.
+"""
+struct IsoblockPlot
+    complex :: EuclideanComplex
+    set     :: Vector{Int}
+    inv     :: Vector{Int}
+    A       :: Vector{Int}
+    B       :: Vector{Int}
+    mvs     :: Vector{Vector{Int}}
+    tubefac :: Float64
+end
+
+"""
+    plot_isoblock(ec::EuclideanComplex, S::Cells; kwargs...) -> Plots.Plot
+
+Plot an isolating block `S` of a multivector field on a planar simplicial
+or cubical complex. Requires `using Plots` before `using ConleyDynamics`.
+
+Every multivector is drawn as a region, as in `plot_simplicial_mvf`, and
+it is colored by its role: The invariant part of `S`, the rest of `S`,
+and the multivectors outside of `S`. The exit set of `S`, i.e., its
+closure minus `S`, is drawn as cells. The multivectors which meet `A`
+are outlined, and the ones which meet `B` are outlined and hatched. If
+`S` is not a union of multivectors, then the multivectors which are only
+partly in `S` are cross-hatched as "split". The colors are given by
+[`ISOBLOCK_COLORS`](@ref), and the legend names the roles.
+
+Optional keyword arguments:
+- `mvf::CellSubsets=[]`: the multivector field, nontrivial multivectors only
+- `A::Cells=Int[]`, `B::Cells=Int[]`: the cells which were required in,
+  respectively excluded from the block
+- `inv=:auto`: the invariant part, computed by [`invariant_part`](@ref)
+  for `:auto`, or given as cells, or `nothing` to not distinguish it
+- `tubefac::Real=0.08`: radius of the multivector regions, relative to
+  the average edge length
+
+All other keyword arguments, such as `size`, `title`, or `legend`, are
+passed to `Plots.plot`.
+"""
+function plot_isoblock end
+
+"""
+    plot_isoblock!([p,] ec::EuclideanComplex, S::Cells; kwargs...)
+
+Add an isolating block to an existing plot, see [`plot_isoblock`](@ref).
+"""
+function plot_isoblock! end
