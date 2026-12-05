@@ -13,7 +13,19 @@ of an isolating block, the algorithm which
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 uses to find large isolating blocks, and the functions which are
 provided for working with them. All of this is illustrated by a number
-of examples.
+of examples. The chapter covers the following functions:
+
+* [`largest_isoblock`](@ref) finds a large isolating block which
+  contains a given set of cells and avoids another one, and
+  [`IsoblockDetails`](@ref) reports how good the result is.
+* [`invariant_part`](@ref) determines the invariant part of an
+  arbitrary set of cells.
+* [`isoblock_component`](@ref) extracts the connected components of an
+  isolating block which meet a given set.
+* [`cell_measures`](@ref) computes the lengths, areas, and volumes of
+  the cells of a Euclidean complex, which can serve as weights.
+* [`plot_isoblock`](@ref) and [`plot_isoblock!`](@ref) show an
+  isolating block on a planar complex.
 
 ## Isolating Blocks and Invariant Parts
 
@@ -47,10 +59,13 @@ Comparing this result with the characterization of isolated invariant
 sets in [Invariance and Conley Index](@ref), one can see that every
 isolated invariant set is an isolating block. The converse is not true,
 since an isolating block does not have to be invariant. In general, an
-isolating block contains many cells which only pass through it, i.e.,
-cells through which there is no essential solution which stays in the
-block. The cells which do lie on such solutions form the invariant
-part of the block, which was defined in [Invariance and Conley Index](@ref) as
+isolating block contains many cells which solutions only pass through,
+i.e., cells through which there is no essential solution which stays in
+the block. Recall that a solution is called *essential* if it leaves
+every regular multivector which it enters, both in forward and in
+backward time, while it may stay in a critical multivector forever. The cells which do lie on essential solutions in the block form
+its invariant part, which was defined in
+[Invariance and Conley Index](@ref) as
 
 ```math
    \mathrm{Inv}_{\mathcal{V}}(N) =
@@ -73,10 +88,12 @@ from the block itself, since one has
    H_*(\mathrm{cl}\, N, \mathrm{mo}\, N) \cong H_*(N) \; .
 ```
 
-In particular, if an isolating block ``N`` contains a set of interest
-``A``, and avoids an unwanted set ``B``, then its invariant part is an
-isolated invariant set which captures all the dynamics in ``N``, and
-its Conley index is given by `conley_index(lc, N)`. The *mouth*
+The last term is the homology of the locally closed set ``N``, which
+is exactly what `conley_index(lc, N)` computes. In particular, if an
+isolating block ``N`` contains a set of interest ``A``, and avoids an
+unwanted set ``B``, then its invariant part is an isolated invariant set
+which captures all the dynamics in ``N``, and its Conley index is given
+by `conley_index(lc, N)`, without computing the invariant part. The *mouth*
 ``\mathrm{mo}\, N = \mathrm{cl}\, N \setminus N`` of the block is also
 called its *exit set*, since every path which leaves ``N`` has to pass
 through it.
@@ -114,13 +131,18 @@ for the weight of any feasible block, and the `status`, which is
 `:optimal` if the two agree, `:bounded` if they do not, and `:infeasible`
 if there is no isolating block which contains ``A`` and avoids ``B``.
 
-For the *trivial multivector field*, in which every multivector is a
-single cell, every locally closed set is an isolating block. A set is
-locally closed if and only if it is the difference ``K \setminus D`` of
-two closed sets ``D \subset K``. With indicator variables for ``K`` and
-``D`` all constraints of the problem become implications, and the
-problem is a maximum-weight closure problem. Such problems can be solved
-exactly by computing one minimum cut in a network, and this is what
+For the *trivial multivector field*, in which every multivector
+consists of a single cell, every locally closed set is an isolating
+block, and the problem can be solved exactly. A set is locally closed if
+and only if it is the difference ``K \setminus D`` of two closed sets
+``D \subset K``, and one can therefore look for ``K`` and ``D`` instead
+of ``N``. All conditions on these two sets are simple implications: If a
+cell lies in ``K``, then so do its faces. If a cell lies in ``D``, then
+so do its faces, and it also lies in ``K``. The cells of ``A`` lie in
+``K``, but not in ``D``, and if a cell of ``B`` lies in ``K``, then it
+also lies in ``D``. Maximizing the weight ``w(K) - w(D)`` under such
+implications is a so-called maximum-weight closure problem, which can be
+solved exactly by computing one minimum cut in a network. This is what
 `largest_isoblock` does in this case.
 
 For general multivector fields the additional requirement of
@@ -138,11 +160,15 @@ For general multivector fields the additional requirement of
    ``B'``. This is again a maximum-weight closure problem, its optimal
    value is the upper bound `upper`, and if its solution happens to be
    ``\mathcal{V}``-compatible, then it is an optimal isolating block.
-3. **Restricted problem.** The cells of a multivector, together with
-   the face relation, generate a preorder on ``X``. Its strongly
-   connected components can be collapsed, and every convex set of the
-   resulting partial order is an isolating block. The largest such
-   set is again found by one minimum cut.
+3. **Restricted problem.** Write ``x \le y`` if one can get from
+   ``y`` to ``x`` by passing to faces and by moving within multivectors.
+   Cells with ``x \le y`` and ``y \le x`` are merged into groups, and
+   on these groups ``\le`` is a partial order. A set of groups is
+   *convex* if it contains every group which lies between two of its
+   groups. Every convex set is an isolating block, and the largest one
+   is again found by one minimum cut. Since convexity is a stronger
+   requirement than being an isolating block, this block can be smaller
+   than the optimal one.
 4. **Greedy augmentation.** Both the solution of the restricted problem
    and the hull ``H`` are enlarged by adding whole multivectors, the
    heaviest first, as long as the set stays locally closed. The better
@@ -181,7 +207,9 @@ Our first example is the planar Forman vector field created by
 a gray region with four Morse sets, namely the critical cells `ADE`,
 `EF`, and `HI`, as well as a periodic orbit. We look for an isolating
 block which contains these four Morse sets, and which avoids the
-remaining four Morse sets `D`, `E`, `BF`, and `FGJ`:
+remaining four Morse sets `D`, `E`, `BF`, and `FGJ`. In the set `A`
+below, the first three labels are the critical cells, and the remaining
+eight cells form the periodic orbit:
 
 ```julia
 julia> lc, mvf = example_forman2d();
@@ -237,10 +265,12 @@ julia> lc.labels[lefschetz_clomo_pair(lc, S)[2]]
 The block consists of 25 of the 39 cells, and its exit set consists of
 the three vertices `A`, `D`, and `E`, together with the two edges `AD`
 and `AE`. The status `:bounded` indicates that the computed upper bound
-of 33 cells is not attained. In this small example one can enumerate all
-unions of the twelve multivectors which are neither contained in `A`
-nor meet `B`. There are 120 feasible isolating blocks, and the largest
-ones have 25 cells, so the returned block is in fact optimal. The
+of 33 cells is not attained. In this small example one can check all possibilities:
+Every block contains the multivectors of `A`, it avoids the
+multivectors which meet `B`, and twelve multivectors remain which can be
+added or left out. Among these ``2^{12}`` combinations there are 120
+isolating blocks, and the largest ones have 25 cells, so the returned
+block is in fact optimal. The
 invariant part of the block turns out to be the isolated invariant set
 ``S_0`` which is shown in [A Planar Forman Vector Field](@ref):
 
@@ -274,9 +304,11 @@ green, and the ones which meet `B` are hatched in orange.
 
 Notice that ``S_0`` is itself an isolating block, but it is not a
 largest one. The largest block contains four additional multivectors
-with a total of eight cells, through which solutions only pass. If one is interested in the area of
-the block rather than in the number of its cells, then one can use the
-keyword `weight=:measure`:
+with a total of eight cells, through which solutions only pass. If one
+is interested in the area of the block rather than in the number of its
+cells, then one can use the keyword `weight=:measure`. Now only the
+triangles carry weight, and the vertices and edges of the block do not
+count:
 
 ```julia
 julia> lc, mvf = example_forman2d(euclidean=true);
@@ -324,6 +356,7 @@ for u in range(0, 1, length=19)[2:end-1]
 end
 ec = delaunay_to_simplicial(triangulate(pts))
 
+# The boundary edges are the edges with only one adjacent triangle
 bedges = [e for e in 1:ec.ncells if ec.dimensions[e] == 1 &&
                                     length(ec.boundary.rows[e]) == 1]
 B = sort(bedges[randperm(rng, length(bedges))[1:20]])
@@ -336,10 +369,10 @@ The complex has 2083 cells, among them 670 triangles. Since the
 multivector field is trivial, both blocks are optimal, i.e., both have
 status `:optimal`. Every isolating block has to avoid the edges in
 ``B``. Removing only such an edge does not lead to a locally closed set,
-since the edge lies between the triangle above it and its two vertices.
+since the edge lies between its adjacent triangle and its two vertices.
 Since every edge in ``B`` lies on the boundary of exactly one triangle,
-there are two ways to resolve this. Either one also removes the triangle
-above the edge, or one also removes the two vertices of the edge. In
+there are two ways to resolve this. Either one also removes the
+adjacent triangle, or one also removes the two vertices of the edge. In
 the first case the remaining set is closed, and in the second case its
 mouth consists of the edge and its two vertices, which is closed. For
 the criterion `:cells` the first option is better, since it removes one
@@ -387,14 +420,19 @@ coordsN = convert_planar_coordinates(coords, [-4.0, -4.0], [4.0, 4.0])
 mvf = create_planar_mvf(lc, coordsN, samplevf2)
 ec = lefschetz_to_euclidean(lc, coordsN)
 ms = morse_sets(ec, mvf)
+
+cen = [sum(P) / length(P) for P in ec.coords]
+radius(m) = sum(sqrt(sum(abs2, cen[c])) for c in m) / length(m)
+origin, inner, outer = sort(ms, by=radius)
 ```
 
-The complex has 10609 cells, and there are three Morse sets. Sorted by
-their distance from the origin, they consist of 9, 384, and 1192 cells,
-and their Conley indices are ``[1,0,0]`` for the equilibrium,
-``[0,1,1]`` for the unstable periodic orbit, and ``[1,1,0]`` for the
-stable periodic orbit. In the following, `origin`, `inner`, and `outer`
-denote these three Morse sets.
+The complex has 10609 cells, and there are three Morse sets. The vector
+`cen` contains the centers of all cells, and sorting the Morse sets by
+the mean distance of their cells from the origin gives the Morse sets
+`origin`, `inner`, and `outer` of the equilibrium, the unstable
+periodic orbit, and the stable periodic orbit. They consist of 9, 384,
+and 1192 cells, and their Conley indices are ``[1,0,0]``, ``[0,1,1]``,
+and ``[1,1,0]``, respectively.
 
 We first look for an isolating block which contains the unstable
 periodic orbit and avoids the other two Morse sets:
@@ -405,14 +443,15 @@ C1 = isoblock_component(ec, mvf, S1, inner)
 ```
 
 The returned block is optimal, and it consists of all 9408 cells which
-are not in `B`. This is not surprising, since the complement of a union
+do not belong to `origin` or `outer`. This is not surprising, since the complement of a union
 of Morse sets is always an isolating block. However, most of this block
 is unrelated to the unstable periodic orbit. The function
 [`isoblock_component`](@ref) extracts the connected components of a
 block which meet a given set, and every union of components of an
 isolating block is again an isolating block. In our case, the component
 `C1` of the periodic orbit is an annulus with 1296 cells. Its invariant
-part is exactly the periodic orbit, and its Conley index is ``[0,1,1]``:
+part is exactly the periodic orbit, and its Conley index is ``[0,1,1]``.
+In the following figure the two avoided Morse sets are hatched:
 
 ![The annulus around the unstable periodic orbit](img/isoblock_flow_annulus.png)
 
@@ -422,7 +461,6 @@ sets. As an example, let ``A`` consist of the two attractors, and let
 around the point ``(1,0)`` on the unstable periodic orbit:
 
 ```julia
-cen = [sum(P) / length(P) for P in ec.coords]
 A2 = vcat(origin, outer)
 B2 = [c for c in 1:ec.ncells if sqrt(sum(abs2, cen[c] .- [1.0, 0.0])) < 0.35]
 S2, d2 = largest_isoblock(ec, mvf, A2, B2; details=true)
@@ -437,11 +475,14 @@ and the Conley index of the block is ``[2,1,0]``, which is the sum of
 their indices. In this case, the keyword `restarts=8` does not lead to
 a larger block.
 
-![An isolating block which avoids a disk](img/isoblock_flow_disk.png)
+The two figures of this example show the block and a zoom near the disk ``B``.
+The invariant part, i.e., the two attractors, is shown in dark blue, and
+``B`` is the small hatched region to the right of the center. The zoom
+also outlines the cells of ``A``, and it shows the collar around ``B``
+and the exit set of the block. Note that the exit set consists of cells
+which lie in the closure of the block, but not in the block itself.
 
-The following zoom shows the disk ``B``, the collar, and the exit set of
-the block. Note that the exit set consists of cells which lie in the
-closure of the block, but not in the block itself.
+![An isolating block which avoids a disk](img/isoblock_flow_disk.png)
 
 ![Zoom near the disk B](img/isoblock_flow_zoom.png)
 
@@ -473,14 +514,20 @@ coordsN = convert_spatial_coordinates(coords, [-1.5, -1.0, -1.0], [1.5, 1.0, 1.0
 mvf = create_spatial_mvf(lc, coordsN, samplevf3)
 ec = lefschetz_to_euclidean(lc, coordsN)
 ms = morse_sets(ec, mvf)
+
+cen = [sum(P) / length(P) for P in ec.coords]
+xmean(m) = sum(cen[c][1] for c in m) / length(m)
+left, mid, right = sort(ms, by=xmean)
 ```
 
-The complex has 6975 cells, and its three Morse sets have 27, 9, and
-27 cells. With the Morse sets `left` and `mid` of the left equilibrium
-and the saddle, we compute the block with the largest volume:
+The keyword `randomize=0.2` moves the interior vertices of the grid by
+random amounts, so that the cells are no longer cubes. The complex has
+6975 cells, and its three Morse sets have 27, 9, and 27 cells. Sorting
+them by the mean ``x_1``-coordinate of their cells gives the Morse sets
+`left`, `mid`, and `right` of the left equilibrium, the saddle, and the
+right equilibrium. We now compute the block with the largest volume:
 
 ```julia
-cen = [sum(P) / length(P) for P in ec.coords]
 A = vcat(left, mid)
 B = [c for c in 1:ec.ncells if sqrt(sum(abs2, cen[c] .- [1.0, 0.0, 0.0])) < 0.45]
 S, d = largest_isoblock(ec, mvf, A, B; weight=:measure, details=true)
@@ -499,8 +546,9 @@ isolated invariant set `morse_interval(ec, mvf, [left, mid])`, which
 consists of 150 cells. Its Conley index is trivial, since the
 connection cancels the indices of the two equilibria. The following
 figure is created with [`plot_cells3d!`](@ref), see
-[Three-Dimensional Plotting with Makie](@ref), and it shows ``A`` in
-green, ``B`` in orange, and the collar in vermillion:
+[Three-Dimensional Plotting with Makie](@ref). It shows only the cells
+which are not in the block, namely ``B`` in orange and the collar in
+purple, together with ``A`` in green:
 
 ![An isolating block in three dimensions](img/isoblock_spatial.png)
 
@@ -515,8 +563,10 @@ recurrent strongly connected component of the flow inside ``S``, and
 from which such a component can be reached. A component is recurrent if
 it meets at least two multivectors, or if it is contained in a critical
 multivector. Note that criticality is a property of the whole
-multivector, and not of its part in ``S``. For example, for the single
-edge `ab` with the Forman arrow from `a` to `ab` one obtains:
+multivector, and not of its part in ``S``. For example, consider the
+single edge `ab` with the Forman arrow from `a` to `ab`. Then `b` is a
+critical cell, i.e., a stationary point, while the cells `a` and `ab`
+form a regular multivector, through which solutions only pass:
 
 ```julia
 julia> lc = create_simplicial_complex(["a","b"], [["a","b"]]);
@@ -530,6 +580,11 @@ julia> lc.labels[invariant_part(lc, mvf, ["a","b","ab"])]
 julia> invariant_part(lc, mvf, ["a","ab"])
 Int64[]
 ```
+
+The invariant part of the whole edge is the stationary point `b`. The
+set `["a","ab"]` is the regular multivector itself, and since it is
+regular, no essential solution stays in it. Its invariant part is
+therefore empty.
 
 If ``S`` is the whole complex, then its invariant part is the union of
 all Morse sets and their connecting orbits, i.e., the result of
@@ -562,8 +617,51 @@ julia> length(isoblock_component(lc, [], S))
 7
 ```
 
+The first call returns the component of the vertex `1`, i.e., the edge
+`12` with its two vertices. In the second call no set is given, and the
+heaviest component is returned, which is the triangle `345` with its
+seven cells.
+
 Applied to the result of `largest_isoblock`, this function is a
 heuristic for finding a large connected isolating block.
+
+## Cell Measures
+
+The function [`cell_measures`](@ref) returns the measure of the cells of
+an `EuclideanComplex`: One for every vertex, the length of every edge,
+the area of every triangle or quadrilateral, and the volume of every
+tetrahedron or hexahedron. An optional second argument restricts the
+computation to a list of cell indices. As an example, consider the
+triangulation of the rectangle ``[0,2] \times [0,1]`` in which each of
+the two unit squares is divided into four triangles by its center:
+
+```julia
+julia> ec = create_simplicial_rectangle(2, 1; euclidean=true);
+
+julia> m = cell_measures(ec);
+
+julia> m[ec.dimensions .== 2]
+8-element Vector{Float64}:
+ 0.25
+ 0.25
+ 0.25
+ 0.25
+ 0.25
+ 0.25
+ 0.25
+ 0.25
+
+julia> sum(m[ec.dimensions .== 1])
+12.656854249492381
+```
+
+The eight triangles have area ``1/4`` each, and the edges consist of
+seven edges of length one and eight diagonal half-edges of length
+``1/\sqrt{2}``. Quadrilaterals and hexahedra may be distorted, as in the
+three-dimensional example above, and their vertices can be listed in any
+order. The keyword `weight=:measure` of [`largest_isoblock`](@ref) uses
+these measures for the cells of top dimension. To weigh all cells by
+their measures instead, one can pass `weight=cell_measures(ec)`.
 
 ## Plotting Isolating Blocks
 
@@ -598,7 +696,21 @@ multivectors of the block in light blue. The keyword `tubefac` controls
 the width of the multivector regions, and all other keyword arguments,
 such as `size`, `title`, `legend`, `xlims`, or `ylims`, are passed to
 `Plots.plot`. The function [`plot_isoblock!`](@ref) adds the plot to an
-existing plot or subplot, which is useful for side-by-side comparisons.
+existing plot or subplot, which is useful for side-by-side comparisons,
+such as the following one of the two blocks of the first example:
+
+```julia
+p = plot(layout=(1, 2), size=(1000, 450))
+plot_isoblock!(p[1], lc, S; mvf=mvf, A=A, B=B, title="weight=:cells")
+plot_isoblock!(p[2], lc, Sa; mvf=mvf, A=A, B=B, title="weight=:measure",
+               legend=false)
+```
+
+Since the two legends are the same, the second one is switched off with
+`legend=false`. The comparison shows at a glance that the two blocks
+differ only in the upper left part of the complex:
+
+![Comparison of the two blocks of the first example](img/isoblock_f2d_compare.png)
 The colors are taken from the color-blind safe palette of Okabe and Ito,
 and they are available as [`ISOBLOCK_COLORS`](@ref), so that they can be
 reused in other figures, as in the three-dimensional example above.
@@ -623,11 +735,11 @@ and the running time grows almost linearly with the number of cells.
 For the planar flow of the above example on finer grids, with ``B`` the
 disk of radius 0.35, one obtains the following times on an Apple M2 Max:
 
-| grid      | cells   | time     | value / upper |
-|-----------|---------|----------|---------------|
-| 100 × 100 | 40401   | 0.024 s  | 0.981         |
-| 200 × 200 | 160801  | 0.118 s  | 0.984         |
-| 400 × 400 | 641601  | 0.526 s  | 0.988         |
+| grid      | cells   | time     | value / upper bound |
+|-----------|---------|----------|---------------------|
+| 100 × 100 | 40401   | 0.024 s  | 0.981               |
+| 200 × 200 | 160801  | 0.118 s  | 0.984               |
+| 400 × 400 | 641601  | 0.526 s  | 0.988               |
 
 Each restart costs about as much as one greedy step, which is about a
 quarter of the total time for large complexes.

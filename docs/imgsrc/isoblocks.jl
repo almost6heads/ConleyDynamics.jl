@@ -50,6 +50,11 @@ savefig(plot_isoblock(ec, S; kw..., title="largest isolating block"),
 savefig(plot_isoblock(ec, Sa; kw..., title="largest isolating block, weight=:measure"),
         joinpath(imgdir, "isoblock_f2d_area.png"))
 
+p = Plots.plot(layout=(1, 2), size=(1000, 450))
+plot_isoblock!(p[1], ec, S; mvf=mvf, A=A, B=B, title="weight=:cells")
+plot_isoblock!(p[2], ec, Sa; mvf=mvf, A=A, B=B, title="weight=:measure", legend=false)
+savefig(p, joinpath(imgdir, "isoblock_f2d_compare.png"))
+
 # ------------------------------------------------------------------
 # Example 2: Weights on a graded Delaunay mesh, trivial field
 # ------------------------------------------------------------------
@@ -203,8 +208,9 @@ println(d3, " cells: ", length(S3), " collar: ", length(collar),
         " Inv S = A: ", invariant_part(ec3, mvf3, S3) == sort(A3))
 
 fig = Figure(size=(900, 650))
-ax = Axis3(fig[1, 1]; aspect=:data, title="cells removed besides B (vermillion), B (orange), A (green)")
-plot_cells3d!(ax, ec3, collar; color=parse(Colorant, ISOBLOCK_COLORS.exit), alpha=0.5)
+ax = Axis3(fig[1, 1]; aspect=:data,
+           title="cells outside the block: B (orange) and collar (purple), with A (green)")
+plot_cells3d!(ax, ec3, collar; color=parse(Colorant, "#CC79A7"), alpha=0.5)
 plot_cells3d!(ax, ec3, B3; color=parse(Colorant, ISOBLOCK_COLORS.B), alpha=0.5)
 plot_cells3d!(ax, ec3, A3; color=parse(Colorant, ISOBLOCK_COLORS.A), alpha=0.9)
 save(joinpath(imgdir, "isoblock_spatial.png"), fig)
