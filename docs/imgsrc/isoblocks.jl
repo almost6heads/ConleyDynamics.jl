@@ -2,7 +2,9 @@
 # Creation of the figures for the manual page on isolating blocks
 #
 # Run with an environment which contains ConleyDynamics, Plots,
-# DelaunayTriangulation, and CairoMakie:
+# DelaunayTriangulation, and GLMakie. GLMakie is used instead of
+# CairoMakie, since its depth buffer hides the covered mesh edges in
+# the three-dimensional figure:
 #
 #    julia --project=<env> isoblocks.jl
 #
@@ -11,12 +13,13 @@
 #
 
 using DelaunayTriangulation
-using CairoMakie
+using GLMakie
 using Plots
 using Random
 using ConleyDynamics
 
 ENV["GKSwstype"] = "100"
+GLMakie.activate!()
 imgdir = joinpath(@__DIR__, "..", "src", "man", "img")
 
 # ------------------------------------------------------------------
@@ -207,13 +210,43 @@ collar = setdiff(1:ec3.ncells, S3, B3)
 println(d3, " cells: ", length(S3), " collar: ", length(collar),
         " Inv S = A: ", invariant_part(ec3, mvf3, S3) == sort(A3))
 
-fig = Figure(size=(900, 650))
-ax = Axis3(fig[1, 1]; aspect=:data,
-           title="cells outside the block: B (orange) and collar (purple), with A (green)")
-plot_cells3d!(ax, ec3, collar; color=parse(Colorant, "#CC79A7"), alpha=0.5)
-plot_cells3d!(ax, ec3, B3; color=parse(Colorant, ISOBLOCK_COLORS.B), alpha=0.5)
-plot_cells3d!(ax, ec3, A3; color=parse(Colorant, ISOBLOCK_COLORS.A), alpha=0.9)
-save(joinpath(imgdir, "isoblock_spatial.png"), fig)
+function surface_edges(ec, cells)
+    #
+    # Edges of the surfaces drawn by plot_cells3d!: the boundary faces of
+    # the three-dimensional cells of the set, and the two-dimensional cells
+    # of the set which are not faces of its three-dimensional cells
+    #
+    inset = falses(ec.ncells)
+    inset[cells] .= true
+    is3(k) = inset[k] && ec.dimensions[k] == 3
+    edges = Int[]
+    for f in 1:ec.ncells
+        ec.dimensions[f] == 2 || continue
+        n = count(is3, ec.boundary.rows[f])
+        if n == 1 || (n == 0 && inset[f])
+            append!(edges, ec.boundary.columns[f])
+        end
+    end
+    return unique(edges)
+end
+
+fig = Figure(size=(1400, 560))
+Label(fig[0, 1:2], "cells outside the block, with A (green)"; fontsize=18, font=:bold)
+lims = (-1.5, 1.5, -1.0, 1.0, -1.0, 1.0)
+panels = ((B3, ISOBLOCK_COLORS.B, "the set B"), (collar, "#CC79A7", "the collar around B"))
+for (k, (cells, col, name)) in enumerate(panels)
+    ax = Axis3(fig[1, k]; aspect=:data, limits=lims, title=name)
+    set_ambient_light!(ax.scene, RGBf(0.55, 0.55, 0.55))
+    set_directional_light!(ax.scene; direction=Vec3f(0, 0, -1), camera_relative=true,
+                           color=RGBf(0.6, 0.6, 0.6))
+    for (c, cl) in ((cells, col), (A3, ISOBLOCK_COLORS.A))
+        plot_cells3d!(ax, ec3, c; color=parse(Colorant, cl), alpha=1.0,
+                      pdim=[false,false,true,true])
+        segs = [Point3f(p...) for e in surface_edges(ec3, c) for p in ec3.coords[e]]
+        linesegments!(ax, segs; color=:black, linewidth=0.8, depth_shift=-1f-4)
+    end
+end
+save(joinpath(imgdir, "isoblock_spatial.png"), fig; px_per_unit=2)
 
 # ------------------------------------------------------------------
 # Timings

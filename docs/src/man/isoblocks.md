@@ -199,7 +199,15 @@ resolution of about ``10^{-6}``, and the values in the details are
 reported in the original units. If some cells have weight zero, then
 ties are broken in favor of blocks with more cells.
 
-## Example: A Planar Forman Vector Field
+## Examples
+
+This section illustrates the function [`largest_isoblock`](@ref) by
+four examples. The first one is a small Forman vector field, for which
+all results can be checked by hand. The second one shows the influence
+of the weight criterion, and the last two consider multivector fields
+which are created from flows in two and three dimensions.
+
+### Example: A Planar Forman Vector Field
 
 Our first example is the planar Forman vector field created by
 [`example_forman2d`](@ref), which is discussed in detail in
@@ -225,44 +233,18 @@ IsoblockDetails
   status: bounded
   value:  25  (upper bound 33)
 
-julia> lc.labels[S]
-25-element Vector{String}:
- "B"
- "C"
- "F"
- "G"
- "H"
- "I"
- "J"
- "AB"
- "BC"
- "DE"
- "DH"
- "EF"
- "EH"
- "EI"
- "FG"
- "FI"
- "FJ"
- "GJ"
- "HI"
- "IJ"
- "ADE"
- "DEH"
- "EFI"
- "EHI"
- "FIJ"
+julia> [lc.labels[filter(k -> lc.dimensions[k] == d, S)] for d in 0:2]
+3-element Vector{Vector{String}}:
+ ["B", "C", "F", "G", "H", "I", "J"]
+ ["AB", "BC", "DE", "DH", "EF", "EH", "EI", "FG", "FI", "FJ", "GJ", "HI", "IJ"]
+ ["ADE", "DEH", "EFI", "EHI", "FIJ"]
 
-julia> lc.labels[lefschetz_clomo_pair(lc, S)[2]]
-5-element Vector{String}:
- "A"
- "D"
- "E"
- "AD"
- "AE"
+julia> print(lc.labels[lefschetz_clomo_pair(lc, S)[2]])
+["A", "D", "E", "AD", "AE"]
 ```
 
-The block consists of 25 of the 39 cells, and its exit set consists of
+The block consists of 25 of the 39 cells, which are listed above
+separately for each dimension, and its exit set consists of
 the three vertices `A`, `D`, and `E`, together with the two edges `AD`
 and `AE`. The status `:bounded` indicates that the computed upper bound
 of 33 cells is not attained. In this small example one can check all possibilities:
@@ -295,8 +277,8 @@ following two figures show ``S_0`` and the block. They are created with
 [Plotting Isolating Blocks](@ref). The multivectors of the invariant
 part are shown in dark blue, the remaining multivectors of the block in
 light blue, and the multivectors outside the block in gray. The exit set
-is drawn in vermillion, the multivectors which meet `A` are outlined in
-green, and the ones which meet `B` are hatched in orange.
+is drawn in black, the multivectors which meet `A` are outlined in
+green, and the ones which meet `B` are filled in vermillion.
 
 ![The isolated invariant set S0](img/isoblock_f2d_s0.png)
 
@@ -333,7 +315,7 @@ invariant part is again ``S_0``.
 
 ![The largest isolating block with respect to area](img/isoblock_f2d_area.png)
 
-## Example: Choosing the Weight
+### Example: Choosing the Weight
 
 The choice of the weight criterion can make a significant difference,
 as the following example for the trivial multivector field shows. We
@@ -394,7 +376,7 @@ Functions provide a flexible way to weigh cells. For example,
 while `weight = c -> 1 + 9 * (ec.dimensions[c] == 2)` counts all cells,
 but gives the triangles ten times the weight of the other cells.
 
-## Example: A Planar Flow
+### Example: A Planar Flow
 
 Isolating blocks are particularly useful for multivector fields which
 are created from a flow, as described in [Flow Examples](@ref). We
@@ -451,7 +433,8 @@ block which meet a given set, and every union of components of an
 isolating block is again an isolating block. In our case, the component
 `C1` of the periodic orbit is an annulus with 1296 cells. Its invariant
 part is exactly the periodic orbit, and its Conley index is ``[0,1,1]``.
-In the following figure the two avoided Morse sets are hatched:
+In the following figure the two avoided Morse sets are shown in
+vermillion:
 
 ![The annulus around the unstable periodic orbit](img/isoblock_flow_annulus.png)
 
@@ -468,16 +451,16 @@ S2, d2 = largest_isoblock(ec, mvf, A2, B2; details=true)
 
 The disk lies on the unstable periodic orbit, so the block has to give
 up a collar of further cells around ``B``, whose shape is determined by
-the flow. The returned block has 10243 cells, while the upper bound is
-10518. Thus, besides the 65 cells of ``B``, a collar of 301 cells is
-removed. The invariant part of the block consists of the two attractors,
+the flow. The returned block has 10243 cells, while the upper bound
+is 10518. Thus, besides the 65 cells of ``B``, a collar of 301 cells
+is removed. The invariant part of the block consists of the two attractors,
 and the Conley index of the block is ``[2,1,0]``, which is the sum of
 their indices. In this case, the keyword `restarts=8` does not lead to
 a larger block.
 
 The two figures of this example show the block and a zoom near the disk ``B``.
 The invariant part, i.e., the two attractors, is shown in dark blue, and
-``B`` is the small hatched region to the right of the center. The zoom
+``B`` is the small vermillion region to the right of the center. The zoom
 also outlines the cells of ``A``, and it shows the collar around ``B``
 and the exit set of the block. Note that the exit set consists of cells
 which lie in the closure of the block, but not in the block itself.
@@ -486,7 +469,7 @@ which lie in the closure of the block, but not in the block itself.
 
 ![Zoom near the disk B](img/isoblock_flow_zoom.png)
 
-## Example: A Flow in Three Dimensions
+### Example: A Flow in Three Dimensions
 
 The functions work in the same way for complexes in three dimensions.
 We consider the vector field
@@ -547,12 +530,21 @@ consists of 150 cells. Its Conley index is trivial, since the
 connection cancels the indices of the two equilibria. The following
 figure is created with [`plot_cells3d!`](@ref), see
 [Three-Dimensional Plotting with Makie](@ref). It shows only the cells
-which are not in the block, namely ``B`` in orange and the collar in
-purple, together with ``A`` in green:
+which are not in the block, namely ``B`` in vermillion and the
+collar in reddish purple, together with ``A`` in green. The two
+panels use the same viewing direction and the same axis limits, so that
+one can see how the collar wraps around ``B``:
 
 ![An isolating block in three dimensions](img/isoblock_spatial.png)
 
-## Invariant Parts and Components
+## Further Functions
+
+This section describes the remaining functions of the chapter. They
+determine the invariant part and the connected components of a block,
+compute the measures of the cells of a Euclidean complex, and plot
+isolating blocks on planar complexes.
+
+### Invariant Parts and Components
 
 The function [`invariant_part`](@ref) determines the invariant part
 ``\mathrm{Inv}_{\mathcal{V}}(S)`` of an arbitrary set of cells ``S``,
@@ -573,9 +565,8 @@ julia> lc = create_simplicial_complex(["a","b"], [["a","b"]]);
 
 julia> mvf = [["a","ab"]];
 
-julia> lc.labels[invariant_part(lc, mvf, ["a","b","ab"])]
-1-element Vector{String}:
- "b"
+julia> print(lc.labels[invariant_part(lc, mvf, ["a","b","ab"])])
+["b"]
 
 julia> invariant_part(lc, mvf, ["a","ab"])
 Int64[]
@@ -607,11 +598,8 @@ julia> lc = create_simplicial_complex(["1","2","3","4","5"],
 
 julia> S = collect(1:lc.ncells);
 
-julia> lc.labels[isoblock_component(lc, [], S, ["1"])]
-3-element Vector{String}:
- "1"
- "2"
- "12"
+julia> print(lc.labels[isoblock_component(lc, [], S, ["1"])])
+["1", "2", "12"]
 
 julia> length(isoblock_component(lc, [], S))
 7
@@ -625,7 +613,7 @@ seven cells.
 Applied to the result of `largest_isoblock`, this function is a
 heuristic for finding a large connected isolating block.
 
-## Cell Measures
+### Cell Measures
 
 The function [`cell_measures`](@ref) returns the measure of the cells of
 an `EuclideanComplex`: One for every vertex, the length of every edge,
@@ -663,7 +651,7 @@ order. The keyword `weight=:measure` of [`largest_isoblock`](@ref) uses
 these measures for the cells of top dimension. To weigh all cells by
 their measures instead, one can pass `weight=cell_measures(ec)`.
 
-## Plotting Isolating Blocks
+### Plotting Isolating Blocks
 
 For planar Euclidean complexes the function [`plot_isoblock`](@ref)
 shows an isolating block together with the multivector field. It
@@ -683,10 +671,10 @@ Every multivector is drawn as a region, in the same way as in
 * Multivectors in the invariant part of ``S`` are dark blue, and the
   remaining multivectors of ``S`` are light blue.
 * Multivectors outside of ``S`` are gray.
-* The exit set ``\mathrm{cl}\, S \setminus S`` is drawn as vermillion
+* The exit set ``\mathrm{cl}\, S \setminus S`` is drawn as black
   edges and vertices.
 * Multivectors which meet ``A`` are outlined in green, and multivectors
-  which meet ``B`` are outlined and hatched in orange.
+  which meet ``B`` are outlined and filled in vermillion.
 * If ``S`` is not a union of multivectors, then multivectors which lie
   only partly in ``S`` are cross-hatched and labeled as "split".
 

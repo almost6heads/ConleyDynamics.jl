@@ -239,8 +239,8 @@ of Okabe and Ito. They are given as hex strings for the roles `:inv`
 exit set), `:A` and `:B` (the multivectors which meet the sets `A`
 and `B`), as well as `:other` (the multivectors outside the block).
 """
-const ISOBLOCK_COLORS = (inv = "#0072B2", block = "#56B4E9", exit = "#D55E00",
-                         A = "#009E73", B = "#E69F00", other = "#BBBBBB")
+const ISOBLOCK_COLORS = (inv = "#0072B2", block = "#56B4E9", exit = "#000000",
+                         A = "#009E73", B = "#D55E00", other = "#BBBBBB")
 
 """
     IsoblockPlot
@@ -271,7 +271,7 @@ Every multivector is drawn as a region, as in `plot_simplicial_mvf`, and
 it is colored by its role: The invariant part of `S`, the rest of `S`,
 and the multivectors outside of `S`. The exit set of `S`, i.e., its
 closure minus `S`, is drawn as cells. The multivectors which meet `A`
-are outlined, and the ones which meet `B` are outlined and hatched. If
+are outlined, and the ones which meet `B` are outlined and filled. If
 `S` is not a union of multivectors, then the multivectors which are only
 partly in `S` are cross-hatched as "split". The colors are given by
 [`ISOBLOCK_COLORS`](@ref), and the legend names the roles.

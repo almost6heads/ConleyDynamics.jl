@@ -127,7 +127,7 @@ end
     end
 
     # --- Multivectors which meet A (outlined, so that the colors of the
-    # block stay visible) or B (outlined and hatched) ---
+    # block stay visible) or B (outlined and filled) ---
     for (role, cells) in ((:A, data.A), (:B, data.B))
         isempty(cells) && continue
         hit = falses(n)
@@ -136,12 +136,7 @@ end
         @series begin
             seriestype := :shape
             fillcolor  := col[role]
-            if role == :B
-                fillstyle := :/
-                fillalpha := 0.9
-            else
-                fillalpha := 0.0
-            end
+            fillalpha  := (role == :B ? 0.6 : 0.0)
             linecolor  := col[role]
             linewidth  := 1.5
             label      := string(role)
