@@ -13,6 +13,36 @@ description, etc.
 
 Release notes:
 
+## v0.9.1 (December 6, 2026)
+
+This release adds the computation of large isolating blocks for
+multivector fields. For more details, see the new chapter `Isolating
+Blocks` in the manual.
+
+* New function `largest_isoblock`, which finds a large isolating block,
+  i.e., a locally closed and V-compatible set, which contains a given
+  set of cells and avoids another one. For the trivial multivector field
+  the result is optimal. For general multivector fields the function
+  returns a feasible block together with an upper bound, which is
+  reported by the new type `IsoblockDetails`. The block can be chosen
+  to be largest with respect to the number of cells, the measure of the
+  cells, or user-defined weights.
+* New function `invariant_part`, which determines the invariant part of
+  an arbitrary set of cells.
+* New function `isoblock_component`, which extracts the connected
+  components of an isolating block which meet a given set.
+* New function `cell_measures`, which computes the lengths, areas, and
+  volumes of the cells of a `EuclideanComplex`.
+* New functions `plot_isoblock` and `plot_isoblock!` in the Plots.jl
+  extension, which show an isolating block together with its invariant
+  part, its exit set, and the multivector field on a planar complex.
+  The colors are available as `ISOBLOCK_COLORS`.
+* `check_cyclic_conditions` and several other functions which collect
+  cells with `reduce(vcat, ...)` are faster now, since they again use
+  the fast method of `reduce`.
+
+This release contains no breaking changes.
+
 ## v0.9.0 (December 3, 2026)
 
 This release adds strongly accumulating multivector fields and a
