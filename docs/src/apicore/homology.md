@@ -7,6 +7,13 @@ homology
 relative_homology
 ```
 
+## Homology and Cohomology Generators
+
+```@docs
+homology_generators
+cohomology_generators
+```
+
 ## Persistent Homology
 
 ```@docs

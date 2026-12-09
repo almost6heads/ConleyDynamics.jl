@@ -1,3 +1,5 @@
+using Random
+
 @testset "Homology algorithm variants" begin
     labels = ["A","B","C","D","E","F"]
     simplices = [["A","B"],["A","C"],["B","C"],["B","D"],["D","E","F"]]
@@ -109,5 +111,165 @@ end
             @test sorted(persistent_homology(lcs, fv, algorithm="morse")) == ph
             @test sorted(persistent_homology(lcs, fv, algorithm="pmorse")) == ph
         end
+    end
+end
+
+@testset "Homology and cohomology generators" begin
+
+    # Brute-force checks, defined inside the test set so that they do
+    # not leak into the other test files
+
+    function field_rank(mat::Matrix, p::Int)
+        #
+        # Rank of a dense matrix over GF(p) for p > 0, or over the
+        # rationals for p = 0, by Gaussian elimination
+        #
+        if p > 0
+            a = mod.(mat, p)
+        else
+            a = Rational{BigInt}.(mat)
+        end
+        nr, nc = size(a)
+        rank = 0
+        for j in 1:nc
+            piv = findfirst(i -> !iszero(a[i,j]), rank+1:nr)
+            piv === nothing && continue
+            piv += rank
+            rank += 1
+            a[rank,:], a[piv,:] = a[piv,:], a[rank,:]
+            if p > 0
+                inv = invmod(a[rank,j], p)
+            else
+                inv = 1 // a[rank,j]
+            end
+            for i in 1:nr
+                if (i != rank) && !iszero(a[i,j])
+                    a[i,:] = a[i,:] - (a[i,j] * inv) * a[rank,:]
+                    if p > 0
+                        a[i,:] = mod.(a[i,:], p)
+                    end
+                end
+            end
+        end
+        return rank
+    end
+
+    function check_generators(lc, subc, betti, hgens, cgens)
+        #
+        # Check that the generators are supported in subc, that they
+        # are cycles and cocycles of the subcomplex, and that their
+        # pairing is nonsingular in every dimension
+        #
+        p     = lc.boundary.char
+        bnd   = full_from_sparse(lc.boundary)
+        insub = falses(lc.ncells)
+        insub[subc] .= true
+        ok = length(hgens) == length(cgens) == length(betti)
+        for k in 1:length(betti)
+            h  = full_from_sparse(hgens[k])
+            c  = full_from_sparse(cgens[k])
+            dh = bnd * h
+            dc = transpose(bnd) * c
+            if p > 0
+                dh = mod.(dh, p)
+                dc = mod.(dc, p)
+            end
+            ok &= (size(h, 2) == betti[k]) && (size(c, 2) == betti[k])
+            ok &= all(iszero, h[.!insub, :]) && all(iszero, c[.!insub, :])
+            ok &= all(iszero, dh[insub, :]) && all(iszero, dc[insub, :])
+            ok &= field_rank(Matrix(transpose(c) * h), p) == betti[k]
+        end
+        return ok
+    end
+
+    function random_simplicial(rng, p)
+        nv = rand(rng, 4:7)
+        labels = string.(1:nv)
+        tops = Vector{Vector{String}}()
+        for _ in 1:rand(rng, 2:5)
+            d = rand(rng, 2:min(4, nv))
+            push!(tops, labels[sort(randperm(rng, nv)[1:d])])
+        end
+        return create_simplicial_complex(labels, unique(tops), p=p)
+    end
+
+    @testset "Closed surfaces" begin
+        cases = [(simplicial_torus(0), [1, 2, 1]),
+                 (simplicial_klein_bottle(0), [1, 1, 0]),
+                 (simplicial_klein_bottle(2), [1, 2, 1]),
+                 (simplicial_projective_plane(2), [1, 1, 1]),
+                 (simplicial_projective_plane(3), [1, 0, 0])]
+        for (lc, betti) in cases
+            allcells = collect(1:lc.ncells)
+            for alg in ("morse", "matrix")
+                hg = homology_generators(lc, algorithm=alg)
+                cg = cohomology_generators(lc, algorithm=alg)
+                @test check_generators(lc, allcells, betti, hg, cg)
+            end
+        end
+    end
+
+    @testset "Random locally closed sets and pairs" begin
+        rng = MersenneTwister(7)
+        for trial in 1:40
+            p  = [0, 2, 3][1 + trial % 3]
+            lc = random_simplicial(rng, p)
+            n  = lc.ncells
+            K  = sort(randperm(rng, n)[1:rand(rng, 1:n)])
+            L  = lefschetz_closure(lc, sort(randperm(rng, n)[1:rand(rng, 0:2)]))
+            L  = intersect(L, lefschetz_closure(lc, K))
+            if isempty(L)
+                L0 = Int[]
+            else
+                L0 = L[1:rand(rng, 1:length(L))]
+            end
+            subc = setdiff(lefschetz_closure(lc, K), lefschetz_closure(lc, L0))
+            isempty(subc) && continue
+            subc = sort(subc)
+
+            # Generators of the locally closed set and of the pair
+
+            alg = isodd(trial) ? "morse" : "matrix"
+            betti = homology(lc, subc)
+            hg = homology_generators(lc, subc, algorithm=alg)
+            cg = cohomology_generators(lc, subc, algorithm=alg)
+            @test check_generators(lc, subc, betti, hg, cg)
+
+            @test relative_homology(lc, K, L0) == betti
+            hg = homology_generators(lc, K, L0, algorithm=alg)
+            cg = cohomology_generators(lc, K, L0, algorithm=alg)
+            @test check_generators(lc, subc, betti, hg, cg)
+        end
+    end
+
+    @testset "Labels and edge cases" begin
+        lc = simplicial_torus(2)
+        n  = lc.ncells
+
+        # Label input gives the same generators as index input
+
+        subc = lefschetz_lchull(lc, [1, n])
+        hg  = homology_generators(lc, subc)
+        hgl = homology_generators(lc, lc.labels[subc])
+        @test all(sparse_is_equal(hg[k], hgl[k]) for k in 1:3)
+        sub0 = lefschetz_closure(lc, [n])[1:2]
+        cg   = cohomology_generators(lc, [n], sub0)
+        cgl  = cohomology_generators(lc, lc.labels[[n]], lc.labels[sub0])
+        @test all(sparse_is_equal(cg[k], cgl[k]) for k in 1:3)
+
+        # Empty sets give generator matrices without columns
+
+        @test [g.ncol for g in homology_generators(lc, Int[])] == [0, 0, 0]
+        @test [g.ncol for g in cohomology_generators(lc, [1], [1])] == [0, 0, 0]
+        @test all(g.nrow == n for g in cohomology_generators(lc, Int[]))
+
+        # Invalid input
+
+        @test_throws ArgumentError homology_generators(lc, algorithm="other")
+        @test_throws ArgumentError cohomology_generators(lc, [1], algorithm="x")
+        @test_throws ArgumentError homology_generators(lc, [n, 1])
+        @test_throws ArgumentError cohomology_generators(lc, [n, 1])
+        @test_throws ArgumentError homology_generators(lc, [1], [n])
+        @test_throws ArgumentError cohomology_generators(lc, [1], [n])
     end
 end
