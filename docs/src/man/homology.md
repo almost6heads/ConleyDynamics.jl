@@ -15,6 +15,13 @@ rationals or a finite field of prime order. For more serious applications,
 one could use professional implementations such as *Gudhi*,
 see [gudhi:24a](@cite).
 
+Most of the functions in this chapter return Betti numbers, i.e., they
+count the holes of a complex. In some applications one also needs to
+know where these holes are, and this information is contained in
+explicit cycles which represent a basis of the homology. Such cycles
+can be computed with the function [`homology_generators`](@ref), which
+is discussed in the section on [Homology Generators](@ref).
+
 ## Lefschetz Complex Homology
 
 The most important notion of homology used in
@@ -503,6 +510,381 @@ julia> homology(lefschetz_subcomplex(sc2, ["A","AB"]))
 
 Note that one obtains a Betti number vector of length
 two, since this subcomplex has dimension one.
+
+## Homology Generators
+
+The Betti numbers tell us how many independent holes a Lefschetz
+complex ``X`` has, but not where they are. Recall from the discussion
+of the simplicial complex from the tutorial that the class of the
+cycle ``c_1 = \mathrm{AB} + \mathrm{BC} + \mathrm{AC}`` is the unique
+nonzero element of ``H_1(X)`` over ``GF(2)``. In this sense, the cycle
+``c_1`` describes the location of the hole. This leads to the
+following notion.
+
+!!! tip "Definition: Homology generators"
+    Let ``X`` be a Lefschetz complex over the field ``F``, and let
+    ``k \ge 0``. A collection of ``k``-cycles
+    ``z_1, \ldots, z_m \in Z_k(X)`` is called a *set of homology
+    generators in dimension ``k``*, if the homology classes
+    ``z_1 + B_k(X), \ldots, z_m + B_k(X)`` form a basis of the vector
+    space ``H_k(X)``. In particular, one then has ``m = \beta_k(X)``.
+
+Homology generators are far from unique. If ``z_1`` is a generator,
+then ``z_1 + b`` is another one for every boundary ``b \in B_k(X)``,
+and in addition, one can replace a basis by any other basis of the
+same vector space. In the example from the tutorial, both ``c_1`` and
+``c_1 + c_2`` are generators of ``H_1(X)``, since they represent the
+same homology class. For a complex with many cells, the cycles that
+an algorithm finds can be quite different from the shortest possible
+ones. Finding small, or in some sense optimal, generators is a hard
+problem of its own, and it is not addressed by the functions of this
+section.
+
+In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
+homology generators are computed by the function
+[`homology_generators`](@ref). It accepts the same three forms of
+arguments as [`homology`](@ref) and [`relative_homology`](@ref):
+
+- The method `homology_generators(lc)` computes generators of the
+  homology of the Lefschetz complex `lc`.
+- The method `homology_generators(lc, subc)` computes generators of
+  the homology of the locally closed subset `subc` of `lc`, which can
+  be given in index or label form. As explained in the section on
+  [Relative Homology](@ref), if ``A = X \setminus Y`` for closed
+  sets ``Y \subset X``, then these are generators of the relative
+  homology ``H_k(X,Y)``. An error is raised if `subc` is not locally
+  closed.
+- The method `homology_generators(lc, subc, subc0)` computes
+  generators of the relative homology of the pair
+  ``(\mathrm{cl}\,\mathrm{subc}, \mathrm{cl}\,\mathrm{subc0})``,
+  in the same way as [`relative_homology`](@ref).
+
+In all three cases, the function returns a vector `gens` of sparse
+matrices of type [`SparseMatrix`](@ref), whose length is one more than
+the dimension of `lc`. The matrix `gens[k+1]` contains the generators
+in dimension ``k`` as its columns, i.e., it has one column for every
+generator. Its rows are indexed by all cells of the complex `lc`, and
+the entries of a column are the coefficients of the generator. Since
+a cycle of a large complex usually involves only a small fraction of
+its cells, these matrices are very sparse. Thus, the number of
+columns of `gens[k+1]` is the Betti number ``\beta_k``, and the
+cells of the ``j``-th generator can be found with the command
+`lc.labels[sparse_get_nz_column(gens[k+1], j)]`. The coefficients
+are contained in the vector `sparse_get_column(gens[k+1], j)`, which
+has one entry for every cell of `lc`. As for the other homology
+functions, the optional argument `algorithm` selects the method:
+The default `algorithm = "morse"` uses Morse reductions, while
+`algorithm = "matrix"` uses the standard matrix reduction algorithm.
+
+Note that the generators are cycles in the sense of the boundary
+matrix of `lc`, and this can easily be checked. If `gens` contains
+generators of the homology of the whole complex, then the product
+`lc.boundary * gens[k+1]` is the zero matrix. For a subset `subc`,
+the same is true after removing all rows of this product which do
+not belong to `subc`.
+
+The package also provides the function
+[`cohomology_generators`](@ref), which has the same arguments and
+the same return format, and which computes generators of the
+cohomology of a Lefschetz complex. Cohomology will be discussed in
+a separate chapter.
+
+**Example 1: An annulus.** We begin with an annulus, which is created
+from the triangulation of the square ``[0,12]^2`` by
+[`create_simplicial_rectangle`](@ref). We keep all triangles whose
+barycenter has a distance between ``2.5`` and ``5.5`` from the center
+of the square, together with their faces. This gives a closed subset
+`annulus` of the square, which consists of ``1000`` of its ``1777``
+cells.
+
+```julia
+ec = create_simplicial_rectangle(12, 12, euclidean=true)
+bary(k) = sum(ec.coords[k]) / length(ec.coords[k])
+rad(k) = sqrt(sum((bary(k) .- [6.0, 6.0]).^2))
+ann = [k for k in 1:ec.ncells if ec.dimensions[k] == 2 && 2.5 <= rad(k) <= 5.5]
+annulus = lefschetz_closure(ec, ann)
+```
+
+As expected, the annulus is connected and has one hole. Its homology
+generators are computed by
+
+```julia
+julia> gens = homology_generators(ec, annulus);
+
+julia> [g.ncol for g in gens]
+3-element Vector{Int64}:
+ 1
+ 1
+ 0
+
+julia> ec.labels[sparse_get_nz_column(gens[1], 1)]
+1-element Vector{String}:
+ "0908c"
+
+julia> length(sparse_get_nz_column(gens[2], 1))
+29
+```
+
+The generator in dimension zero is a single vertex, namely the center
+of the unit square ``[9,10] \times [8,9]``, and the one in dimension
+one is a cycle which consists of ``29`` edges. Both are shown in the
+figure of the annulus generator. The cycle goes once around the hole,
+as it has to, but it is not the shortest such cycle. This illustrates
+that the generators are not unique, and that the algorithm makes no
+attempt to find small ones.
+
+![The annulus (light blue) and its generator in dimension one (red)](img/gen_annulus.png)
+
+**Example 2: The torus.** The function [`simplicial_torus`](@ref)
+creates the triangulation of the two-dimensional torus from
+[munkres:84a; Figure 6.4](@cite). It is shown as a net in the figure
+of the torus generators, i.e., as a square whose opposite sides are
+identified. The vertices on the boundary of the square appear several
+times, for example, the vertex ``\mathrm{a}`` is in all four corners.
+Over the field ``GF(2)`` one obtains
+
+```julia
+julia> sc = simplicial_torus(2);
+
+julia> gens = homology_generators(sc);
+
+julia> [g.ncol for g in gens]
+3-element Vector{Int64}:
+ 1
+ 2
+ 1
+
+julia> sc.labels[sparse_get_nz_column(gens[2], 1)]
+4-element Vector{String}:
+ "23"
+ "2c"
+ "3b"
+ "bc"
+
+julia> sc.labels[sparse_get_nz_column(gens[2], 2)]
+4-element Vector{String}:
+ "3b"
+ "3e"
+ "ab"
+ "ae"
+```
+
+The two cycles in dimension one are shown in the figure of the torus
+generators. Since the boundary edges appear twice in the net, they are
+drawn twice. The first cycle runs from ``\mathrm{c}`` on the bottom
+side through ``\mathrm{2}`` and ``\mathrm{3}`` to ``\mathrm{b}`` on
+the top side, and then along the top edge back to ``\mathrm{c}``, which
+is identified with the vertex ``\mathrm{c}`` on the bottom side. Thus,
+it goes once around the torus in the vertical direction. Similarly,
+the second cycle goes once around the torus in the horizontal
+direction, since it leaves the square on the right side through the
+edge ``\mathrm{3e}``, and comes back on the left side through the edge
+``\mathrm{ae}``. Note that both cycles share the edge ``\mathrm{3b}``,
+and that they are nevertheless independent in homology. The generator
+in dimension two is the sum of all ``20`` triangles of the torus, i.e.,
+it is the *fundamental cycle* of the torus, and the generator in
+dimension zero is the vertex ``\mathrm{b}``.
+
+![The two generators in dimension one of the torus](img/gen_torus.png)
+
+Over the rationals, the generators are chains with coefficients
+``\pm 1``. For `sc = simplicial_torus(0)` one obtains the same cells
+as before, but the coefficients now encode the orientation of the
+edges along the cycle:
+
+```julia
+julia> sc = simplicial_torus(0);
+
+julia> gens = homology_generators(sc);
+
+julia> c = sparse_get_column(gens[2], 1);
+
+julia> [(sc.labels[k], c[k]) for k in sparse_get_nz_column(gens[2], 1)]
+4-element Vector{Tuple{String, Rational{Int64}}}:
+ ("23", 1)
+ ("2c", 1)
+ ("3b", -1)
+ ("bc", 1)
+```
+
+**Example 3: The dependence on the field.** For the projective plane,
+the homology depends on the field. Its triangulation from
+[`simplicial_projective_plane`](@ref) is shown in the figure of the
+projective plane generator, where this time opposite points on the
+boundary of the square are identified, i.e., the vertex ``\mathrm{a}``
+in the lower left corner is identified with the vertex ``\mathrm{a}``
+in the upper right corner. Over ``GF(2)`` the Betti numbers are given
+by ``1``, ``1``, and ``1``, and there is a generator in every
+dimension:
+
+```julia
+julia> rp = simplicial_projective_plane(2);
+
+julia> gens = homology_generators(rp);
+
+julia> [g.ncol for g in gens]
+3-element Vector{Int64}:
+ 1
+ 1
+ 1
+
+julia> rp.labels[sparse_get_nz_column(gens[2], 1)]
+4-element Vector{String}:
+ "23"
+ "2c"
+ "3b"
+ "bc"
+```
+
+The cycle in dimension one leaves the square through the vertex
+``\mathrm{b}`` on the top side, and it comes back through the vertex
+``\mathrm{c}`` on the bottom side, which is identified with the
+vertex ``\mathrm{c}`` on the top side. In contrast to the torus,
+this cycle goes around a hole which disappears when it is traversed
+twice. More precisely, if the edges of ``z`` are given suitable signs,
+then the double ``2 z`` is the boundary of a sum of all triangles with
+suitable orientations, see [munkres:84a; Section 6](@cite). Over
+``GF(2)`` this is no restriction, since ``2 z = 0``. Over the
+rationals, however, the cycle ``z = \frac{1}{2} \cdot 2 z`` is a
+boundary itself, and the hole disappears. In the same way, over
+``GF(2)`` the sum of all triangles is a cycle, which generates the
+homology in dimension two, but over the rationals it is not a cycle
+for any choice of signs. Correspondingly, over the rationals there is
+only the generator in dimension zero:
+
+```julia
+julia> rp = simplicial_projective_plane(0);
+
+julia> [g.ncol for g in homology_generators(rp)]
+3-element Vector{Int64}:
+ 1
+ 0
+ 0
+```
+
+![The generator in dimension one of the projective plane over GF(2)](img/gen_projective.png)
+
+**Example 4: Relative generators of Morse sets.** If `subc` is a
+Morse set of a multivector field, then the method
+`homology_generators(lc, subc)` computes generators of its Conley
+index, since the Conley index of an isolated invariant set ``S`` is
+the homology of the locally closed set ``S`` itself. For the Forman
+vector field from [`example_forman2d`](@ref), see the section on
+[A Planar Forman Vector Field](@ref) in the chapter on
+examples, the Morse set of the periodic orbit gives
+
+```julia
+julia> lc, mvf = example_forman2d();
+
+julia> M = ["F", "G", "I", "J", "FG", "FI", "GJ", "IJ"];
+
+julia> gens = homology_generators(lc, M);
+
+julia> lc.labels[sparse_get_nz_column(gens[2], 1)]
+4-element Vector{String}:
+ "FG"
+ "FI"
+ "GJ"
+ "IJ"
+```
+
+i.e., the generator in dimension one is the periodic orbit itself.
+Similarly, the generators of the Morse sets ``\{\mathrm{ADE}\}`` and
+``\{\mathrm{EF}\}``, whose Conley indices are concentrated in
+dimensions two and one, are the cells ``\mathrm{ADE}`` and
+``\mathrm{EF}``. In these cases the generators are not cycles of
+``X``, but only relative cycles, since their boundaries are not zero.
+They lie, however, in the mouths of the Morse sets.
+
+The same can be seen in a larger example. Consider the planar vector
+field `cyclevf` from the chapter on
+[Strong Isolation and Periodicity](@ref),
+which has an attracting periodic orbit, the circle of radius one
+around the point ``(2,2)``, and an unstable focus at its center. Its
+finest strongly accumulating multivector field on a triangulation of
+the square ``[0,4]^2`` is computed via
+
+```julia
+function cyclevf(x::Vector{Float64})
+    u, v = x .- 2.0
+    r2 = u^2 + v^2
+    return [-v - u * (r2 - 1.0), u - v * (r2 - 1.0)]
+end
+
+ec  = create_simplicial_rectangle(30, 30, euclidean=true)
+ec  = rescale_coords(ec, [0.0, 0.0], [4.0, 4.0])
+fwd = planar_transitions(ec, cyclevf)
+bwd = planar_transitions(ec, x -> -cyclevf(x))
+mvf, dual = create_strong_mvf(ec, fwd, bwd)
+ms = morse_sets(ec, mvf)
+genp = homology_generators(ec, ms[1])
+genf = homology_generators(ec, ms[4])
+```
+
+The first Morse set `ms[1]` consists of ``2152`` cells and has the
+Conley index ``(1, 1, 0)`` of an attracting periodic orbit, while the
+fourth one `ms[4]` consists of ``153`` cells and has the Conley index
+``(0, 0, 1)`` of the unstable focus. The other two Morse sets have
+trivial Conley index. The generator in dimension one of the periodic
+orbit is a cycle of ``47`` edges, which goes once around the focus. The
+generator in dimension two of the focus is the sum of all ``56``
+triangles of its Morse set. Its boundary is a nonzero cycle of ``16``
+edges, which lies in the mouth of the Morse set, i.e., the generator
+is a relative cycle of the pair consisting of the closure and the
+mouth. Both generators are shown in the figure of the Morse set
+generators.
+
+![The Morse set of the periodic orbit (light orange) with its generator in dimension one (red), and the generator in dimension two of the focus (light blue) with its boundary (blue)](img/gen_periodic.png)
+
+**How the generators are computed.** The algorithm `"matrix"` applies
+the standard reduction algorithm of [edelsbrunner:harer:10a](@cite) to
+the boundary matrix of the complex, and it keeps track of the column
+operations in a basis matrix. If a column of the boundary matrix
+reduces to zero, then the corresponding column of the basis matrix
+is a cycle. The cycles of all such columns whose cells are not paired
+with a later cell by the reduction form a set of homology generators. This is simple, but both the
+time and the memory grow quickly with the size of the complex.
+
+The default algorithm `"morse"` is based on discrete Morse theory,
+as in [harker:etal:14a](@cite). A Morse matching pairs most cells of
+the complex, and the remaining critical cells form a much smaller
+Morse complex with the same homology. The matchings are applied
+repeatedly, until no further reduction is possible, and then the
+generators of the small final complex are computed with the matrix
+algorithm. Finally, every generator is lifted back to the original
+complex through the chain equivalences between the complexes of
+consecutive reduction steps, see [harker:etal:14a; Theorem 3.10](@cite)
+and [harker:etal:21a](@cite). In each step, a cycle ``z`` of the Morse
+complex is mapped to the cycle ``\varphi(z) = z + \gamma(\partial z)``,
+where ``\gamma`` adds multiples of matched cells along gradient paths
+in such a way that the boundary of the lifted chain vanishes. These
+lifts are computed with the same algorithm that is used for the
+reductions themselves.
+
+The following table compares [`homology_generators`](@ref) with the
+computation of the Betti numbers by [`homology`](@ref) for some larger
+complexes over ``GF(2)``. Both functions used the Morse reduction
+algorithm, and the computations were performed sequentially with
+Julia 1.13. The last column contains the memory allocated by
+[`homology_generators`](@ref).
+
+| complex                                        | cells     | `homology` | `homology_generators` | memory  |
+|:---------------------------------------------- | ---------:| ----------:| ---------------------:| -------:|
+| closure of a planar periodic orbit Morse set   | 167,560   | 0.29 s     | 0.26 s                | 0.2 GB  |
+| closure of a periodic orbit Morse set in 3D    | 594,066   | 1.63 s     | 1.26 s                | 0.9 GB  |
+| three-dimensional torus, ``32^3`` cubes        | 851,968   | 2.43 s     | 2.31 s                | 1.4 GB  |
+| planar annulus, ``1200 \times 300`` squares    | 2,162,400 | 5.07 s     | 4.26 s                | 2.7 GB  |
+
+In all of these cases, the generators are not more expensive than the
+Betti numbers. The matrix algorithm, on the other hand, is already
+slower for complexes with ``100{,}000`` to ``250{,}000`` cells. For the
+three-dimensional torus with ``16^3`` cubes and ``106{,}496`` cells it
+needs ``0.34`` s and ``304`` MB, compared to ``0.16`` s and ``165`` MB
+for the Morse algorithm. For the planar annulus with ``400 \times 100``
+squares and ``240{,}800`` cells, the difference is ``1.85`` s and
+``994`` MB, compared to ``0.34`` s and ``303`` MB, and it grows with the
+size of the complex. The matrix algorithm should therefore only be used
+for small complexes, or as an independent check.
 
 ## Persistent Homology
 
