@@ -50,6 +50,8 @@ mvf_with_singletons
 check_cyclic_conditions
 check_brick_lyapunov
 cyclic_local_cycles
+cyclic_partition_circular
+cyclic_nonwinding_cycles
 ```
 
 ## Conley Index Computations

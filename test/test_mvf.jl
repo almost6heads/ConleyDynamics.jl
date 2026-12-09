@@ -1144,6 +1144,94 @@ end
     @test isempty(cyclic_local_cycles(outs, collect(4:6), param[4:6]; width=0.05))
 end
 
+@testset "Circular partitions and nonwinding cycles" begin
+    #
+    # The attracting periodic orbit of the previous test set on a mesh
+    # over GF(3), with circular coordinates on its Morse set
+    #
+    function cycle_vf(v::Vector{Float64}, n)
+        x, y = 4 * v / n - [2.0, 2.0]
+        r2 = x^2 + y^2
+        return [-y - x * (r2 - 1.0), x - y * (r2 - 1.0)]
+    end
+
+    n = 20
+    ec = create_simplicial_rectangle(n, n, euclidean=true, p=3)
+    mvf, dual = create_planar_strong_mvf(ec, v -> cycle_vf(v, n))
+    ms = morse_sets(ec, mvf)
+    U = ms[findfirst(isequal([1, 1, 0]), [conley_index(ec, M) for M in ms])]
+    clU = lefschetz_closure(ec, U)
+    cgens = cohomology_generators(ec, clU)
+    alpha = sparse_get_column(cgens[2], 1)
+    theta = circular_coordinates(ec, clU, alpha)
+    full = mvf_with_singletons(ec, mvf)
+    out, c2m, mouths = mvf_digraph(ec, full)
+    C = sort(unique(c2m[U]))
+
+    # The sectors satisfy (C2) to (C4), and the parameter follows the
+    # counterclockwise angle up to a rotation
+
+    for p in (4, 6)
+        lab, param = cyclic_partition_circular(ec, full, C, theta, p; out=out)
+        r = check_cyclic_conditions(ec, full, C, lab, p; out=out, mouths=mouths)
+        @test r.C2 && r.C3 && r.C4
+        @test (lab, param) == cyclic_partition_circular(ec, full, C, theta, p)
+    end
+    lab, param = cyclic_partition_circular(ec, full, C, theta, 4; out=out)
+    coords = ConleyDynamics.euclidean_vertex_coords(ec)
+    ang = zeros(length(C))
+    for k in 1:length(C)
+        vs = lefschetz_skeleton(ec, full[C[k]], 0)
+        b = sum(coords[v] for v in vs) ./ length(vs) .- n / 2
+        ang[k] = atan(b[2], b[1]) / (2pi)
+    end
+    dev = [mod(param[k] - ang[k] - param[1] + ang[1] + 0.5, 1.0) - 0.5
+           for k in 1:length(C)]
+    @test maximum(abs.(dev)) < 0.1
+
+    # The negative cocycle gives the same oriented parameter, and the
+    # offset rotates the sectors
+
+    thetan = [isnan(t) ? NaN : mod(-t, 1.0) for t in theta]
+    labn, paramn = cyclic_partition_circular(ec, full, C, thetan, 4; out=out)
+    @test all(k -> abs(mod(paramn[k] - paramn[1] - param[k] + param[1] + 0.5,
+                           1.0) - 0.5) < 1e-10, 1:length(C))
+    labo, _ = cyclic_partition_circular(ec, full, C, theta, 4; out=out, offset=0.25)
+    @test labo == mod1.(lab .+ 1, 4)
+
+    # No nonwinding cycles, but a back edge creates one
+
+    @test isempty(cyclic_nonwinding_cycles(out, C, param))
+    @test isempty(cyclic_nonwinding_cycles(out, C, param; sheets=3))
+    out2 = deepcopy(out)
+    v = C[1]
+    w = first(x for x in out[v] if x in C)
+    push!(out2[w], v)
+    cyc = cyclic_nonwinding_cycles(out2, C, param)
+    @test length(cyc) == 1
+    @test (v in cyc[1]) && (w in cyc[1])
+
+    # Small digraphs: a cycle around the circle, a short cycle, and two
+    # short cycles which share a vertex in different sheets
+
+    outs = [[2], [3], [4], [1, 5], [4], [7], [6]]
+    param = [0.0, 0.25, 0.5, 0.75, 0.8, 0.95, 0.05]
+    @test cyclic_nonwinding_cycles(outs, collect(1:7), param) == [[4, 5], [6, 7]]
+    @test isempty(cyclic_nonwinding_cycles(outs, collect(1:4), param[1:4]))
+    outs = [[2, 3], [1], [1]]
+    param = [0.0, 0.3, 0.7]
+    @test cyclic_nonwinding_cycles(outs, collect(1:3), param) == [[1, 2, 3]]
+
+    # Errors
+
+    @test_throws ArgumentError cyclic_partition_circular(ec, full, C, theta, 0)
+    @test_throws ArgumentError cyclic_partition_circular(ec, full, C, theta[1:5], 4)
+    thetanan = fill(NaN, ec.ncells)
+    @test_throws ArgumentError cyclic_partition_circular(ec, full, C, thetanan, 4)
+    @test_throws ArgumentError cyclic_nonwinding_cycles(outs, [1, 2], [0.0])
+    @test_throws ArgumentError cyclic_nonwinding_cycles(outs, [1, 2], [0.0, 0.5]; sheets=1)
+end
+
 @testset "Empty multivector fields in the multivector graph functions" begin
     # An empty field is the trivial field, so the results have to agree
     # with the ones for the field which lists all singletons explicitly
