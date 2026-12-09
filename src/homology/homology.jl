@@ -13,7 +13,7 @@ the computation with one of three different algorithms, by
 passing the optional argument `algorithm::String`:
 
 * `algorithm = "matrix"` selects the standard matrix algorithm,
-  as for example described in the book by Edelsbrunner, Harer,
+  as for example described in the book by Edelsbrunner and Harer,
 * `algorithm = "morse"` selects an algorithm based on Morse
   reductions,
 * `algorithm = "pmorse"` selects a parallelized algorithm based
@@ -51,7 +51,7 @@ possible to invoke the computation with one of three different
 algorithms, by passing the optional argument `algorithm::String`:
 
 * `algorithm = "matrix"` selects the standard matrix algorithm,
-  as for example described in the book by Edelsbrunner, Harer,
+  as for example described in the book by Edelsbrunner and Harer,
 * `algorithm = "morse"` selects an algorithm based on Morse
   reductions,
 * `algorithm = "pmorse"` selects a parallelized algorithm based

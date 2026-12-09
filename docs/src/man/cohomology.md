@@ -555,7 +555,7 @@ are discussed in the next section, and in the section after it they
 are used to divide the Morse set of a periodic orbit into sectors,
 without any knowledge of the geometry of the orbit.
 
-## Circular Coordinates
+## [Circular Coordinates](@id cohomology_circular)
 
 On the annulus, the polar angle around the center of the hole is a
 natural coordinate. If it is measured in full turns, i.e., divided by
@@ -677,9 +677,12 @@ implies the following result.
 
 In fact, under this assumption one has ``\Delta\theta(e) = \alpha_h(e)``
 for all edges of ``z``, and therefore
-``w(\theta, z) = \langle \alpha_h, z \rangle = \langle \alpha, z \rangle
-+ \langle f, \partial z \rangle = \langle \alpha, z \rangle``. The
-harmonic smoothing spreads the jump of size one of the cocycle
+```math
+   w(\theta, z) = \langle \alpha_h, z \rangle
+   = \langle \alpha, z \rangle + \langle f, \partial z \rangle
+   = \langle \alpha, z \rangle .
+```
+The harmonic smoothing spreads the jump of size one of the cocycle
 ``\alpha`` evenly over the whole loop, and for fine meshes the values of
 ``\alpha_h`` are therefore small. A loop of ``m`` edges around the hole
 receives increments of roughly ``1/m``. Thus, the assumption of the

@@ -17,8 +17,10 @@ on the edges of `subc` are used.
 The cocycle is first lifted to an integral cocycle: Over `GF(p)` with
 an odd prime `p`, every value is replaced by its representative in
 `(-p/2, p/2]`, and over the rationals the cocycle is multiplied by the
-least common multiple of the denominators. If the result is not a
-cocycle over the integers, the function raises an error. Then the
+least common multiple of the denominators. In the latter case, the
+values have to be integers or rationals, not floating point numbers.
+If the result is not a cocycle over the integers, the function raises
+an error. Then the
 function determines the real vertex function `f` for which the
 cocycle `alpha + delta f` has the smallest weighted norm, by the
 method of conjugate gradients. This harmonic cocycle is cohomologous to
@@ -27,7 +29,9 @@ Along an integral cycle `z`, these coordinates wind `alpha(z)` times
 around the circle, as long as the harmonic cocycle is less than `1/2`
 in absolute value on the edges of `z`. The optional argument `weights`
 contains positive weights for the edges, indexed by the cells of `lc`,
-and `tol` is the relative residual at which the iteration stops.
+and `tol` is the relative residual at which the iteration stops. If
+the iteration ends before this residual is reached, a warning is
+shown.
 
 The function returns a vector `theta` of length `lc.ncells` with values
 in `[0,1)`. For the vertices it contains the circular coordinates,
@@ -88,6 +92,10 @@ function circular_coordinates(lc::AbstractComplex, subc::Vector{Int},
     if !lefschetz_is_closed(lc, subc)
         throw(ArgumentError(fname * ": The subcomplex has to be closed"))
     end
+    if p == 0 && !all(x -> x isa Union{Integer,Rational}, alpha)
+        throw(ArgumentError(fname * ": Over the rationals the cochain " *
+                            "needs integer or rational values"))
+    end
 
     # Determine the edges and the integral cocycle
 
@@ -107,6 +115,10 @@ function circular_coordinates(lc::AbstractComplex, subc::Vector{Int},
                                        edgeweights,
                                        Float64.(alphaZ[edges]),
                                        tol=Float64(tol))
+    if !(relres <= tol)
+        @warn fname * ": The conjugate gradient iteration stopped after " *
+              "$(iter) iterations with the relative residual $(relres)"
+    end
 
     # Extend the coordinates to all cells
 

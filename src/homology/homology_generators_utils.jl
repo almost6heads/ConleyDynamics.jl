@@ -371,6 +371,7 @@ function hgen_subcomplex_generators(lc::AbstractComplex, subcI::Vector{Int},
         return hgen_zero_generators(lc)
     end
 
+    subcI = sort(unique(subcI))
     if !lefschetz_is_locally_closed(lc, subcI)
         throw(ArgumentError(fname * ": The set of cells has to be locally closed"))
     end

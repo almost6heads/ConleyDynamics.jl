@@ -110,7 +110,11 @@ end
             ph = sorted(persistent_homology(lcs, fv, algorithm="matrix"))
             @test sorted(persistent_homology(lcs, fv, algorithm="morse")) == ph
             @test sorted(persistent_homology(lcs, fv, algorithm="pmorse")) == ph
+            @test persistent_homology(lcs, fv) ==
+                  persistent_homology(lcs, fv, algorithm="matrix")
         end
+        @test_throws ArgumentError persistent_homology(lcc, ones(Int, lcc.ncells),
+                                                       algorithm="other")
     end
 end
 
@@ -257,6 +261,14 @@ end
         cgl  = cohomology_generators(lc, lc.labels[[n]], lc.labels[sub0])
         @test all(sparse_is_equal(cg[k], cgl[k]) for k in 1:3)
 
+        # Repeated cells are ignored
+
+        hgr = homology_generators(lc, vcat(subc, subc[1:2]))
+        cgr = cohomology_generators(lc, vcat(subc, subc[1:2]))
+        @test all(sparse_is_equal(hg[k], hgr[k]) for k in 1:3)
+        @test all(sparse_is_equal(cohomology_generators(lc, subc)[k], cgr[k])
+                  for k in 1:3)
+
         # Empty sets give generator matrices without columns
 
         @test [g.ncol for g in homology_generators(lc, Int[])] == [0, 0, 0]
@@ -386,6 +398,17 @@ end
     sc2 = simplicial_torus(2)
     alpha2 = sparse_get_column(cohomology_generators(sc2)[2], 1)
     @test_throws ArgumentError circular_coordinates(sc2, alpha2)
+
+    # Floating point cochains over the rationals are refused, and an
+    # unreachable tolerance gives a warning
+
+    sc0 = simplicial_torus(0)
+    alpha0 = sparse_get_column(cohomology_generators(sc0)[2], 1)
+    @test_throws ArgumentError circular_coordinates(sc0, Float64.(alpha0))
+    sct = simplicial_torus(3)
+    alphat = sparse_get_column(cohomology_generators(sct)[2], 1)
+    @test_logs (:warn,) match_mode=:any circular_coordinates(sct, alphat,
+                                                             tol=1e-40)
 
     # The Moore space M(Z/3,1) has a mod 3 cocycle without integral lift
 

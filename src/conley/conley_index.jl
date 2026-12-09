@@ -28,7 +28,7 @@ following optional arguments are supported:
   - `algorithm = "pmorse"` selects a parallelized algorithm based
     on Morse reductions,
   - `algorithm = "matrix"` selects the standard matrix algorithm,
-    as for example described in the book by Edelsbrunner, Harer,
+    as for example described in the book by Edelsbrunner and Harer,
   - `algorithm = "rank"` determines the Betti numbers from the
     ranks of the boundary maps restricted to `subcomp`, which are
     computed via row reduction. This avoids the construction of a
