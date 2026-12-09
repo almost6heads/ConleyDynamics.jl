@@ -586,8 +586,8 @@ not belong to `subc`.
 The package also provides the function
 [`cohomology_generators`](@ref), which has the same arguments and
 the same return format, and which computes generators of the
-cohomology of a Lefschetz complex. Cohomology will be discussed in
-a separate chapter.
+cohomology of a Lefschetz complex. Cohomology is discussed in the
+chapter on [Cohomology](@ref cohomology_chapter).
 
 **Example 1: An annulus.** We begin with an annulus, which is created
 from the triangulation of the square ``[0,12]^2`` by
