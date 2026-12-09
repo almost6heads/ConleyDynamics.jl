@@ -45,6 +45,8 @@ include("./homology/relative_homology.jl")
 include("./homology/homology_generators_utils.jl")
 include("./homology/homology_generators.jl")
 include("./homology/cohomology_generators.jl")
+include("./homology/circular_coordinates_utils.jl")
+include("./homology/circular_coordinates.jl")
 
 include("./lefschetz/convert_cells.jl")
 include("./lefschetz/euclidean_complex_utils.jl")

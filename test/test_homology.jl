@@ -273,3 +273,132 @@ end
         @test_throws ArgumentError cohomology_generators(lc, [1], [n])
     end
 end
+
+@testset "Circular coordinates" begin
+
+    # Brute-force check, defined inside the test set so that it does
+    # not leak into the other test files
+
+    function lift(s, p::Int)
+        #
+        # Representative of a field element in (-p/2, p/2], or the
+        # rational number itself for p = 0
+        #
+        if p == 0
+            return Rational{Int}(s)
+        end
+        m = mod(Int(s), p)
+        if 2 * m > p
+            m = m - p
+        end
+        return m
+    end
+
+    function windings_match(lc, subc)
+        #
+        # Check that the circular coordinates of every 1-cocycle
+        # generator wind along every 1-cycle generator as often as
+        # given by the integral pairing
+        #
+        p  = lc.boundary.char
+        cg = cohomology_generators(lc, subc)
+        hg = homology_generators(lc, subc)
+        ok = cg[2].ncol > 0
+        for i in 1:cg[2].ncol
+            alpha = sparse_get_column(cg[2], i)
+            theta = circular_coordinates(lc, subc, alpha)
+            ok &= all(k -> 0.0 <= theta[k] < 1.0, subc)
+            ok &= count(isnan, theta) == lc.ncells - length(subc)
+            for j in 1:hg[2].ncol
+                z = sparse_get_column(hg[2], j)
+                pairing = 0
+                wind = 0.0
+                for e in subc
+                    lc.dimensions[e] == 1 || continue
+                    iszero(z[e]) && continue
+                    faces = lc.boundary.columns[e]
+                    coefs = [lift(c, p) for c in lc.boundary.entries[e]]
+                    d = theta[faces[coefs .== 1][1]] - theta[faces[coefs .== -1][1]]
+                    wind += lift(z[e], p) * (d - round(d))
+                    pairing += lift(z[e], p) * lift(alpha[e], p)
+                end
+                ok &= abs(wind - pairing) < 1e-8
+            end
+        end
+        return ok
+    end
+
+    # A pentagon, where the coordinates are known exactly
+
+    labels = ["a", "b", "c", "d", "e"]
+    edges  = [["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"], ["a", "e"]]
+    for p in (0, 3)
+        sc = create_simplicial_complex(labels, edges, p=p)
+        alpha = sparse_get_column(cohomology_generators(sc)[2], 1)
+        theta = circular_coordinates(sc, alpha)
+        steps = [theta[sc.indices[labels[mod(k, 5) + 1]]] -
+                 theta[sc.indices[labels[k]]] for k in 1:5]
+        @test all(s -> abs(mod(s, 1.0) - 0.2) < 1e-10, steps) ||
+              all(s -> abs(mod(s, 1.0) - 0.8) < 1e-10, steps)
+    end
+
+    # Windings on closed surfaces and on an annulus
+
+    for lc in [simplicial_torus(0), simplicial_torus(3),
+               simplicial_klein_bottle(5)]
+        @test windings_match(lc, collect(1:lc.ncells))
+    end
+
+    ec = create_simplicial_rectangle(12, 12, euclidean=true, p=3)
+    bary(k) = sum(ec.coords[k]) / length(ec.coords[k])
+    rad(k)  = sqrt(sum((bary(k) .- [6.0, 6.0]) .^ 2))
+    tris = [k for k in 1:ec.ncells
+            if ec.dimensions[k] == 2 && 2.5 <= rad(k) <= 5.5]
+    ann  = lefschetz_closure(ec, tris)
+    @test windings_match(ec, ann)
+
+    # On the annulus, the coordinates are close to the polar angle
+
+    alpha = sparse_get_column(cohomology_generators(ec, ann)[2], 1)
+    theta = circular_coordinates(ec, ann, alpha)
+    verts = [k for k in ann if ec.dimensions[k] == 0]
+    angle = [atan(ec.coords[k][1][2] - 6.0,
+                  ec.coords[k][1][1] - 6.0) / (2 * pi) for k in verts]
+    spread = Inf
+    for s in (-1, 1)
+        d = theta[verts] .- s .* angle
+        d = d .- d[1]
+        d = d .- round.(d)
+        spread = min(spread, maximum(d) - minimum(d))
+    end
+    @test spread < 0.02
+
+    # Labels, weights, and input errors
+
+    thetal = circular_coordinates(ec, ec.labels[ann], alpha)
+    @test isequal(thetal, theta)
+    thetaw = circular_coordinates(ec, ann, alpha, weights=fill(2.0, ec.ncells))
+    @test maximum(abs.(thetaw[ann] .- theta[ann])) < 1e-8
+    @test_throws ArgumentError circular_coordinates(ec, tris, alpha)
+    @test_throws ArgumentError circular_coordinates(ec, ann, alpha[1:end-1])
+    @test_throws ArgumentError circular_coordinates(ec, ann, alpha,
+                                                    weights=zeros(ec.ncells))
+    sc2 = simplicial_torus(2)
+    alpha2 = sparse_get_column(cohomology_generators(sc2)[2], 1)
+    @test_throws ArgumentError circular_coordinates(sc2, alpha2)
+
+    # The Moore space M(Z/3,1) has a mod 3 cocycle without integral lift
+
+    w = ["a", "b", "c", "a", "b", "c", "a", "b", "c"]
+    x = string.(0:8)
+    tris = Vector{Vector{String}}()
+    for i in 0:8
+        j = mod(i + 1, 9)
+        push!(tris, [x[i+1], x[j+1], w[i+1]])
+        push!(tris, [x[j+1], w[i+1], w[j+1]])
+        push!(tris, ["o", x[i+1], x[j+1]])
+    end
+    moore = create_simplicial_complex(vcat(["a", "b", "c", "o"], x), tris, p=3)
+    alpha3 = sparse_get_column(cohomology_generators(moore)[2], 1)
+    @test_throws ArgumentError circular_coordinates(moore, alpha3)
+end

@@ -14,6 +14,12 @@ homology_generators
 cohomology_generators
 ```
 
+## Circular Coordinates
+
+```@docs
+circular_coordinates
+```
+
 ## Persistent Homology
 
 ```@docs
