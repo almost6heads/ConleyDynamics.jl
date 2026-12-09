@@ -761,9 +761,18 @@ subcollection of the multivector `C[k]`.
   not require any geometric information, but the resulting subcollections
   may be interleaved if some edges of the digraph point backward along the
   orbit, and in that case (C3) and (C4) can fail.
+* [`cyclic_partition_circular`](@ref) uses a circular coordinate on the
+  closure of the Morse set, which is computed from a generator of its
+  first cohomology by [`circular_coordinates`](@ref). It assigns every
+  multivector to one of `p` sectors of this coordinate, and it numbers
+  the sectors in the direction of the flow automatically. It requires
+  neither a center nor seeds, and it works in any dimension. This
+  approach is described in the section
+  [Periodic Orbits and Circular Coordinates](@ref) of the chapter on
+  cohomology.
 * For more complicated orbits, for example in three dimensions, the labels
-  can be computed from any parameter along the orbit, as shown in the
-  three-dimensional example at the end of this section.
+  can also be computed from any other parameter along the orbit, as shown
+  in the three-dimensional example at the end of this section.
 
 **Checking the hypotheses.** The combinatorial hypotheses (C2), (C3),
 and (C4), as well as hypothesis (D) up to sampling, can be checked with
@@ -948,7 +957,12 @@ set, and the checks can be repeated for the resulting coarser multivector
 field. Since the result is again strongly accumulating, the criterion for
 periodic orbits applies to it as well. The price for the merging is that
 the merged multivectors are larger, so that hypothesis (D) has to be
-checked for them again. In the example above, no such cycles exist.
+checked for them again. In the example above, no such cycles exist. A
+related function, which does not need a window length, is
+[`cyclic_nonwinding_cycles`](@ref). Based on a circular parameter, it
+finds all cycles of the digraph along which the parameter does not wind
+around the orbit, see the section
+[Periodic Orbits and Circular Coordinates](@ref).
 
 ```julia
 theta = zeros(length(C))
@@ -1011,7 +1025,10 @@ The first Morse set contains the periodic orbit, and the second one the
 unstable focus. The angular partition of the previous example is only
 available in the plane. We therefore compute the angle of the barycenter
 of every multivector directly, and we use it both for the labels and for
-the search for small cycles.
+the search for small cycles. Alternatively, the circular coordinates of
+the chapter on [Cohomology](@ref cohomology_chapter) give a partition
+without any geometric input. For this example, the resulting
+subcollections satisfy (C2) to (C4) for ``p = 4``, ``6``, and ``8``.
 
 ```julia
 full = mvf_with_singletons(ec, mvf);

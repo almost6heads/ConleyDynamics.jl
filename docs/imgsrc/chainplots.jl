@@ -137,3 +137,39 @@ function gen_plot_cells(ec, regions, rcolors, edgesets, ecolors;
     end
     return p
 end
+
+function gen_plot_values(ec, cells, values, cmap; nbins=96, p=nothing)
+    #
+    # Plot a planar Euclidean complex with the triangles in cells filled
+    # by a color which depends on a value in [0,1), for example a
+    # circular coordinate, using the color gradient cmap
+    #
+    if p === nothing
+        p = Plots.plot(aspect_ratio=:equal, framestyle=:none, legend=false)
+    end
+
+    # Collect the triangles in bins of equal color
+
+    xs = [Float64[] for _ in 1:nbins]
+    ys = [Float64[] for _ in 1:nbins]
+    for k in cells
+        ec.dimensions[k] == 2 || continue
+        isnan(values[k]) && continue
+        b = 1 + min(nbins - 1, floor(Int, nbins * values[k]))
+        pts = ec.coords[k]
+        append!(xs[b], [q[1] for q in pts[[1, 2, 3, 1]]])
+        append!(ys[b], [q[2] for q in pts[[1, 2, 3, 1]]])
+        push!(xs[b], NaN)
+        push!(ys[b], NaN)
+    end
+
+    # Draw the bins
+
+    for b in 1:nbins
+        isempty(xs[b]) && continue
+        col = cmap[(b - 0.5) / nbins]
+        Plots.plot!(p, xs[b], ys[b], seriestype=:shape, fillcolor=col,
+                    linecolor=col, linewidth=0.3)
+    end
+    return p
+end

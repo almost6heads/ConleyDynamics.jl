@@ -587,7 +587,12 @@ The package also provides the function
 [`cohomology_generators`](@ref), which has the same arguments and
 the same return format, and which computes generators of the
 cohomology of a Lefschetz complex. Cohomology is discussed in the
-chapter on [Cohomology](@ref cohomology_chapter).
+chapter on [Cohomology](@ref cohomology_chapter). That chapter also
+shows how a generator of the first cohomology can be turned into a
+circular coordinate with [`circular_coordinates`](@ref), i.e., into a
+map to the circle which winds around the hole detected by the
+generator, and how such coordinates can be used to verify the existence
+of periodic orbits.
 
 **Example 1: An annulus.** We begin with an annulus, which is created
 from the triangulation of the square ``[0,12]^2`` by

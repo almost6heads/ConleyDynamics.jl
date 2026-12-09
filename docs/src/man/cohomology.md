@@ -11,7 +11,9 @@ its generators, the *cocycles*, have a natural geometric meaning: A
 cocycle in dimension one is a barrier which counts how often a loop
 crosses it. This point of view is the basis of circular coordinates,
 which turn a cocycle into a map to the circle, see
-[desilva:etal:11a](@cite).
+[desilva:etal:11a](@cite). At the end of the chapter, such coordinates
+are used to divide the Morse set of a periodic orbit into sectors, which
+can be used to verify the existence of the periodic orbit.
 
 In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 cohomology generators are computed by the function
@@ -548,9 +550,496 @@ label `"1616b1616c1617b"`, near the center ``(2,2)``.
 
 The wall across the periodic orbit is the starting point for the
 construction of an angular coordinate on the Morse set, which increases
-by one whenever a solution crosses the wall. Such coordinates can be
-used to divide the Morse set of a periodic orbit into sectors, without
-any knowledge of the geometry of the orbit.
+by one whenever a solution goes once around the orbit. Such coordinates
+are discussed in the next section, and in the section after it they
+are used to divide the Morse set of a periodic orbit into sectors,
+without any knowledge of the geometry of the orbit.
+
+## Circular Coordinates
+
+On the annulus, the polar angle around the center of the hole is a
+natural coordinate. If it is measured in full turns, i.e., divided by
+``2\pi``, then it is a function with values in the circle
+``\mathbb{R}/\mathbb{Z}``, which increases by one along every loop
+which goes once around the hole in the counterclockwise direction.
+Such a function cannot be written as a continuous real-valued function
+on the annulus, since it jumps by one somewhere along every such loop.
+It is a continuous map to the circle, however, and in this section we
+construct such maps from cocycles, following
+[desilva:etal:11a](@cite). For a Lefschetz complex with a hole of
+complicated shape, such as the Morse set of a periodic orbit, there is
+no natural center, and this construction then gives an angle-like
+coordinate which only uses the combinatorial structure of the complex.
+
+The connection with cohomology is the following. Suppose that ``\theta``
+assigns to every vertex of a simplicial complex a value in
+``\mathbb{R}/\mathbb{Z}``, and that these values change only slightly
+along every edge. Then the change of ``\theta`` along an edge can be
+measured by a real number close to zero, and adding these numbers along
+a closed loop gives an integer, namely the number of times which
+``\theta`` winds around the circle along the loop.
+
+!!! tip "Definition: Circular coordinates and winding numbers"
+    Let ``X`` be a simplicial or cubical complex, and let ``\theta``
+    assign to every vertex of ``X`` a value in
+    ``\mathbb{R}/\mathbb{Z}``, which is represented by a number in
+    ``[0,1)``. For an edge ``e`` with boundary ``\partial e = w - v``, the
+    *increment* ``\Delta\theta(e)`` is the representative of
+    ``\theta(w) - \theta(v)`` modulo one in the interval
+    ``(-1/2, 1/2]``. For an integral ``1``-cycle
+    ``z = \sum_i \gamma_i e_i`` with ``\gamma_i \in \mathbb{Z}``, the
+    *winding number* of ``\theta`` along ``z`` is
+    ```math
+       w(\theta, z) = \sum_i \gamma_i \, \Delta\theta(e_i) .
+    ```
+    It is an integer, since ``\Delta\theta(e) - \theta(w) + \theta(v)``
+    is an integer for every edge, and since the sum of
+    ``\gamma_i (\theta(w_i) - \theta(v_i))`` over a cycle vanishes.
+
+The values of ``\theta`` on the vertices determine a continuous map from
+``X`` to the circle, if every edge is mapped to the shorter arc between
+the images of its vertices, and if this map is extended to the higher
+dimensional cells, which is possible when the increments are small.
+The following classical result shows that the homotopy classes of such
+maps are described completely by integral cohomology.
+
+!!! danger "Theorem: Maps to the circle"
+    Let ``X`` be a finite simplicial complex, and let ``S^1`` denote the
+    circle. Then the homotopy classes of continuous maps from ``X`` to
+    ``S^1`` are in one-to-one correspondence with the elements of the
+    integral cohomology group ``H^1(X; \mathbb{Z})``. The class of a map
+    is the pullback of the generator of ``H^1(S^1; \mathbb{Z})``, and the
+    winding number of the map along a loop is the Kronecker pairing of
+    this class with the homology class of the loop.
+
+This is a special case of [hatcher:02a; Theorem 4.57](@cite), since the
+circle is an Eilenberg-MacLane space ``K(\mathbb{Z}, 1)``. Thus, an
+integral ``1``-cocycle ``\alpha`` determines a map to the circle up to
+homotopy, and the remaining task is to find a good representative of
+this homotopy class, i.e., a map whose increments are as small and as
+evenly distributed as possible. This is achieved by the function
+[`circular_coordinates`](@ref) in three steps.
+
+1. **Integral lift.** The cocycles of
+   [`cohomology_generators`](@ref) have coefficients in the field of the
+   boundary matrix. Over ``GF(p)`` with an odd prime ``p``, every value
+   is replaced by its representative in ``(-p/2, p/2]``, and over the
+   rationals the cocycle is multiplied by the least common multiple of
+   the denominators of its values. The function then checks that the
+   result is a cocycle over the integers on all ``2``-cells, and it
+   raises an error otherwise. This can happen, since not every cocycle
+   over a finite field comes from an integral cocycle. For example, the
+   space obtained by attaching a disk to a circle along a loop which
+   winds three times around it has a ``1``-cocycle over ``GF(3)``, but
+   no integral ``1``-cocycle at all. Over ``GF(2)``, the orientations of
+   the edges are lost, and therefore the field ``GF(2)`` is not
+   accepted.
+2. **Harmonic smoothing.** The function determines a real-valued
+   function ``f`` on the vertices which minimizes
+   ```math
+      \sum_{e} \omega_e \left( \alpha(e) + f(w) - f(v) \right)^2 ,
+   ```
+   where the sum is over all edges ``e`` with ``\partial e = w - v``, and
+   the ``\omega_e`` are positive weights, which are one by default. This
+   is a linear least squares problem, whose normal equations are given
+   by the weighted graph Laplacian of the ``1``-skeleton. They are solved
+   by the method of conjugate gradients with a diagonal
+   preconditioner. The minimizer ``f`` is unique up to a constant on
+   every connected component, and the cocycle
+   ``\alpha_h = \alpha + \delta f`` is called the *harmonic
+   representative* of ``\alpha``. It is real-valued, cohomologous to
+   ``\alpha`` over the reals, and at every vertex the weighted sum of
+   its values on the incident edges, counted with the orientations,
+   vanishes.
+3. **Circular coordinates.** The circular coordinate of a vertex ``v``
+   is ``\theta(v) = f(v)`` modulo one. For every other cell of the
+   subcomplex, the function returns the *circular mean* of the values on
+   its vertices, i.e., the angle of the mean of the points
+   ``e^{2\pi i \theta(v)}`` in the complex plane, again measured in
+   full turns.
+
+Since ``\alpha`` is integral, the change ``f(w) - f(v)`` of ``f`` along an
+edge agrees with ``\alpha_h(e)`` modulo one. In other words, the
+increments of ``\theta`` are the values of the harmonic representative,
+as long as these values are less than ``1/2`` in absolute value. This
+implies the following result.
+
+!!! danger "Theorem: Winding numbers of circular coordinates"
+    Let ``\alpha`` be an integral ``1``-cocycle on a closed subcomplex
+    ``X``, let ``\alpha_h`` be its harmonic representative, and let
+    ``\theta`` denote the circular coordinates from above. If ``z`` is
+    an integral ``1``-cycle in ``X`` such that ``|\alpha_h(e)| < 1/2``
+    for all edges ``e`` of ``z``, then the winding number of ``\theta``
+    along ``z`` is given by
+    ```math
+       w(\theta, z) = \langle \alpha, z \rangle .
+    ```
+
+In fact, under this assumption one has ``\Delta\theta(e) = \alpha_h(e)``
+for all edges of ``z``, and therefore
+``w(\theta, z) = \langle \alpha_h, z \rangle = \langle \alpha, z \rangle
++ \langle f, \partial z \rangle = \langle \alpha, z \rangle``. The
+harmonic smoothing spreads the jump of size one of the cocycle
+``\alpha`` evenly over the whole loop, and for fine meshes the values of
+``\alpha_h`` are therefore small. A loop of ``m`` edges around the hole
+receives increments of roughly ``1/m``. Thus, the assumption of the
+theorem is usually satisfied by a wide margin, and the circular
+coordinates detect the cohomology class exactly. Note that the
+coordinates depend on the integral cocycle only through its cohomology
+class, up to a rotation of the circle. In fact, if ``\alpha`` is
+replaced by ``\alpha + \delta g`` for an integer-valued function ``g``
+on the vertices, then the minimizer ``f`` is replaced by ``f - g``, up to
+a constant, so that ``\theta`` only changes by a rotation.
+
+The function [`circular_coordinates`](@ref) has two methods. The method
+`circular_coordinates(lc, alpha)` uses the whole complex `lc`, and the
+method `circular_coordinates(lc, subc, alpha)` uses a closed subcomplex
+`subc`, given by indices or labels. The cocycle `alpha` is a vector with
+one entry for every cell of `lc`, such as the column
+`sparse_get_column(cgens[2], j)` of the result of
+[`cohomology_generators`](@ref). The function returns a vector `theta`
+of length `lc.ncells` with values in ``[0,1)``, which contains the
+value `NaN` for the cells outside the subcomplex. The optional argument
+`weights` contains the weights of the edges, indexed by the cells of
+`lc`, and `tol` is the relative residual at which the iteration of the
+conjugate gradient method stops. The boundary of every edge has to be
+of the form ``w - v``, as in simplicial and cubical complexes.
+
+**Example 1: The annulus.** Since ``GF(2)`` cannot be used, we create
+the triangulated square from the beginning of this chapter over
+``GF(3)``. It has the same cells in the same order as before, and
+therefore the closed set `annulus` can be used without changes:
+
+```julia
+ec3 = create_simplicial_rectangle(12, 12, euclidean=true, p=3)
+cgens3 = cohomology_generators(ec3, annulus)
+alpha = sparse_get_column(cgens3[2], 1)
+theta = circular_coordinates(ec3, annulus, alpha)
+```
+
+The cocycle `alpha` consists of the same ten edges as the wall over
+``GF(2)``, with the values ``1`` and ``2 = -1`` in ``GF(3)``, i.e., it
+counts crossings with directions. The vector `theta` contains values for
+all ``1000`` cells of the annulus, and the value `NaN` for the remaining
+cells of the square:
+
+```julia
+julia> count(isnan, theta)
+777
+
+julia> vertices = [k for k in annulus if ec3.dimensions[k] == 0];
+
+julia> length(vertices), extrema(theta[vertices])
+(196, (6.717584663973504e-5, 0.9985886643045616))
+```
+
+![Circular coordinates on the annulus with the cocycle (black), drawn with a cyclic color scale (left), and the circular coordinates of the vertices against their polar angles for two meshes (right)](img/coh_circular_annulus.png)
+
+The left panel of the figure of the circular coordinates on the annulus
+shows the values of `theta` on the triangles, with a cyclic color scale
+in which the values ``0`` and ``1`` have the same color. The coordinate
+changes smoothly around the hole, and in particular it does not jump at
+the cocycle, which is drawn in black. The cocycle only determines the
+direction of the coordinate and the number of turns. The right panel
+compares the coordinate of every vertex with its polar angle around the
+center ``(6,6)``, measured in full turns. On the mesh with
+``12 \times 12`` squares, the coordinate decreases by one along every
+counterclockwise loop. Along the homology generator from the homology
+chapter the winding number is ``-1``, which is the integral value of the
+pairing ``2 = -1`` over ``GF(3)``. Up to a rotation of the circle, the
+coordinate agrees with the negative polar angle, and the differences
+between the two lie in an arc of length ``0.018``. The largest increment
+along an edge, i.e., the largest value of the harmonic representative,
+is ``0.052``, far below the bound ``1/2`` of the winding theorem. The
+gray points in the right panel belong to the same annulus on a finer
+triangulation of the square ``[0,12]^2`` with ``48 \times 48`` squares.
+Here the differences to the negative polar angle lie in an arc of length
+``0.005``. Whether the coordinate increases or decreases with the polar
+angle depends on the sign of the cocycle which is found by
+[`cohomology_generators`](@ref). For ``24 \times 24`` and
+``96 \times 96`` squares it increases, and the differences to the polar
+angle lie in arcs of length ``0.015`` and ``0.003``, respectively.
+
+**Example 2: The torus.** For a complex with several independent
+cocycles, every cocycle gives its own circular coordinate. For the
+torus, it is instructive to use a triangulation of a periodic grid, in
+which the coordinates can be compared with the grid directions. The
+following commands triangulate a periodic grid of ``12 \times 12``
+vertices over the rationals, by dividing every square along its
+diagonal:
+
+```julia
+n = 12
+tlab(v) = join(lpad.(string.(mod.(v, n)), 2, '0'), ".")
+labels = [tlab([i, j]) for i in 0:n-1 for j in 0:n-1]
+simplices = Vector{Vector{String}}()
+for i in 0:n-1, j in 0:n-1
+    push!(simplices, [tlab([i, j]), tlab([i+1, j]), tlab([i+1, j+1])])
+    push!(simplices, [tlab([i, j]), tlab([i, j+1]), tlab([i+1, j+1])])
+end
+t2 = create_simplicial_complex(labels, simplices, p=0)
+cgens = cohomology_generators(t2)
+theta1 = circular_coordinates(t2, sparse_get_column(cgens[2], 1))
+theta2 = circular_coordinates(t2, sparse_get_column(cgens[2], 2))
+```
+
+The complex has ``144`` vertices, ``432`` edges, and ``288`` triangles,
+and its cohomology has the Betti numbers ``1``, ``2``, and ``1``. The two
+cocycles in dimension one consist of ``24`` edges each. Along the bottom
+row of vertices, from `"00.00"` to `"11.00"`, and along the left column,
+from `"00.00"` to `"00.11"`, the two circular coordinates are given by
+
+```julia
+julia> row = [t2.indices[tlab([i, 0])] for i in 0:n-1];
+
+julia> col = [t2.indices[tlab([0, j])] for j in 0:n-1];
+
+julia> println(round.(theta1[row], digits=3))
+[0.208, 0.292, 0.375, 0.458, 0.542, 0.625, 0.708, 0.792, 0.875, 0.958, 0.042, 0.125]
+
+julia> println(round.(theta1[col], digits=3))
+[0.208, 0.208, 0.208, 0.208, 0.208, 0.208, 0.208, 0.208, 0.208, 0.208, 0.208, 0.208]
+
+julia> println(round.(theta2[row], digits=3))
+[0.042, 0.125, 0.208, 0.292, 0.375, 0.458, 0.542, 0.625, 0.708, 0.792, 0.875, 0.958]
+
+julia> println(round.(theta2[col], digits=3))
+[0.042, 0.958, 0.875, 0.792, 0.708, 0.625, 0.542, 0.458, 0.375, 0.292, 0.208, 0.125]
+```
+
+![The two circular coordinates of the torus on the periodic grid, drawn with a cyclic color scale](img/coh_circular_torus.png)
+
+On this symmetric triangulation, the harmonic representatives are
+constant on parallel edges, and the circular coordinates are linear
+functions of the grid position, with steps of ``1/12``. The
+first coordinate only depends on the horizontal position ``i``, and it
+winds once around the circle along every horizontal loop and not at all
+along the vertical loops. The second coordinate is given by
+``(i - j)/12`` up to a constant, i.e., it winds once along the horizontal
+loops and ``-1`` times along the vertical loops. Both coordinates are
+shown in the figure of the torus coordinates. Together, they define a
+map from the torus to the torus ``S^1 \times S^1``, whose matrix of
+winding numbers has determinant ``-1``. However, the second coordinate
+is not the vertical coordinate, which is given by the difference
+``\theta_1 - \theta_2`` modulo one. This reflects the fact that the
+cocycles are a basis of the cohomology, but not the basis which is dual
+to the horizontal and vertical loops. Choosing a good basis among the
+integral combinations of several circular coordinates is discussed in
+[scoccola:etal:p23a](@cite), and a sparse variant of circular
+coordinates for point clouds can be found in [perea:20a](@cite).
+
+**Accuracy and performance.** The conjugate gradient method usually
+needs a few hundred to a few thousand iterations, and every iteration
+requires one pass over the edges of the complex. Thus, the cost is
+moderate even for large complexes. The following table lists the
+computation time of [`circular_coordinates`](@ref) for one cocycle over
+``GF(3)``, for some of the complexes from the section on cohomology
+generators, without the computation of the cocycle itself, as well as
+the number of iterations and the largest value of the harmonic
+representative.
+
+| complex                                        | cells     | vertices | iterations | ``\max \lvert\alpha_h\rvert`` | time    |
+|:---------------------------------------------- | ---------:| --------:| ----------:| -------------------:| -------:|
+| closure of a planar periodic orbit Morse set   | 167,560   | 29,032   | 2,145      | 0.0016              | 0.98 s  |
+| closure of a periodic orbit Morse set in 3D    | 594,066   | 32,882   | 999        | 0.0067              | 1.73 s  |
+| solid torus, ``96 \times 24 \times 24`` cubes  | 1,465,536 | 60,000   | 211        | 0.0104              | 2.62 s  |
+| planar annulus, ``1200 \times 300`` squares    | 2,162,400 | 361,200  | 1,894      | 0.0008              | 12.55 s |
+
+In all cases, the winding numbers along the homology generators agree
+with the integral pairings. Long and thin domains, such as the planar
+annulus, need the largest number of iterations, since information has to
+travel once around the hole.
+
+## Periodic Orbits and Circular Coordinates
+
+In the chapter on [Strong Isolation and Periodicity](@ref), periodic orbits are found by splitting the
+multivectors of a Morse set into ``p`` subcollections, which are
+numbered cyclically along the flow, and by checking the hypotheses
+(C1) to (C4) of the section on [Periodic Orbits](@ref). There, the
+subcollections are obtained from the polar angle around a given center,
+or from breadth-first searches in the multivector digraph. Circular
+coordinates provide a third option, which needs neither a center nor a
+choice of seeds, and which works in any dimension.
+
+Let ``\mathcal{U}`` be a Morse set with the Conley index of a periodic
+orbit, let ``\mathcal{C}`` be the collection of its multivectors, and
+let ``\theta`` be a circular coordinate on the closure of
+``\mathcal{U}``, which is computed from a generator of its first
+cohomology. The function [`cyclic_partition_circular`](@ref) then
+proceeds as follows.
+
+* Every multivector ``V \in \mathcal{C}`` receives the *parameter*
+  ``\vartheta(V)``, the circular mean of ``\theta`` over the vertices of
+  ``V``.
+* For every edge from ``V`` to ``W`` in the multivector digraph within
+  ``\mathcal{C}``, the increment of the parameter is computed as in the
+  definition of the winding number. If the sum of these increments is
+  negative, then the parameter is replaced by ``1 - \vartheta``. In this
+  way, the parameter increases on average in the direction of the flow,
+  and the user does not have to determine the direction of the orbit.
+* The circle is divided into ``p`` sectors of length ``1/p``, and the
+  subcollection ``\mathcal{C}_j`` contains the multivectors with
+  ``\vartheta(V) + \mathrm{offset} \in [(j-1)/p, j/p)`` modulo one. The
+  optional argument `offset` rotates the sectors.
+
+The function returns the labels, which can be passed directly to
+[`check_cyclic_conditions`](@ref), together with the oriented
+parameters. The parameters also describe how the cycles of the
+multivector digraph wind around the orbit. For a directed cycle in the
+digraph, the sum of the increments of ``\vartheta`` along its edges is
+an integer, its winding number. The cycles which follow the periodic
+orbit have a positive winding number. A cycle with winding number zero,
+on the other hand, describes a local circulation of the combinatorial
+flow, along which the flow does not advance around the orbit. Consider a path which starts at the multivector of such a cycle
+with the largest lifted parameter, and which follows the cycle forever.
+It never advances beyond its starting point, and it can reach the next
+subcollection, if at all, only by going backward around the orbit, i.e.,
+after passing through the subcollection after the next one. Therefore,
+every such cycle prevents hypothesis (C4) for every choice of
+subcollections, unless the mouths of its multivectors lie in the mouth
+of ``\mathcal{U}``.
+
+The function [`cyclic_nonwinding_cycles`](@ref) finds these cycles. It
+lifts the digraph to a covering with `sheets` sheets, in which the
+parameter becomes a real-valued height, which increases by the
+increment along every edge. Cycles of the covering are exactly the
+cycles of the digraph with winding number zero, at least if their
+heights vary by less than `sheets - 1`, and they are found as the
+strongly connected components of the covering. The function returns
+the multivector sets of these cycles in the same format as
+[`cyclic_local_cycles`](@ref), but without the need to choose a window
+length. If such a cycle is an artifact of the mesh, then the union of
+its multivectors can be passed as a merge set to
+[`create_strong_mvf`](@ref), as described in the chapter on strong
+isolation, and the checks can be repeated for the coarser multivector
+field.
+
+**Example: A bent periodic orbit.** For the planar periodic orbit of the
+chapter on strong isolation, the orbit is a circle, and the angular
+partition works perfectly. To see the advantage of circular coordinates,
+we consider a bent orbit instead. Let
+``H(u,v) = u^2 + (v - u^2)^2``. Then the level set ``H = 1`` is a closed
+curve which is bent upward, and it is an attracting periodic orbit of
+the vector field ``J \nabla H - (H - 1) \nabla H``, where ``J`` denotes
+the rotation by ninety degrees. The origin, where ``H`` attains its
+minimum, is an unstable focus. On the rectangle
+``[-1.9, 1.9] \times [-1.5, 4]``, the flow enters through the whole
+boundary, and the finest strongly accumulating multivector field on a
+triangulation with ``38 \times 55`` squares over the rationals is
+computed by
+
+```julia
+function bentvf(x::Vector{Float64})
+    u, v = x
+    w = v - u^2
+    hu = 2.0 * u - 4.0 * u * w
+    hv = 2.0 * w
+    h = u^2 + w^2 - 1.0
+    return [-hv - h * hu, hu - h * hv]
+end
+
+ec  = create_simplicial_rectangle(38, 55, euclidean=true, p=0)
+ec  = rescale_coords(ec, [-1.9, -1.5], [1.9, 4.0])
+fwd = planar_transitions(ec, bentvf)
+bwd = planar_transitions(ec, x -> -bentvf(x))
+mvf, dual = create_strong_mvf(ec, fwd, bwd);
+ms = morse_sets(ec, mvf);
+[conley_index(ec, M) for M in ms]
+# 2-element Vector{Vector{Int64}}:
+#  [1, 1, 0]
+#  [0, 0, 1]
+```
+
+There are only two Morse sets, the periodic orbit and the focus, and
+since the complex is over the rationals, hypothesis (L) can be read off
+directly. The first Morse set is an attractor, and therefore it is
+closed. Its circular coordinates and the partition into ``p = 3``
+subcollections are computed by
+
+```julia
+U = ms[1];
+full = mvf_with_singletons(ec, mvf);
+out, cell2mv, mouths = mvf_digraph(ec, full);
+C = sort(unique(cell2mv[U]));
+length(C)
+# 1364
+cgens = cohomology_generators(ec, U);
+theta = circular_coordinates(ec, U, sparse_get_column(cgens[2], 1));
+labels, param = cyclic_partition_circular(ec, full, C, theta, 3; out=out);
+check_cyclic_conditions(ec, full, C, labels, 3; out=out, mouths=mouths)
+# (C2 = true, C3 = true, C4 = true, fails = [0, 0, 0],
+#  sizes = [215, 288, 861])
+cyclic_nonwinding_cycles(out, C, param)
+# Vector{Int64}[]
+```
+
+Thus, the hypotheses (C1) to (C4) are satisfied already for three
+subcollections, and the same is true for ``p = 4``, ``6``, and ``8``.
+The multivector digraph contains no cycles with winding number zero,
+but ``165`` of its ``3916`` edges within ``\mathcal{C}`` turn backward,
+i.e., they have a negative increment. Moreover, the direction test for
+hypothesis (D) gives the smallest value ``0.80`` in
+[`check_brick_lyapunov`](@ref), and therefore the closure of the Morse
+set contains a periodic orbit, up to sampling. In contrast, the angular
+partition depends on the choice of the center. Around the origin and
+around the point ``(0, 1/2)``, it satisfies (C2) to (C4) for ``p = 4``,
+but not for ``p = 3``, where (C4) fails for three and for one start
+multivector, respectively. For centers closer to the bent upper part of
+the orbit, the angular partition also violates (C3).
+
+![The circular coordinate on the Morse set of the bent periodic orbit (left) and the three subcollections of the circular partition (right), together with the periodic orbit H = 1 (black)](img/coh_circular_periodic.png)
+
+The figure of the bent periodic orbit shows the circular coordinate on
+the Morse set, and the three subcollections, which follow each other
+counterclockwise, i.e., in the direction of the flow. The subcollections
+have rather different sizes, which reflects a property of harmonic
+coordinates: Similar to the potential of an electric current through a
+conductor of this shape, the coordinate changes quickly in the narrow
+parts of the Morse set, and slowly in its wide upper part. This does not
+affect the hypotheses, which only depend on the order in which the flow
+visits the subcollections.
+
+For the circular periodic orbit `cyclevf` from the chapter on strong
+isolation, the circular partition and the angular partition around
+``(2,2)`` both satisfy (C2) to (C4) for ``p = 3``, ``4``, ``6``, and
+``8``. For the periodic orbit in three dimensions from that chapter, the
+circular coordinates on the closure of the Morse set, computed with a
+copy of the complex over the rationals from
+`tetgen_to_simplicial(res; p=0)`, give subcollections which satisfy
+(C2) to (C4) for ``p = 4``, ``6``, and ``8``, without the computation of
+any angle. For ``p = 3``, hypothesis (C4) fails for a few start
+multivectors, and this does not change for any of the offsets
+``0, 0.05, \ldots, 0.95``. The case ``p = 3`` is the most delicate one,
+since a single edge of the digraph which turns backward across the
+beginning of a subcollection already leads into the subcollection after
+the next one.
+
+The same tools were applied to the van der Pol equation and to a
+periodic orbit in the form of a trefoil knot in three dimensions, which
+are discussed in [thorpe:wanner:p25a](@cite). For the van der Pol
+equation, the circular partition satisfies (C2) to (C4) for
+``p = 4``, ``6``, and ``8``, and only ``2.5`` percent of the edges of the
+multivector digraph within the Morse set have a negative increment,
+compared to ``6.6`` percent for the polar angle. For the trefoil knot,
+[`cyclic_nonwinding_cycles`](@ref) finds exactly one cycle with winding
+number zero, which consists of ``17`` multivectors with ``32``
+tetrahedra. It coincides with the merge set which was found for this
+example by other means in [thorpe:wanner:p25a](@cite), and after
+merging it, the circular partition satisfies (C2) to (C4) for ``p = 4``,
+``6``, and ``8``.
+
+The idea of describing the motion around a periodic orbit by a
+cohomology class has a long history in the theory of flows. Schwartzman
+introduced *asymptotic cycles*, which measure the average winding of
+long trajectories with respect to the classes in the first cohomology,
+see [schwartzman:57a](@cite). Fried characterized the cohomology
+classes which are dual to global cross sections of a flow by a
+positivity condition on such winding directions, see
+[fried:82a](@cite). The orientation rule of
+[`cyclic_partition_circular`](@ref), which requires the parameter to
+increase on average along the multivector digraph, and the check for
+cycles with winding number zero, can be viewed as combinatorial
+counterparts of these ideas.
 
 ## How Cocycles Are Computed
 
@@ -627,6 +1116,17 @@ The following functions are related to cohomology:
   cohomology over a field.
 - [`lefschetz_coboundary`](@ref) returns the cells on which the
   coboundary of a single cell can be nonzero.
+- [`circular_coordinates`](@ref) turns a ``1``-cocycle over the
+  rationals or over ``GF(p)`` with an odd prime ``p`` into circular
+  coordinates with values in ``[0,1)``, by an integral lift and harmonic
+  smoothing.
+- [`cyclic_partition_circular`](@ref) divides the multivectors of a
+  Morse set into sectors of a circular coordinate, numbered in the
+  direction of the flow, for the hypotheses of
+  [`check_cyclic_conditions`](@ref).
+- [`cyclic_nonwinding_cycles`](@ref) finds the cycles of the multivector
+  digraph along which a circular parameter does not wind around the
+  orbit.
 - [`sparse_transpose`](@ref) transposes a sparse matrix. The product
   `sparse_transpose(lc.boundary) * cgens[k+1]` evaluates the coboundary
   of cocycles, and `sparse_transpose(cgens[k+1]) * gens[k+1]` computes
