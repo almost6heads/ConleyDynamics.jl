@@ -22,6 +22,19 @@
     \cdorigtexttt{#1}%
   \fi}
 
+%% Documenter writes every display formula as a separate paragraph. In
+%% LaTeX, this starts a new paragraph with an empty first line before the
+%% display, and the paragraph after the display adds another \parskip.
+%% Remove both, so that the space around a display is the same as for a
+%% display inside a paragraph, i.e., \abovedisplayskip and
+%% \belowdisplayskip.
+\usepackage{etoolbox}
+\BeforeBeginEnvironment{equation*}{%
+  \ifvmode
+    \vspace{-\parskip}\vspace{-\baselineskip}\vspace{\abovedisplayskip}%
+  \fi}
+\AfterEndEnvironment{equation*}{\par\vspace{-\parskip}}
+
 %% Leave room for three-digit page numbers in the table of contents
 \setpnumwidth{2.2em}
 \setrmarg{3.2em}

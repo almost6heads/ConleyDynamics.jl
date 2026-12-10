@@ -19,8 +19,9 @@ Most of the functions in this chapter return Betti numbers, i.e., they
 count the holes of a complex. In some applications one also needs to
 know where these holes are, and this information is contained in
 explicit cycles which represent a basis of the homology. Such cycles
-can be computed with the function [`homology_generators`](@ref), which
-is discussed in the section on [Homology Generators](@ref).
+can be computed with the functions [`homology_generators`](@ref) and
+[`relative_homology_generators`](@ref), which are discussed in the
+section on [Homology Generators](@ref).
 
 ## Lefschetz Complex Homology
 
@@ -530,7 +531,7 @@ following notion.
     space ``H_k(X)``. In particular, one then has ``m = \beta_k(X)``.
 
 Homology generators are far from unique. If ``z_1`` is a generator,
-then ``z_1 + b`` is another one for every boundary ``b \in B_k(X)``,
+then ``z_1 + b`` is another one for every ``b \in B_k(X)``,
 and in addition, one can replace a basis by any other basis of the
 same vector space. In the example from the tutorial, both ``c_1`` and
 ``c_1 + c_2`` are generators of ``H_1(X)``, since they represent the
@@ -541,25 +542,33 @@ problem of its own, and it is not addressed by the functions of this
 section.
 
 In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
-homology generators are computed by the function
-[`homology_generators`](@ref). It accepts the same three forms of
-arguments as [`homology`](@ref) and [`relative_homology`](@ref):
+homology generators are computed by the functions
+[`homology_generators`](@ref) and [`relative_homology_generators`](@ref).
+They accept the same forms of arguments as [`homology`](@ref) and
+[`relative_homology`](@ref), respectively:
 
 - The method `homology_generators(lc)` computes generators of the
   homology of the Lefschetz complex `lc`.
 - The method `homology_generators(lc, subc)` computes generators of
   the homology of the locally closed subset `subc` of `lc`, which can
-  be given in index or label form. As explained in the section on
-  [Relative Homology](@ref), if ``A = X \setminus Y`` for closed
-  sets ``Y \subset X``, then these are generators of the relative
-  homology ``H_k(X,Y)``. An error is raised if `subc` is not locally
-  closed.
-- The method `homology_generators(lc, subc, subc0)` computes
+  be given in index or label form. This is the homology of `subc`
+  itself, considered as a Lefschetz complex, and not the homology of
+  `lc` relative to `subc`. If `subc` is closed, the generators are
+  cycles of the subcomplex `subc`, and they may well be boundaries in
+  `lc`. As explained in the section on [Relative Homology](@ref), if
+  ``A = X \setminus Y`` for closed sets ``Y \subset X``, then these
+  are generators of the relative homology ``H_k(X,Y)``. An error is
+  raised if `subc` is not locally closed.
+- The method `relative_homology_generators(lc, subc)` computes
+  generators of the relative homology of the pair
+  ``(\mathrm{lc}, \mathrm{cl}\,\mathrm{subc})``, in the same way
+  as the method `relative_homology(lc, subc)`.
+- The method `relative_homology_generators(lc, subc, subc0)` computes
   generators of the relative homology of the pair
   ``(\mathrm{cl}\,\mathrm{subc}, \mathrm{cl}\,\mathrm{subc0})``,
-  in the same way as [`relative_homology`](@ref).
+  in the same way as the method `relative_homology(lc, subc, subc0)`.
 
-In all three cases, the function returns a vector `gens` of sparse
+In all four cases, the functions return a vector `gens` of sparse
 matrices of type [`SparseMatrix`](@ref), whose length is one more than
 the dimension of `lc`. The matrix `gens[k+1]` contains the generators
 in dimension ``k`` as its columns, i.e., it has one column for every
@@ -572,7 +581,7 @@ cells of the ``j``-th generator can be found with the command
 `lc.labels[sparse_get_nz_column(gens[k+1], j)]`. The coefficients
 are contained in the vector `sparse_get_column(gens[k+1], j)`, which
 has one entry for every cell of `lc`. As for the other homology
-functions, the optional argument `algorithm` selects the method:
+functions, the optional argument `algorithm` selects the method.
 The default `algorithm = "morse"` uses Morse reductions, while
 `algorithm = "matrix"` uses the standard matrix reduction algorithm.
 
@@ -581,18 +590,12 @@ matrix of `lc`, and this can easily be checked. If `gens` contains
 generators of the homology of the whole complex, then the product
 `lc.boundary * gens[k+1]` is the zero matrix. For a subset `subc`,
 the same is true after removing all rows of this product which do
-not belong to `subc`.
-
-The package also provides the function
-[`cohomology_generators`](@ref), which has the same arguments and
-the same return format, and which computes generators of the
-cohomology of a Lefschetz complex. Cohomology is discussed in the
-chapter on [Cohomology](@ref cohomology_chapter). That chapter also
-shows how a generator of the first cohomology can be turned into a
-circular coordinate with [`circular_coordinates`](@ref), i.e., into a
-map to the circle which winds around the hole detected by the
-generator, and how such coordinates can be used to verify the existence
-of periodic orbits.
+not belong to `subc`. Similarly, the generators computed by
+[`relative_homology_generators`](@ref) are relative cycles: They are
+supported in the locally closed set
+``\mathrm{cl}\,\mathrm{subc} \setminus \mathrm{cl}\,\mathrm{subc0}``,
+or in ``\mathrm{lc} \setminus \mathrm{cl}\,\mathrm{subc}`` for the
+method with two arguments, and their boundaries vanish on this set.
 
 **Example 1: An annulus.** We begin with an annulus, which is created
 from the triangulation of the square ``[0,12]^2`` by
@@ -638,7 +641,7 @@ as it has to, but it is not the shortest such cycle. This illustrates
 that the generators are not unique, and that the algorithm makes no
 attempt to find small ones.
 
-![The annulus (light blue) and its generator in dimension one (red)](img/gen_annulus.png)
+![The annulus (light blue) and its generators in dimension zero (green dot) and one (red)](img/gen_annulus.png)
 
 **Example 2: The torus.** The function [`simplicial_torus`](@ref)
 creates the triangulation of the two-dimensional torus from
@@ -744,18 +747,42 @@ julia> rp.labels[sparse_get_nz_column(gens[2], 1)]
 The cycle in dimension one leaves the square through the vertex
 ``\mathrm{b}`` on the top side, and it comes back through the vertex
 ``\mathrm{c}`` on the bottom side, which is identified with the
-vertex ``\mathrm{c}`` on the top side. In contrast to the torus,
-this cycle goes around a hole which disappears when it is traversed
-twice. More precisely, if the edges of ``z`` are given suitable signs,
-then the double ``2 z`` is the boundary of a sum of all triangles with
-suitable orientations, see [munkres:84a; Section 6](@cite). Over
-``GF(2)`` this is no restriction, since ``2 z = 0``. Over the
-rationals, however, the cycle ``z = \frac{1}{2} \cdot 2 z`` is a
-boundary itself, and the hole disappears. In the same way, over
-``GF(2)`` the sum of all triangles is a cycle, which generates the
-homology in dimension two, but over the rationals it is not a cycle
-for any choice of signs. Correspondingly, over the rationals there is
-only the generator in dimension zero:
+vertex ``\mathrm{c}`` on the top side. Denote this cycle by ``z``.
+In contrast to the torus, the cycle ``z`` goes around a hole which
+disappears when it is traversed twice, and this is why the result
+depends on the field.
+
+![The generator in dimension one of the projective plane over GF(2)](img/gen_projective.png)
+
+To see this, orient all triangles in the square counterclockwise and
+add them up. In the boundary of this sum, every edge inside the square
+appears twice, once in each direction, and therefore cancels. An edge
+on the boundary of the square, however, is identified with the
+opposite edge, and both copies are traversed in the same direction.
+Thus the boundary of the sum of all triangles equals ``2 w``, where
+``w`` is the closed path which runs once along half of the boundary of
+the square, from the vertex ``\mathrm{a}`` in the lower left corner to
+the vertex ``\mathrm{a}`` in the upper right corner. Since ``z`` and
+``w`` go around the same hole, they differ only by a boundary, and
+therefore also ``2 z`` is a boundary, see
+[munkres:84a; Section 6](@cite). The two fields now behave differently:
+
+- Over ``GF(2)`` we have ``2 z = 0``, so the above statement contains
+  no information, and ``z`` is not a boundary. Moreover, the sum of
+  all triangles is a cycle, since its boundary ``2 w`` vanishes, and
+  it generates the homology in dimension two.
+- Over the rationals one can divide by ``2``. If ``2 z`` is the
+  boundary of a chain ``c``, then ``z`` is the boundary of
+  ``c / 2``. So ``z`` is no longer a generator, and the hole
+  disappears. Moreover, the sum of all triangles has the
+  nonzero boundary ``2 w``. Changing the orientations of some
+  triangles does not help, since the edges inside the square only
+  cancel if neighboring triangles are oriented in the same way. Thus
+  there is no cycle in dimension two, which reflects the fact that the
+  projective plane is not orientable.
+
+Correspondingly, over the rationals there is only the generator in
+dimension zero:
 
 ```julia
 julia> rp = simplicial_projective_plane(0);
@@ -766,8 +793,6 @@ julia> [g.ncol for g in homology_generators(rp)]
  0
  0
 ```
-
-![The generator in dimension one of the projective plane over GF(2)](img/gen_projective.png)
 
 **Example 4: Relative generators of Morse sets.** If `subc` is a
 Morse set of a multivector field, then the method
@@ -840,6 +865,74 @@ mouth. Both generators are shown in the figure of the Morse set
 generators.
 
 ![The Morse set of the periodic orbit (light orange) with its generator in dimension one (red), and the generator in dimension two of the focus (light blue) with its boundary (blue)](img/gen_periodic.png)
+
+**Example 5: Relative homology generators.** For the pair
+``(X,Y)`` of a Lefschetz complex ``X`` and a closed subcomplex ``Y``,
+the function [`relative_homology_generators`](@ref) computes
+generators of the relative homology ``H_k(X,Y)``. These are chains in
+``X \setminus Y`` whose boundaries lie in ``Y``, and in contrast to
+the cycles of ``X`` they can start and end in ``Y``. To see this,
+consider again the simplicial complex `sc2` with the vertices
+``\mathrm{A}`` to ``\mathrm{H}`` from the section on
+[Relative Homology](@ref). Identifying the two vertices
+``\mathrm{A}`` and ``\mathrm{E}`` leads to the relative Betti numbers
+``(0,3,0)``, and the corresponding generators are
+
+```julia
+julia> gens = relative_homology_generators(sc2, ["A","E"]);
+
+julia> [sc2.labels[sparse_get_nz_column(gens[2], j)] for j in 1:3]
+3-element Vector{Vector{String}}:
+ ["AB", "AF", "BF"]
+ ["AB", "BC", "CD", "DE"]
+ ["AB", "BG", "EH", "GH"]
+```
+
+The first generator is the cycle of ``X`` around the hollow triangle
+``\mathrm{ABF}``. The other two
+generators, however, are paths from ``\mathrm{A}`` to ``\mathrm{E}``,
+one along the bottom of the complex and one through the vertices
+``\mathrm{G}`` and ``\mathrm{H}``. Their boundary is
+``\mathrm{A} + \mathrm{E},`` which is zero in the relative chain group
+``C_0(X,Y)``. Once the endpoints are identified, both paths become
+loops. The difference of the two paths is a cycle of ``X`` which
+goes around the hole bounded by ``\mathrm{C}``, ``\mathrm{D}``,
+``\mathrm{G}``, and ``\mathrm{H}``. Note that one obtains something completely
+different with the command `homology_generators(sc2, ["A","E"])`.
+It computes generators of the homology of the set
+``\{\mathrm{A}, \mathrm{E}\}`` itself, considered as a Lefschetz
+complex, i.e., the two vertices ``\mathrm{A}`` and ``\mathrm{E}`` as
+generators in dimension zero.
+
+Similarly, if ``Y`` is the boundary of the triangle ``\mathrm{DEH}``,
+then the relative Betti numbers are ``(0,2,1)``, and one obtains
+
+```julia
+julia> gens = relative_homology_generators(sc2, ["DE","DH","EH"]);
+
+julia> [sc2.labels[sparse_get_nz_column(gens[2], j)] for j in 1:2]
+2-element Vector{Vector{String}}:
+ ["AB", "AF", "BF"]
+ ["BC", "BG", "CD", "GH"]
+
+julia> sc2.labels[sparse_get_nz_column(gens[3], 1)]
+1-element Vector{String}:
+ "DEH"
+```
+
+The generator in dimension two is the triangle ``\mathrm{DEH}``,
+whose boundary lies in ``Y``, and which becomes a sphere once its
+boundary is collapsed to a point. In dimension one, the Betti number
+is the same as for ``X`` itself. Nevertheless, the second generator
+is not the cycle around the hole bounded by ``\mathrm{C}``,
+``\mathrm{D}``, ``\mathrm{G}``, and ``\mathrm{H}``, but a path from
+``\mathrm{D}`` to ``\mathrm{H}``. In ``H_1(X,Y)``, these two chains
+represent the same class, since they differ by the boundary of the
+triangle ``\mathrm{BCG}`` and the edge ``\mathrm{DH}``, which lies
+in ``Y``. All six generators are shown in
+the figure of the relative homology generators.
+
+![Relative homology generators of the sample simplicial complex, where the closed subcomplex Y is shown in purple. Top row: Y consists of the vertices A and E. Bottom row: Y is the boundary of the triangle DEH](img/gen_relative.png)
 
 **How the generators are computed.** The algorithm `"matrix"` applies
 the standard reduction algorithm of [edelsbrunner:harer:10a](@cite) to

@@ -36,6 +36,30 @@ function gen_net_positions(netpos, simplex)
     return best
 end
 
+function gen_label_position(q, nbrs, radius)
+    #
+    # Return a position for the label of a vertex at q, given the list
+    # of its neighbors in the net as pairs (position, highlighted). The
+    # label is placed on the bisector of the widest angle between two
+    # consecutive edges at q, and among equally wide angles, the one
+    # bounded by the fewest highlighted edges is chosen
+    #
+    angs = sort(unique([(atan(w[2] - q[2], w[1] - q[1]), h) for (w, h) in nbrs]))
+    n = length(angs)
+    bestphi = 0.0
+    bestscore = -Inf
+    for m in 1:n
+        a1, h1 = angs[m]
+        a2, h2 = m < n ? angs[m+1] : (angs[1][1] + 2pi, angs[1][2])
+        score = (a2 - a1) - 0.01 * (h1 + h2)
+        if score > bestscore + 1e-9
+            bestscore = score
+            bestphi = (a1 + a2) / 2
+        end
+    end
+    return q .+ radius .* [cos(bestphi), sin(bestphi)]
+end
+
 function gen_plot_net(lc, netpos, cycles, colors, title;
                       widths=fill(4, length(cycles)))
     #
@@ -45,21 +69,31 @@ function gen_plot_net(lc, netpos, cycles, colors, title;
     p = Plots.plot(aspect_ratio=:equal, framestyle=:none, legend=false,
                    title=title, titlefontsize=11)
     triangles = [k for k in 1:lc.ncells if lc.dimensions[k] == 2]
+    highlighted = union(Set{String}(), cycles...)
 
-    # Draw the triangles and their edges
+    # Draw the triangles and their edges, and collect the neighbors of
+    # every vertex position in the net
 
     placed = Dict{String,Vector{Vector{Float64}}}()
+    nbrs = Dict{Vector{Float64},Vector{Tuple{Vector{Float64},Bool}}}()
     for t in triangles
         verts = string.(collect(lc.labels[t]))
         pts = gen_net_positions(netpos, verts)
         for m in 1:3
             placed[verts[m]] = push!(get(placed, verts[m], Vector{Float64}[]),
                                      pts[m])
+            for j in 1:3
+                j == m && continue
+                hl = join(sort([verts[m], verts[j]])) in highlighted
+                push!(get!(nbrs, pts[m], Tuple{Vector{Float64},Bool}[]),
+                      (pts[j], hl))
+            end
         end
         xs = [q[1] for q in pts[[1, 2, 3, 1]]]
         ys = [q[2] for q in pts[[1, 2, 3, 1]]]
-        Plots.plot!(p, xs, ys, seriestype=:shape, fillcolor=:gray90,
-                    linecolor=:gray55, linewidth=0.8)
+        Plots.plot!(p, xs, ys, seriestype=:shape,
+                    fillcolor=Plots.RGB(1.0, 0.93, 0.70),
+                    linecolor=Plots.RGB(0.80, 0.60, 0.25), linewidth=0.8)
     end
 
     # Draw every copy of the cycle edges, as they appear in the triangles
@@ -77,22 +111,32 @@ function gen_plot_net(lc, netpos, cycles, colors, title;
         end
     end
 
-    # Add the vertex labels
+    # Mark the vertices, and add the vertex labels next to them, in an
+    # angle between two edges, and with margins for the labels outside
 
+    allpos = collect(keys(nbrs))
+    Plots.scatter!(p, [q[1] for q in allpos], [q[2] for q in allpos],
+                   markersize=3, markercolor=:black, markerstrokewidth=0)
     for (v, plist) in placed
         for q in unique(plist)
-            Plots.annotate!(p, q[1], q[2], Plots.text(v, 9, :black,
+            lpos = gen_label_position(q, nbrs[q], 0.17)
+            Plots.annotate!(p, lpos[1], lpos[2], Plots.text(v, 10, :black,
                             :center))
         end
     end
+    xmin, xmax = extrema(q[1] for q in allpos)
+    ymin, ymax = extrema(q[2] for q in allpos)
+    Plots.plot!(p, xlims=(xmin - 0.3, xmax + 0.3),
+                ylims=(ymin - 0.3, ymax + 0.3))
     return p
 end
 
 function gen_plot_cells(ec, regions, rcolors, edgesets, ecolors;
-                        ewidths=fill(3, length(edgesets)))
+                        ewidths=fill(3, length(edgesets)),
+                        vertices=Int[], vcolor=:forestgreen)
     #
-    # Plot a planar Euclidean complex with filled triangle sets and
-    # highlighted edge sets
+    # Plot a planar Euclidean complex with filled triangle sets,
+    # highlighted edge sets, and highlighted vertices
     #
     p = Plots.plot(aspect_ratio=:equal, framestyle=:none, legend=false)
 
@@ -134,6 +178,15 @@ function gen_plot_cells(ec, regions, rcolors, edgesets, ecolors;
             push!(ys, a[2], b[2], NaN)
         end
         Plots.plot!(p, xs, ys, linecolor=col, linewidth=wid)
+    end
+
+    # Mark the highlighted vertices
+
+    vxs = [ec.coords[k][1][1] for k in vertices if ec.dimensions[k] == 0]
+    vys = [ec.coords[k][1][2] for k in vertices if ec.dimensions[k] == 0]
+    if !isempty(vxs)
+        Plots.scatter!(p, vxs, vys, markercolor=vcolor, markersize=8,
+                       markerstrokecolor=:black, markerstrokewidth=1)
     end
     return p
 end

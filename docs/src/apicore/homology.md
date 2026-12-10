@@ -11,7 +11,9 @@ relative_homology
 
 ```@docs
 homology_generators
+relative_homology_generators
 cohomology_generators
+relative_cohomology_generators
 ```
 
 ## Circular Coordinates

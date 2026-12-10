@@ -38,7 +38,9 @@ cyc = sparse_get_nz_column(gens[2], 1)
 println("H_1 generator: ", length(cyc), " edges")
 println("cycle check: ", sparse_is_zero(ec.boundary * gens[2]))
 
-p = gen_plot_cells(ec, [annulus], [:lightskyblue], [cyc], [:crimson])
+vgen = sparse_get_nz_column(gens[1], 1)
+p = gen_plot_cells(ec, [annulus], [:lightskyblue], [cyc], [:crimson],
+                   vertices=vgen)
 Plots.plot!(p, size=(500, 500))
 savefig(p, joinpath(imgdir, "gen_annulus.png"))
 
@@ -179,3 +181,101 @@ p = gen_plot_cells(ec, [ms[1], pfoc], [:navajowhite, :lightskyblue],
                    [pcyc, bnd], [:crimson, :royalblue])
 Plots.plot!(p, size=(550, 550))
 savefig(p, joinpath(imgdir, "gen_periodic.png"))
+
+# ------------------------------------------------------------------
+# Example 5: Relative homology generators
+# ------------------------------------------------------------------
+
+println("\n=== Example 5: relative homology generators ===")
+
+function gen_plot_sample(sc, coords, ycells, chain, chaincol, title)
+    #
+    # Plot the planar sample simplicial complex with the closed
+    # subcomplex ycells in purple and the support of a chain highlighted
+    #
+    p = Plots.plot(aspect_ratio=:equal, framestyle=:none, legend=false,
+                   title=title, titlefontsize=11)
+    pos(v) = coords[sc.indices[string(v)]]
+    verts(k) = [pos(v) for v in sc.labels[k]]
+
+    # Fill the triangles, highlighted ones of the chain in its color
+
+    for k in 1:sc.ncells
+        sc.dimensions[k] == 2 || continue
+        pts = verts(k)[[1, 2, 3, 1]]
+        fcol = k in chain ? chaincol : Plots.RGB(1.0, 0.93, 0.70)
+        falpha = k in chain ? 0.45 : 1.0
+        Plots.plot!(p, first.(pts), last.(pts), seriestype=:shape,
+                    fillcolor=fcol, fillalpha=falpha, linewidth=0)
+    end
+
+    # Draw the edges, those of the subcomplex in purple and those of the
+    # chain thick in its color
+
+    for k in 1:sc.ncells
+        sc.dimensions[k] == 1 || continue
+        a, b = verts(k)
+        if k in chain
+            col, wid = chaincol, 5
+        elseif k in ycells
+            col, wid = :darkorchid, 3
+        else
+            col, wid = Plots.RGB(0.80, 0.60, 0.25), 1.5
+        end
+        Plots.plot!(p, [a[1], b[1]], [a[2], b[2]], linecolor=col,
+                    linewidth=wid)
+    end
+
+    # Mark the vertices, those of the subcomplex in purple, and label them
+
+    for k in 1:sc.ncells
+        sc.dimensions[k] == 0 || continue
+        q = pos(sc.labels[k])
+        iny = k in ycells
+        Plots.scatter!(p, [q[1]], [q[2]], markersize=iny ? 7 : 4,
+                       markercolor=iny ? :darkorchid : :black,
+                       markerstrokewidth=0)
+        dy = q[2] > 1 ? 0.45 : -0.45
+        Plots.annotate!(p, q[1], q[2] + dy, Plots.text(sc.labels[k], 10))
+    end
+    Plots.plot!(p, xlims=(-0.6, 8.6), ylims=(-0.7, 2.7))
+    return p
+end
+
+labels2 = ["A","B","C","D","E","F","G","H"]
+simplices2 = [["A","B"],["A","F"],["B","F"],["B","C","G"],["D","E","H"],
+              ["C","D"],["G","H"]]
+sc2 = create_simplicial_complex(labels2, simplices2)
+coords2 = [[0.0, 0.0], [2.0, 0.0], [4.0, 0.0], [6.0, 0.0], [8.0, 0.0],
+           [1.0, 2.0], [4.0, 2.0], [6.0, 2.0]]
+
+gcols = [:crimson, :royalblue, :forestgreen]
+panels = []
+
+yae = lefschetz_closure(sc2, convert_cells(sc2, ["A", "E"]))
+gae = relative_homology_generators(sc2, ["A", "E"])
+println("relative to A, E: ", [g.ncol for g in gae])
+for j in 1:gae[2].ncol
+    cyc = sparse_get_nz_column(gae[2], j)
+    bnd = sparse_get_nz_column(sc2.boundary * gae[2], j)
+    println("  ", sc2.labels[cyc], ", boundary ", sc2.labels[bnd])
+    push!(panels, gen_plot_sample(sc2, coords2, yae, cyc, gcols[j],
+                                  "Y = {A, E}, generator $j in dim 1"))
+end
+gpts = homology_generators(sc2, ["A", "E"])
+println("homology of {A, E}: ", [g.ncol for g in gpts])
+
+ydeh = lefschetz_closure(sc2, convert_cells(sc2, ["DE", "DH", "EH"]))
+gdeh = relative_homology_generators(sc2, ["DE", "DH", "EH"])
+println("relative to the boundary of DEH: ", [g.ncol for g in gdeh])
+for (d, j) in [(1, 1), (1, 2), (2, 1)]
+    cyc = sparse_get_nz_column(gdeh[d+1], j)
+    bnd = sparse_get_nz_column(sc2.boundary * gdeh[d+1], j)
+    println("  ", sc2.labels[cyc], ", boundary ", sc2.labels[bnd])
+    k = length(panels) - 2
+    push!(panels, gen_plot_sample(sc2, coords2, ydeh, cyc, gcols[k],
+                                  "Y = ∂DEH, generator $j in dim $d"))
+end
+
+p = Plots.plot(panels..., layout=(2, 3), size=(1200, 400))
+savefig(p, joinpath(imgdir, "gen_relative.png"))

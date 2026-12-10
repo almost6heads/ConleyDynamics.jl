@@ -16,12 +16,17 @@ are used to divide the Morse set of a periodic orbit into sectors, which
 can be used to verify the existence of the periodic orbit.
 
 In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
-cohomology generators are computed by the function
-[`cohomology_generators`](@ref). It has the same interface as the
-function [`homology_generators`](@ref), which was discussed in the
-section on [Homology Generators](@ref) in the chapter on homology. We
-assume that the reader is familiar with that section, and we use the
-notation of the chapter on homology throughout.
+cohomology generators are computed by the functions
+[`cohomology_generators`](@ref) and
+[`relative_cohomology_generators`](@ref). They have the same
+interface as the functions [`homology_generators`](@ref) and
+[`relative_homology_generators`](@ref), which were discussed in the
+section on [Homology Generators](@ref) in the chapter on homology, and
+they return their results in the same format. Circular coordinates are
+computed from a generator of the first cohomology by the function
+[`circular_coordinates`](@ref). We assume that the reader is familiar
+with the section on homology generators, and we use the notation of
+the chapter on homology throughout.
 
 ## Measuring Holes with Functions
 
@@ -250,9 +255,11 @@ below.
 
 ## Cohomology Generators
 
-Cohomology generators are computed by the function
-[`cohomology_generators`](@ref), which accepts the same arguments as
-[`homology_generators`](@ref):
+Cohomology generators are computed by the functions
+[`cohomology_generators`](@ref) and
+[`relative_cohomology_generators`](@ref), which accept the same
+arguments as [`homology_generators`](@ref) and
+[`relative_homology_generators`](@ref), respectively:
 
 - The method `cohomology_generators(lc)` computes cocycles of the
   Lefschetz complex `lc`.
@@ -260,7 +267,10 @@ Cohomology generators are computed by the function
   locally closed subset `subc` of `lc`, i.e., by the above discussion,
   generators of the relative cohomology
   ``H^k(\mathrm{cl}\,\mathrm{subc}, \mathrm{mo}\,\mathrm{subc})``.
-- The method `cohomology_generators(lc, subc, subc0)` computes
+- The method `relative_cohomology_generators(lc, subc)` computes
+  generators of the relative cohomology of the pair
+  ``(\mathrm{lc}, \mathrm{cl}\,\mathrm{subc})``.
+- The method `relative_cohomology_generators(lc, subc, subc0)` computes
   generators of the relative cohomology of the pair
   ``(\mathrm{cl}\,\mathrm{subc}, \mathrm{cl}\,\mathrm{subc0})``.
 

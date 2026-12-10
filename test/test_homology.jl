@@ -240,9 +240,19 @@ end
             @test check_generators(lc, subc, betti, hg, cg)
 
             @test relative_homology(lc, K, L0) == betti
-            hg = homology_generators(lc, K, L0, algorithm=alg)
-            cg = cohomology_generators(lc, K, L0, algorithm=alg)
+            hg = relative_homology_generators(lc, K, L0, algorithm=alg)
+            cg = relative_cohomology_generators(lc, K, L0, algorithm=alg)
             @test check_generators(lc, subc, betti, hg, cg)
+
+            # Generators of the pair given by the complex and a subcomplex
+
+            opn = setdiff(1:lc.ncells, lefschetz_closure(lc, L0))
+            if !isempty(opn)
+                betti = relative_homology(lc, L0)
+                hg = relative_homology_generators(lc, L0, algorithm=alg)
+                cg = relative_cohomology_generators(lc, L0, algorithm=alg)
+                @test check_generators(lc, opn, betti, hg, cg)
+            end
         end
     end
 
@@ -257,8 +267,9 @@ end
         hgl = homology_generators(lc, lc.labels[subc])
         @test all(sparse_is_equal(hg[k], hgl[k]) for k in 1:3)
         sub0 = lefschetz_closure(lc, [n])[1:2]
-        cg   = cohomology_generators(lc, [n], sub0)
-        cgl  = cohomology_generators(lc, lc.labels[[n]], lc.labels[sub0])
+        cg   = relative_cohomology_generators(lc, [n], sub0)
+        cgl  = relative_cohomology_generators(lc, lc.labels[[n]],
+                                              lc.labels[sub0])
         @test all(sparse_is_equal(cg[k], cgl[k]) for k in 1:3)
 
         # Repeated cells are ignored
@@ -272,7 +283,12 @@ end
         # Empty sets give generator matrices without columns
 
         @test [g.ncol for g in homology_generators(lc, Int[])] == [0, 0, 0]
-        @test [g.ncol for g in cohomology_generators(lc, [1], [1])] == [0, 0, 0]
+        cge = relative_cohomology_generators(lc, [1], [1])
+        @test [g.ncol for g in cge] == [0, 0, 0]
+        hge = relative_homology_generators(lc, collect(1:n))
+        @test [g.ncol for g in hge] == [0, 0, 0]
+        hge = relative_homology_generators(lc, Int[])
+        @test [g.ncol for g in hge] == homology(lc)
         @test all(g.nrow == n for g in cohomology_generators(lc, Int[]))
 
         # Invalid input
@@ -281,8 +297,10 @@ end
         @test_throws ArgumentError cohomology_generators(lc, [1], algorithm="x")
         @test_throws ArgumentError homology_generators(lc, [n, 1])
         @test_throws ArgumentError cohomology_generators(lc, [n, 1])
-        @test_throws ArgumentError homology_generators(lc, [1], [n])
-        @test_throws ArgumentError cohomology_generators(lc, [1], [n])
+        @test_throws ArgumentError relative_homology_generators(lc, [1], [n])
+        @test_throws ArgumentError relative_cohomology_generators(lc, [1], [n])
+        @test_throws ArgumentError relative_homology_generators(lc, [1],
+                                                                algorithm="x")
     end
 end
 
