@@ -531,8 +531,8 @@ following notion.
     space ``H_k(X)``. In particular, one then has ``m = \beta_k(X)``.
 
 Homology generators are far from unique. If ``z_1`` is a generator,
-then ``z_1 + b`` is another one for every ``b \in B_k(X)``,
-and in addition, one can replace a basis by any other basis of the
+then ``z_1 + b`` is another one for every ``b \in B_k(X)``.
+In addition, one can always replace a basis by any other basis of the
 same vector space. In the example from the tutorial, both ``c_1`` and
 ``c_1 + c_2`` are generators of ``H_1(X)``, since they represent the
 same homology class. For a complex with many cells, the cycles that
@@ -690,7 +690,7 @@ edge ``\mathrm{3e}``, and comes back on the left side through the edge
 ``\mathrm{ae}``. Note that both cycles share the edge ``\mathrm{3b}``,
 and that they are nevertheless independent in homology. The generator
 in dimension two is the sum of all ``20`` triangles of the torus, i.e.,
-it is the *fundamental cycle* of the torus, and the generator in
+it is the *fundamental cycle* of the torus, and a generator in
 dimension zero is the vertex ``\mathrm{b}``.
 
 ![The two generators in dimension one of the torus](img/gen_torus.png)
@@ -715,7 +715,7 @@ julia> [(sc.labels[k], c[k]) for k in sparse_get_nz_column(gens[2], 1)]
  ("bc", 1)
 ```
 
-**Example 3: The dependence on the field.** For the projective plane,
+**Example 3: Dependence on the field.** For the projective plane,
 the homology depends on the field. Its triangulation from
 [`simplicial_projective_plane`](@ref) is shown in the figure of the
 projective plane generator, where this time opposite points on the
@@ -744,10 +744,14 @@ julia> rp.labels[sparse_get_nz_column(gens[2], 1)]
  "bc"
 ```
 
-The cycle in dimension one leaves the square through the vertex
-``\mathrm{b}`` on the top side, and it comes back through the vertex
-``\mathrm{c}`` on the bottom side, which is identified with the
-vertex ``\mathrm{c}`` on the top side. Denote this cycle by ``z``.
+The cycle in dimension one starts at the vertex ``\mathrm{b}`` on the
+top side of the square, and it runs vertically down through the
+vertices ``\mathrm{3}`` and ``\mathrm{2}`` to the vertex
+``\mathrm{c}`` on the bottom side. Since this vertex is identified
+with the vertex ``\mathrm{c}`` on the top side, the cycle closes up
+along the boundary edge ``\mathrm{bc}``, which appears both on the
+top side and on the bottom side of the square. Denote this cycle
+by ``z``.
 In contrast to the torus, the cycle ``z`` goes around a hole which
 disappears when it is traversed twice, and this is why the result
 depends on the field.
@@ -775,7 +779,7 @@ therefore also ``2 z`` is a boundary, see
   boundary of a chain ``c``, then ``z`` is the boundary of
   ``c / 2``. So ``z`` is no longer a generator, and the hole
   disappears. Moreover, the sum of all triangles has the
-  nonzero boundary ``2 w``. Changing the orientations of some
+  nonzero boundary ``2 w.`` Changing the orientations of some
   triangles does not help, since the edges inside the square only
   cancel if neighboring triangles are oriented in the same way. Thus
   there is no cycle in dimension two, which reflects the fact that the
