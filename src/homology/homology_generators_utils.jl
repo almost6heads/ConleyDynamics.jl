@@ -275,7 +275,7 @@ function hgen_generators(bnd::SparseMatrix, dims::Vector{Int}, maxdim::Int,
 
     # Compute the generators
 
-    if algorithm == "morse"
+    if lowercase(algorithm) == "morse"
         gcells, grows, gvals = hgen_generators_morse(rmatrix)
     else
         gcells, grows, gvals = hgen_final_generators(rmatrix)
@@ -328,11 +328,32 @@ function hgen_zero_generators(lc::AbstractComplex)
     return gens
 end
 
+function hgen_convert_cells(lc::AbstractComplex,
+                            subc::Union{Cells,Vector{Any}}, fname::String)
+    #
+    # Convert a set of cells given by indices or labels to index form.
+    # An untyped vector, such as an empty vector [], is accepted if all
+    # of its elements are indices or all of them are labels
+    #
+    if subc isa Vector{Int}
+        return subc
+    elseif subc isa Vector{String}
+        return convert_cells(lc, subc)
+    elseif all(x -> x isa Int, subc)
+        return Vector{Int}(subc)
+    elseif all(x -> x isa String, subc)
+        return convert_cells(lc, Vector{String}(subc))
+    else
+        throw(ArgumentError(fname * ": The cells have to be given " *
+                            "by indices or by labels"))
+    end
+end
+
 function hgen_check_algorithm(algorithm::String, fname::String)
     #
     # Make sure that the algorithm is supported
     #
-    if !(algorithm in ("morse", "matrix"))
+    if !(lowercase(algorithm) in ("morse", "matrix"))
         throw(ArgumentError(fname * ": Unknown algorithm " * algorithm))
     end
 end

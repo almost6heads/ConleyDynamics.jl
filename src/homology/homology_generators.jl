@@ -83,7 +83,8 @@ as its columns. The rows are indexed by all cells of `lc`, and the
 generators are supported in `subc`. An error is raised if `subc` is
 not locally closed.
 """
-function homology_generators(lc::AbstractComplex, subc::Cells;
+function homology_generators(lc::AbstractComplex,
+                             subc::Union{Cells,Vector{Any}};
                              algorithm::String="morse")
     #
     # Compute generators of the homology of a Lefschetz subcomplex
@@ -92,11 +93,7 @@ function homology_generators(lc::AbstractComplex, subc::Cells;
 
     # Convert the cells to index form
 
-    if subc isa Vector{Int}
-        subcI = subc
-    else
-        subcI = convert_cells(lc, subc)
-    end
+    subcI = hgen_convert_cells(lc, subc, fname)
 
     # Compute and return the generators
 

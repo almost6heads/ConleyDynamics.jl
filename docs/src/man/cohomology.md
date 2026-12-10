@@ -6,8 +6,8 @@ in a dual way, namely by functions on the cells of the complex which
 measure them. For many students, cohomology appears more abstract than
 homology, since its definition reverses all arrows. The goal of this
 chapter is to make it more concrete. We will see that over a field
-cohomology contains exactly the same information as homology, and that
-its generators, the *cocycles*, have a natural geometric meaning: A
+cohomology groups are isomorphic to the homology groups as vector
+spaces, and that their representatives, the *cocycles*, have a natural geometric meaning: A
 cocycle in dimension one is a barrier which counts how often a loop
 crosses it. This point of view is the basis of circular coordinates,
 which turn a cocycle into a map to the circle, see
@@ -137,9 +137,10 @@ homology.
 
 Note that the index has moved up, since the coboundary map increases
 the dimension. In dimension zero, a cochain is a function on the
-vertices, and its coboundary on an edge with vertices ``u`` and ``v`` is
-``\pm(\alpha(v) - \alpha(u))``. Thus, a ``0``-cocycle is a function
-which is constant on every connected component, and since there are no
+vertices. For a simplicial or cubical complex, its coboundary on an
+edge with vertices ``u`` and ``v`` is ``\pm(\alpha(v) - \alpha(u))``.
+Thus, a ``0``-cocycle is a function which is constant on every
+connected component, and since there are no
 ``0``-coboundaries, these functions form the cohomology ``H^0(X)``. In
 the top dimension of a complex, every cochain is a cocycle.
 
@@ -195,7 +196,7 @@ closed set ``A`` one obtains ``H^k(A) = H^k(\mathrm{cl}\, A,
 corresponding statement for relative homology, but in cohomology it
 holds on the level of cochains, without any quotient spaces.
 
-## Homology and Cohomology over a Field
+## Duality over a Field
 
 Over a field, the cohomology groups of a single complex, viewed as
 vector spaces, contain no new information. This is a consequence of the universal coefficient
@@ -239,7 +240,11 @@ generators, which is used throughout this chapter.
 Note that the pairing matrix does not have to be the identity matrix.
 If it is, then the two bases are called *dual bases*. Every basis of
 cohomology can be turned into the dual basis of a given homology basis
-by multiplying it with the inverse of ``P``, see also
+by means of the inverse of ``P``: The cocycles
+``\alpha_i' = \sum_l (P^{-1})_{il} \, \alpha_l`` satisfy
+``\langle \alpha_i', z_j \rangle = \delta_{ij}``. If the cocycles
+are the columns of `cgens[k+1]`, these are the columns of the product
+of `cgens[k+1]` with the transpose of ``P^{-1}``, see also
 [desilva:etal:11b](@cite) for the persistent version of these dualities.
 
 Why should one compute cohomology at all, if it has the same Betti
@@ -274,7 +279,7 @@ arguments as [`homology_generators`](@ref) and
   generators of the relative cohomology of the pair
   ``(\mathrm{cl}\,\mathrm{subc}, \mathrm{cl}\,\mathrm{subc0})``.
 
-The function returns a vector `cgens` of sparse matrices, where
+Both functions return a vector `cgens` of sparse matrices, where
 `cgens[k+1]` contains the cocycles in dimension ``k`` as its columns,
 and the rows are indexed by all cells of `lc`. The value of the
 ``j``-th cocycle on a cell is the corresponding entry in the ``j``-th
@@ -538,10 +543,9 @@ four edges. For the Morse sets with a single cell, such as
 ``\{\mathrm{ADE}\}`` and ``\{\mathrm{EF}\}``, the cocycle is the
 function which is one on this cell.
 
-![The Morse set of the periodic orbit (light orange) with its cocycle (blue) and cycle (red), and the cocycle of the focus (blue triangle)](img/coh_periodic.png)
-
 For the planar vector field `cyclevf` from the section on
-[Homology Generators](@ref), with the Morse sets `ms` computed there,
+[Homology Generators](@ref), with the complex `ec` and the Morse sets
+`ms` computed there,
 the cocycles are computed by
 
 ```julia
@@ -558,6 +562,8 @@ on all ``396`` vertices of the Morse set. Finally, the cocycle in
 dimension two of the unstable focus is the single triangle with the
 label `"1616b1616c1617b"`, near the center ``(2,2)``.
 
+![The Morse set of the periodic orbit of cyclevf (light orange) with its cocycle (blue) and cycle (red), and the cocycle of the focus (blue triangle)](img/coh_periodic.png)
+
 The wall across the periodic orbit is the starting point for the
 construction of an angular coordinate on the Morse set, which increases
 by one whenever a solution goes once around the orbit. Such coordinates
@@ -572,7 +578,7 @@ natural coordinate. If it is measured in full turns, i.e., divided by
 ``2\pi``, then it is a function with values in the circle
 ``\mathbb{R}/\mathbb{Z}``, which increases by one along every loop
 which goes once around the hole in the counterclockwise direction.
-Such a function cannot be written as a continuous real-valued function
+Such a function cannot be lifted to a continuous real-valued function
 on the annulus, since it jumps by one somewhere along every such loop.
 It is a continuous map to the circle, however, and in this section we
 construct such maps from cocycles, following
@@ -589,7 +595,7 @@ measured by a real number close to zero, and adding these numbers along
 a closed loop gives an integer, namely the number of times which
 ``\theta`` winds around the circle along the loop.
 
-!!! tip "Definition: Circular coordinates and winding numbers"
+!!! tip "Definition: Increments and winding numbers"
     Let ``X`` be a simplicial or cubical complex, and let ``\theta``
     assign to every vertex of ``X`` a value in
     ``\mathbb{R}/\mathbb{Z}``, which is represented by a number in
@@ -635,13 +641,19 @@ evenly distributed as possible. This is achieved by the function
    boundary matrix. Over ``GF(p)`` with an odd prime ``p``, every value
    is replaced by its representative in ``(-p/2, p/2]``, and over the
    rationals the cocycle is multiplied by the least common multiple of
-   the denominators of its values. The function then checks that the
+   the denominators of its values and divided by the greatest common
+   divisor of the resulting integers, so that all positive multiples of
+   a cocycle give the same circular coordinates. The function then checks that the
    result is a cocycle over the integers on all ``2``-cells, and it
-   raises an error otherwise. This can happen, since not every cocycle
-   over a finite field comes from an integral cocycle. For example, the
-   space obtained by attaching a disk to a circle along a loop which
-   winds three times around it has a ``1``-cocycle over ``GF(3)``, but
-   no integral ``1``-cocycle at all. Over ``GF(2)``, the orientations of
+   raises an error otherwise. This can happen, since not every cohomology
+   class over a finite field comes from an integral class. For example,
+   the space obtained by attaching a disk to a circle along a loop which
+   winds three times around it has a nonzero first cohomology over
+   ``GF(3)``, but its first cohomology over the integers vanishes.
+   Moreover, even if the class comes from an integral class, the lift
+   of a particular representative need not be an integral cocycle,
+   since the values ``1``, ``-1``, and ``1`` on the edges of a triangle
+   add up to zero over ``GF(3)``, but not over the integers. Over ``GF(2)``, the orientations of
    the edges are lost, and therefore the field ``GF(2)`` is not
    accepted.
 2. **Harmonic smoothing.** The function determines a real-valued
@@ -846,8 +858,8 @@ needs a few hundred to a few thousand iterations, and every iteration
 requires one pass over the edges of the complex. Thus, the cost is
 moderate even for large complexes. The following table lists the
 computation time of [`circular_coordinates`](@ref) for one cocycle over
-``GF(3)``, for some of the complexes from the section on cohomology
-generators, without the computation of the cocycle itself, as well as
+``GF(3)``, for some of the complexes from the performance tables of
+the homology and cohomology generators, without the computation of the cocycle itself, as well as
 the number of iterations and the largest value of the harmonic
 representative.
 
@@ -855,15 +867,16 @@ representative.
 |:---------------------------------------------- | ---------:| --------:| ----------:| -------------------:| -------:|
 | closure of a planar periodic orbit Morse set   | 167,560   | 29,032   | 2,145      | 0.0016              | 0.98 s  |
 | closure of a periodic orbit Morse set in 3D    | 594,066   | 32,882   | 999        | 0.0067              | 1.73 s  |
-| solid torus, ``96 \times 24 \times 24`` cubes  | 1,465,536 | 60,000   | 211        | 0.0104              | 2.62 s  |
+| solid torus, ``96 \times 24 \times 24`` triangulated cubes | 1,465,536 | 60,000   | 211        | 0.0104              | 2.62 s  |
 | planar annulus, ``1200 \times 300`` squares    | 2,162,400 | 361,200  | 1,894      | 0.0008              | 12.55 s |
 
 In all cases, the winding numbers along the homology generators agree
-with the integral pairings. Long and thin domains, such as the planar
-annulus, need the largest number of iterations, since information has to
-travel once around the hole.
+with the integral pairings. Long and thin
+domains, such as the planar annulus and the closure of the planar
+periodic orbit Morse set, need the most iterations, since information
+has to travel once around the hole.
 
-## Periodic Orbits and Circular Coordinates
+## [Circular Sectors](@id cohomology_sectors)
 
 In the chapter on [Strong Isolation and Periodicity](@ref), periodic orbits are found by splitting the
 multivectors of a Morse set into ``p`` subcollections, which are
@@ -883,11 +896,12 @@ proceeds as follows.
 
 * Every multivector ``V \in \mathcal{C}`` receives the *parameter*
   ``\vartheta(V)``, the circular mean of ``\theta`` over the vertices of
-  ``V``.
+  the closure of ``V``.
 * For every edge from ``V`` to ``W`` in the multivector digraph within
   ``\mathcal{C}``, the increment of the parameter is computed as in the
   definition of the winding number. If the sum of these increments is
-  negative, then the parameter is replaced by ``1 - \vartheta``. In this
+  negative, then the parameter is replaced by ``-\vartheta`` modulo
+  one. In this
   way, the parameter increases on average in the direction of the flow,
   and the user does not have to determine the direction of the orbit.
 * The circle is divided into ``p`` sectors of length ``1/p``, and the
@@ -905,12 +919,15 @@ orbit have a positive winding number. A cycle with winding number zero,
 on the other hand, describes a local circulation of the combinatorial
 flow, along which the flow does not advance around the orbit. Consider a path which starts at the multivector of such a cycle
 with the largest lifted parameter, and which follows the cycle forever.
-It never advances beyond its starting point, and it can reach the next
-subcollection, if at all, only by going backward around the orbit, i.e.,
-after passing through the subcollection after the next one. Therefore,
-every such cycle prevents hypothesis (C4) for every choice of
-subcollections, unless the mouths of its multivectors lie in the mouth
-of ``\mathcal{U}``.
+It never advances beyond its starting point. If the subcollections are
+the sectors of ``\vartheta``, and if all increments along the cycle are
+smaller than ``1/p`` in absolute value, then the path can reach the
+next subcollection, if at all, only by going backward around the orbit,
+i.e., after passing through the subcollection after the next one.
+Therefore, such a cycle violates hypothesis (C4), unless at least one
+of its multivectors has its mouth in the mouth of ``\mathcal{U}``. In
+practice, the increments along the edges of the digraph are much
+smaller than ``1/p``.
 
 The function [`cyclic_nonwinding_cycles`](@ref) finds these cycles. It
 lifts the digraph to a covering with `sheets` sheets, in which the
@@ -918,7 +935,9 @@ parameter becomes a real-valued height, which increases by the
 increment along every edge. Cycles of the covering are exactly the
 cycles of the digraph with winding number zero, at least if their
 heights vary by less than `sheets - 1`, and they are found as the
-strongly connected components of the covering. The function returns
+strongly connected components of the covering. The default value
+`sheets = 2` therefore finds every such cycle whose heights vary by
+less than one. The function returns
 the multivector sets of these cycles in the same format as
 [`cyclic_local_cycles`](@ref), but without the need to choose a window
 length. If such a cycle is an artifact of the mesh, then the union of
@@ -934,7 +953,7 @@ we consider a bent orbit instead. Let
 ``H(u,v) = u^2 + (v - u^2)^2``. Then the level set ``H = 1`` is a closed
 curve which is bent upward, and it is an attracting periodic orbit of
 the vector field ``J \nabla H - (H - 1) \nabla H``, where ``J`` denotes
-the rotation by ninety degrees. The origin, where ``H`` attains its
+the counterclockwise rotation by ninety degrees. The origin, where ``H`` attains its
 minimum, is an unstable focus. On the rectangle
 ``[-1.9, 1.9] \times [-1.5, 4]``, the flow enters through the whole
 boundary, and the finest strongly accumulating multivector field on a
@@ -1096,16 +1115,17 @@ introduction to cohomology in persistence and its algorithms, see
 
 The following table compares [`cohomology_generators`](@ref) with
 [`homology_generators`](@ref) for the complexes from the section on
-homology generators. All computations were performed over ``GF(2)``
+homology generators, in the columns labeled "cocycles" and "cycles",
+respectively. All computations were performed over ``GF(2)``
 with the algorithm `"morse"`, sequentially with Julia 1.13. The last
 column contains the memory allocated by [`cohomology_generators`](@ref).
 
-| complex                                        | cells     | `homology_generators` | `cohomology_generators` | memory  |
-|:---------------------------------------------- | ---------:| ---------------------:| -----------------------:| -------:|
-| closure of a planar periodic orbit Morse set   | 167,560   | 0.26 s                | 0.31 s                  | 0.2 GB  |
-| closure of a periodic orbit Morse set in 3D    | 594,066   | 1.26 s                | 1.76 s                  | 1.0 GB  |
-| three-dimensional torus, ``32^3`` cubes        | 851,968   | 2.31 s                | 2.16 s                  | 1.5 GB  |
-| planar annulus, ``1200 \times 300`` squares    | 2,162,400 | 4.26 s                | 5.26 s                  | 3.3 GB  |
+| complex                                        | cells     | cycles | cocycles | memory  |
+|:---------------------------------------------- | ---------:| ------:| --------:| -------:|
+| closure of a planar periodic orbit Morse set   | 167,560   | 0.26 s | 0.31 s | 248 MB |
+| closure of a periodic orbit Morse set in 3D    | 594,066   | 1.26 s | 1.76 s | 996 MB |
+| three-dimensional torus, ``32^3`` triangulated cubes | 851,968 | 2.31 s | 2.16 s | 1,513 MB |
+| planar annulus, ``1200 \times 300`` squares    | 2,162,400 | 4.26 s | 5.26 s | 3,349 MB |
 
 Thus, cohomology generators cost between ``0.9`` and ``1.4`` times as
 much time as homology generators, and between ``10`` and ``23``
@@ -1121,8 +1141,10 @@ and ``367`` MB for the Morse algorithm.
 The following functions are related to cohomology:
 
 - [`cohomology_generators`](@ref) computes cocycles which represent a
-  basis of the cohomology of a Lefschetz complex, of a locally closed
-  subset, or of a pair.
+  basis of the cohomology of a Lefschetz complex or of a locally closed
+  subset.
+- [`relative_cohomology_generators`](@ref) computes cocycles which
+  represent a basis of the relative cohomology of a pair.
 - [`homology_generators`](@ref) computes the corresponding cycles in
   homology, and [`homology`](@ref) and [`relative_homology`](@ref)
   compute the Betti numbers, which are the same for homology and

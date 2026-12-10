@@ -11,6 +11,9 @@
 %% Do not break short inline code such as `x = 0` at its spaces. Code
 %% which is wider than a quarter of the line can still be broken, so
 %% that long function signatures do not run into the right margin.
+%% Long code can in addition be broken after an underscore, so that
+%% long function names such as `relative_cohomology_generators` do not
+%% stick out either.
 \usepackage{letltxmacro}
 \newsavebox{\cdinlinecodebox}
 \LetLtxMacro{\cdorigtexttt}{\texttt}
@@ -19,7 +22,8 @@
   \ifdim\wd\cdinlinecodebox<0.25\linewidth
     \usebox{\cdinlinecodebox}%
   \else
-    \cdorigtexttt{#1}%
+    {\renewcommand{\_}{\textunderscore\penalty300\relax}%
+     \cdorigtexttt{#1}}%
   \fi}
 
 %% Documenter writes every display formula as a separate paragraph. In

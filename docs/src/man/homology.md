@@ -556,8 +556,8 @@ They accept the same forms of arguments as [`homology`](@ref) and
   `lc` relative to `subc`. If `subc` is closed, the generators are
   cycles of the subcomplex `subc`, and they may well be boundaries in
   `lc`. As explained in the section on [Relative Homology](@ref), if
-  ``A = X \setminus Y`` for closed sets ``Y \subset X``, then these
-  are generators of the relative homology ``H_k(X,Y)``. An error is
+  `subc` is the difference ``X \setminus Y`` of closed sets
+  ``Y \subset X``, then these are generators of the relative homology ``H_k(X,Y)``. An error is
   raised if `subc` is not locally closed.
 - The method `relative_homology_generators(lc, subc)` computes
   generators of the relative homology of the pair
@@ -575,7 +575,7 @@ in dimension ``k`` as its columns, i.e., it has one column for every
 generator. Its rows are indexed by all cells of the complex `lc`, and
 the entries of a column are the coefficients of the generator. Since
 a cycle of a large complex usually involves only a small fraction of
-its cells, these matrices are very sparse. Thus, the number of
+its cells, these matrices are very sparse. The number of
 columns of `gens[k+1]` is the Betti number ``\beta_k``, and the
 cells of the ``j``-th generator can be found with the command
 `lc.labels[sparse_get_nz_column(gens[k+1], j)]`. The coefficients
@@ -687,7 +687,8 @@ it goes once around the torus in the vertical direction. Similarly,
 the second cycle goes once around the torus in the horizontal
 direction, since it leaves the square on the right side through the
 edge ``\mathrm{3e}``, and comes back on the left side through the edge
-``\mathrm{ae}``. Note that both cycles share the edge ``\mathrm{3b}``,
+``\mathrm{ae}``, from where it runs along the bottom edge
+``\mathrm{ab}`` back to ``\mathrm{b}``. Note that both cycles share the edge ``\mathrm{3b}``,
 and that they are nevertheless independent in homology. The generator
 in dimension two is the sum of all ``20`` triangles of the torus, i.e.,
 it is the *fundamental cycle* of the torus, and a generator in
@@ -695,8 +696,8 @@ dimension zero is the vertex ``\mathrm{b}``.
 
 ![The two generators in dimension one of the torus](img/gen_torus.png)
 
-Over the rationals, the generators are chains with coefficients
-``\pm 1``. For `sc = simplicial_torus(0)` one obtains the same cells
+Over the rationals, the generators in this example are chains with
+coefficients ``\pm 1``. For `sc = simplicial_torus(0)` one obtains the same cells
 as before, but the coefficients now encode the orientation of the
 edges along the cycle:
 
@@ -767,12 +768,13 @@ Thus the boundary of the sum of all triangles equals ``2 w``, where
 ``w`` is the closed path which runs once along half of the boundary of
 the square, from the vertex ``\mathrm{a}`` in the lower left corner to
 the vertex ``\mathrm{a}`` in the upper right corner. Since ``z`` and
-``w`` go around the same hole, they differ only by a boundary, and
+``w`` go around the same hole, they differ only by a boundary, with suitable orientations, and
 therefore also ``2 z`` is a boundary, see
 [munkres:84a; Section 6](@cite). The two fields now behave differently:
 
 - Over ``GF(2)`` we have ``2 z = 0``, so the above statement contains
-  no information, and ``z`` is not a boundary. Moreover, the sum of
+  no information. In fact, ``z`` is not a boundary, as the computation
+  shows. Moreover, the sum of
   all triangles is a cycle, since its boundary ``2 w`` vanishes, and
   it generates the homology in dimension two.
 - Over the rationals one can divide by ``2``. If ``2 z`` is the
@@ -798,7 +800,7 @@ julia> [g.ncol for g in homology_generators(rp)]
  0
 ```
 
-**Example 4: Relative generators of Morse sets.** If `subc` is a
+**Example 4: Generators of Conley indices.** If `subc` is a
 Morse set of a multivector field, then the method
 `homology_generators(lc, subc)` computes generators of its Conley
 index, since the Conley index of an isolated invariant set ``S`` is
@@ -828,7 +830,7 @@ Similarly, the generators of the Morse sets ``\{\mathrm{ADE}\}`` and
 dimensions two and one, are the cells ``\mathrm{ADE}`` and
 ``\mathrm{EF}``. In these cases the generators are not cycles of
 ``X``, but only relative cycles, since their boundaries are not zero.
-They lie, however, in the mouths of the Morse sets.
+Their boundaries, however, lie in the mouths of the Morse sets.
 
 The same can be seen in a larger example. Consider the planar vector
 field `cyclevf` from the chapter on
@@ -965,17 +967,18 @@ reductions themselves.
 
 The following table compares [`homology_generators`](@ref) with the
 computation of the Betti numbers by [`homology`](@ref) for some larger
-complexes over ``GF(2)``. Both functions used the Morse reduction
+complexes over ``GF(2)``, in the columns labeled "Betti numbers"
+and "generators", respectively. Both functions used the Morse reduction
 algorithm, and the computations were performed sequentially with
 Julia 1.13. The last column contains the memory allocated by
 [`homology_generators`](@ref).
 
-| complex                                        | cells     | `homology` | `homology_generators` | memory  |
-|:---------------------------------------------- | ---------:| ----------:| ---------------------:| -------:|
-| closure of a planar periodic orbit Morse set   | 167,560   | 0.29 s     | 0.26 s                | 0.2 GB  |
-| closure of a periodic orbit Morse set in 3D    | 594,066   | 1.63 s     | 1.26 s                | 0.9 GB  |
-| three-dimensional torus, ``32^3`` cubes        | 851,968   | 2.43 s     | 2.31 s                | 1.4 GB  |
-| planar annulus, ``1200 \times 300`` squares    | 2,162,400 | 5.07 s     | 4.26 s                | 2.7 GB  |
+| complex                                        | cells     | Betti numbers | generators | memory  |
+|:---------------------------------------------- | ---------:| -------------:| ----------:| -------:|
+| closure of a planar periodic orbit Morse set   | 167,560   | 0.29 s     | 0.26 s | 202 MB |
+| closure of a periodic orbit Morse set in 3D    | 594,066   | 1.63 s     | 1.26 s | 852 MB |
+| three-dimensional torus, ``32^3`` triangulated cubes | 851,968   | 2.43 s     | 2.31 s | 1,373 MB |
+| planar annulus, ``1200 \times 300`` squares    | 2,162,400 | 5.07 s     | 4.26 s | 2,728 MB |
 
 In all of these cases, the generators are not more expensive than the
 Betti numbers. The matrix algorithm, on the other hand, is already

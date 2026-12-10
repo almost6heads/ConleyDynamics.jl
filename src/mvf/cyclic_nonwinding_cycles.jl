@@ -34,10 +34,12 @@ The function returns the vector `cycles` of the resulting sets, as in
 digraph, i.e., of elements of `C` such as multivector indices, and not
 of positions in `C`. The sets are pairwise disjoint and sorted by their
 smallest vertex, and the result is empty if there is no cycle with
-winding number zero. Every such cycle prevents hypothesis (C4) of
-`check_cyclic_conditions` for every partition into subcollections,
-unless the mouths of its multivectors lie in the mouth of `U`. If it is
-an artifact of the mesh, the union of its multivectors can be passed to
+winding number zero. If the subcollections are the sectors of the
+parameter, as in `cyclic_partition_circular`, and if the increments
+along such a cycle are smaller than `1/p` in absolute value, then the
+cycle violates hypothesis (C4) of `check_cyclic_conditions`, unless at
+least one of its multivectors has its mouth in the mouth of `U`. If
+such a cycle is an artifact of the mesh, the union of its multivectors can be passed to
 `create_strong_mvf` as a merge set. In contrast to `cyclic_local_cycles`,
 no window length has to be chosen, and every cycle found by
 `cyclic_local_cycles` with a window shorter than `1/2` is also found

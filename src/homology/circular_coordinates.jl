@@ -17,10 +17,17 @@ on the edges of `subc` are used.
 The cocycle is first lifted to an integral cocycle: Over `GF(p)` with
 an odd prime `p`, every value is replaced by its representative in
 `(-p/2, p/2]`, and over the rationals the cocycle is multiplied by the
-least common multiple of the denominators. In the latter case, the
-values have to be integers or rationals, not floating point numbers.
+least common multiple of the denominators and divided by the greatest
+common divisor of the resulting integers. In the latter case, all
+positive multiples of `alpha` give the same circular coordinates, and
+the values have to be integers or rationals, not floating point
+numbers.
 If the result is not a cocycle over the integers, the function raises
-an error. Then the
+an error. This can also happen for a cocycle over `GF(p)` which is
+cohomologous to an integral one, for example after adding a coboundary
+to a generator, since only the values of the given cocycle are lifted.
+The generators computed by [`cohomology_generators`](@ref) usually
+pass this test. Then the
 function determines the real vertex function `f` for which the
 cocycle `alpha + delta f` has the smallest weighted norm, by the
 method of conjugate gradients. This harmonic cocycle is cohomologous to

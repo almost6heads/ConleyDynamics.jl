@@ -23,10 +23,10 @@ of the coordinates of its vertices. The orientation of the circle is
 chosen in the direction of the flow: For every edge of the multivector
 digraph within `C`, the increment of the parameter along the edge is
 its difference modulo one, taken in `(-1/2,1/2]`. If the sum of these
-increments is negative, the parameter is replaced by `1 - param`, so
-that the parameter increases on average along the edges. The
-multivector digraph can be passed as `out` if it has been computed with
-`mvf_digraph` already.
+increments is negative, the parameter is replaced by `-param` modulo
+one, so that the parameter increases on average along the edges. The
+multivector digraph can be passed as `out` if it has been computed
+with `mvf_digraph` already.
 
 The circle is divided into `p` sectors of length `1/p`, and the sector
 with the number `j` contains the parameters `x` for which `x + offset`

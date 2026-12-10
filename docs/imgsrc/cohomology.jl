@@ -366,7 +366,12 @@ end
 # The figure: theta on the annulus with the wall, and theta against
 # the polar angle
 
-cmap = cgrad(:twilight)
+# The cyclic color scale runs once around the hue circle at constant
+# lightness 75 and chroma 55 in the CIE LCh color space. All colors are
+# equally light, so that black lines and labels stand out everywhere,
+# and equal steps in theta give similar changes of color.
+
+cmap = cgrad([Plots.LCHab(75, 55, h) for h in range(0, 360, length=37)])
 p1 = gen_plot_values(ec3, annulus3, theta3, cmap)
 xs, ys = Float64[], Float64[]
 for k in cut3

@@ -94,7 +94,8 @@ function circ_integral_cocycle(lc::AbstractComplex, subcI::Vector{Int},
     # Lift a 1-cocycle over the field of the Lefschetz complex to an
     # integral 1-cocycle on a closed subcomplex. Over GF(p) the values
     # are lifted to (-p/2, p/2], over the rationals the cocycle is
-    # multiplied by the least common multiple of its denominators.
+    # multiplied by the least common multiple of its denominators and
+    # divided by the greatest common divisor of the resulting values.
     # The function returns the integral values on all cells, which
     # vanish outside the edges of the subcomplex, and the scale factor
     #
@@ -106,16 +107,42 @@ function circ_integral_cocycle(lc::AbstractComplex, subcI::Vector{Int},
     alphaQ = zeros(Rational{Int}, lc.ncells)
     for k in subcI
         lc.dimensions[k] == 1 || continue
+        if (p > 0) && !isinteger(alpha[k])
+            throw(ArgumentError(fname * ": Over GF(p) the cochain " *
+                                "values have to be integers"))
+        end
         alphaQ[k] = circ_lift_scalar(alpha[k], p)
     end
 
-    # Scale to integers
+    # Scale to integers. The least common multiple of the denominators
+    # can overflow for very large denominators
 
-    scale = 1
-    for k in subcI
-        scale = lcm(scale, denominator(alphaQ[k]))
+    scale  = 1
+    alphaZ = Int[]
+    try
+        for k in subcI
+            scale = lcm(scale, denominator(alphaQ[k]))
+        end
+        alphaZ = [Int(numerator(scale * a)) for a in alphaQ]
+    catch err
+        err isa OverflowError || rethrow()
+        throw(ArgumentError(fname * ": The denominators of the " *
+                            "cochain are too large"))
     end
-    alphaZ = [Int(numerator(scale * a)) for a in alphaQ]
+
+    # Over the rationals, divide by the greatest common divisor, so
+    # that all positive multiples of a cocycle give the same result
+
+    if p == 0
+        g = 0
+        for k in subcI
+            g = gcd(g, alphaZ[k])
+        end
+        if g > 1
+            alphaZ = div.(alphaZ, g)
+            scale  = scale // g
+        end
+    end
 
     # Check the cocycle condition over the integers on the 2-cells
 

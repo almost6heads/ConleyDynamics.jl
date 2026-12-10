@@ -291,6 +291,18 @@ end
         @test [g.ncol for g in hge] == homology(lc)
         @test all(g.nrow == n for g in cohomology_generators(lc, Int[]))
 
+        # Untyped vectors and algorithm names in any case are accepted
+
+        @test [g.ncol for g in homology_generators(lc, [])] == [0, 0, 0]
+        @test [g.ncol for g in relative_cohomology_generators(lc, [])] ==
+              homology(lc)
+        cga = cohomology_generators(lc, Any[lc.labels[k] for k in subc])
+        @test all(sparse_is_equal(cohomology_generators(lc, subc)[k], cga[k])
+                  for k in 1:3)
+        hgm = homology_generators(lc, algorithm="MORSE")
+        @test all(sparse_is_equal(homology_generators(lc)[k], hgm[k])
+                  for k in 1:3)
+
         # Invalid input
 
         @test_throws ArgumentError homology_generators(lc, algorithm="other")
@@ -301,6 +313,7 @@ end
         @test_throws ArgumentError relative_cohomology_generators(lc, [1], [n])
         @test_throws ArgumentError relative_homology_generators(lc, [1],
                                                                 algorithm="x")
+        @test_throws ArgumentError homology_generators(lc, Any[1, "A"])
     end
 end
 
@@ -409,6 +422,28 @@ end
     @test isequal(thetal, theta)
     thetaw = circular_coordinates(ec, ann, alpha, weights=fill(2.0, ec.ncells))
     @test maximum(abs.(thetaw[ann] .- theta[ann])) < 1e-8
+
+    # With random weights, the coordinates change, and the harmonic
+    # cocycle h satisfies the weighted normal equations, i.e., the sum
+    # of the weighted values of h on the edges at every vertex, counted
+    # with the signs of the boundary, vanishes
+
+    wts = 0.5 .+ rand(MersenneTwister(17), ec.ncells)
+    thetaw = circular_coordinates(ec, ann, alpha, weights=wts)
+    dtheta = mod.(thetaw[verts] .- theta[verts] .+ 0.5, 1.0) .- 0.5
+    @test maximum(abs.(dtheta .- dtheta[1])) > 1e-4
+    resid = zeros(ec.ncells)
+    for k in ann
+        ec.dimensions[k] == 1 || continue
+        rows  = ec.boundary.columns[k]
+        signs = [lift(e, 3) for e in ec.boundary.entries[k]]
+        w = rows[findfirst(==(1), signs)]
+        v = rows[findfirst(==(-1), signs)]
+        h = mod(thetaw[w] - thetaw[v] + 0.5, 1.0) - 0.5
+        resid[w] += wts[k] * h
+        resid[v] -= wts[k] * h
+    end
+    @test maximum(abs.(resid)) < 1e-6
     @test_throws ArgumentError circular_coordinates(ec, tris, alpha)
     @test_throws ArgumentError circular_coordinates(ec, ann, alpha[1:end-1])
     @test_throws ArgumentError circular_coordinates(ec, ann, alpha,
@@ -423,7 +458,27 @@ end
     sc0 = simplicial_torus(0)
     alpha0 = sparse_get_column(cohomology_generators(sc0)[2], 1)
     @test_throws ArgumentError circular_coordinates(sc0, Float64.(alpha0))
+
+    # Noninteger values over GF(p) and huge denominators over the
+    # rationals are refused
+
     sct = simplicial_torus(3)
+    alphaf = Float64.(sparse_get_column(cohomology_generators(sct)[2], 1))
+    alphaf[findfirst(==(1), sct.dimensions)] = 0.5
+    @test_throws ArgumentError circular_coordinates(sct, alphaf)
+    alphab = Rational{Int}.(alpha0)
+    edges0 = findall(==(1), sc0.dimensions)
+    alphab[edges0[1]] = 1 // 2^40
+    alphab[edges0[2]] = 1 // 3^25
+    @test_throws ArgumentError circular_coordinates(sc0, alphab)
+
+    # Over the rationals, all positive multiples of a cocycle give the
+    # same circular coordinates, and a nonprimitive one winds only once
+
+    theta0 = circular_coordinates(sc0, alpha0)
+    @test isequal(circular_coordinates(sc0, 2 .* alpha0), theta0)
+    @test isequal(circular_coordinates(sc0, alpha0 .// 3), theta0)
+    @test isequal(circular_coordinates(sc0, 6 .* alpha0 .// 4), theta0)
     alphat = sparse_get_column(cohomology_generators(sct)[2], 1)
     @test_logs (:warn,) match_mode=:any circular_coordinates(sct, alphat,
                                                              tol=1e-40)

@@ -42,7 +42,8 @@ julia> println([g.ncol for g in cohomology_generators(sc, bnd)])
 [1, 1, 0]
 ```
 """
-function relative_cohomology_generators(lc::AbstractComplex, subc::Cells;
+function relative_cohomology_generators(lc::AbstractComplex,
+                                        subc::Union{Cells,Vector{Any}};
                                         algorithm::String="morse")
     #
     # Compute generators of the relative cohomology of a Lefschetz complex
@@ -51,11 +52,7 @@ function relative_cohomology_generators(lc::AbstractComplex, subc::Cells;
 
     # Convert the cells to index form
 
-    if subc isa Vector{Int}
-        subcI = subc
-    else
-        subcI = convert_cells(lc, subc)
-    end
+    subcI = hgen_convert_cells(lc, subc, fname)
 
     # Compute and return the generators
 
@@ -81,8 +78,9 @@ contains the cocycles in dimension `k` as its columns. The rows are
 indexed by all cells of `lc`, and the cocycles are supported in the
 locally closed set `cl(subc) \\ cl(subc0)`.
 """
-function relative_cohomology_generators(lc::AbstractComplex, subc::Cells,
-                                        subc0::Cells;
+function relative_cohomology_generators(lc::AbstractComplex,
+                                        subc::Union{Cells,Vector{Any}},
+                                        subc0::Union{Cells,Vector{Any}};
                                         algorithm::String="morse")
     #
     # Compute generators of the relative cohomology of a pair
@@ -91,17 +89,9 @@ function relative_cohomology_generators(lc::AbstractComplex, subc::Cells,
 
     # Convert the cells to index form
 
-    if subc isa Vector{Int}
-        subcI = subc
-    else
-        subcI = convert_cells(lc, subc)
-    end
+    subcI = hgen_convert_cells(lc, subc, fname)
 
-    if subc0 isa Vector{Int}
-        subc0I = subc0
-    else
-        subc0I = convert_cells(lc, subc0)
-    end
+    subc0I = hgen_convert_cells(lc, subc0, fname)
 
     # Compute and return the generators
 
