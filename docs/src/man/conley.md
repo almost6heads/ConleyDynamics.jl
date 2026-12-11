@@ -17,7 +17,7 @@ complex and the functions that can be used to work with it.
 Suppose that ``X`` is a Lefschetz complex as described in
 [Lefschetz Complexes](@ref), see in particular the definition
 in [Basic Lefschetz Terminology](@ref). Assume further that the
-Lefschetz complex is defined over a field ``F``, which is either
+Lefschetz complex is defined over a field ``F,`` which is either
 the rational numbers ``\mathbb{Q}`` or a finite field of prime
 order. Then a *multivector field* on ``X`` is defined as follows.
 
@@ -32,35 +32,35 @@ closedness in turn is defined via the face relation in a Lefschetz
 complex. This implies that for each multivector ``V \in \mathcal{V}``
 the relative homology ``H_*(\mathrm{cl}\, V, \mathrm{mo}\, V)``
 is well-defined, and it allows for the following classification
-of multivectors:
+of multivectors.
 
 * A *critical multivector* is a multivector for which
-  ``H_*(\mathrm{cl}\, V, \mathrm{mo}\, V) \neq 0``.
+  ``H_*(\mathrm{cl}\, V, \mathrm{mo}\, V) \neq 0.``
 * A *regular multivector* is a multivector for which
-  ``H_*(\mathrm{cl}\, V, \mathrm{mo}\, V) = 0``.
+  ``H_*(\mathrm{cl}\, V, \mathrm{mo}\, V) = 0.``
 
 Since a multivector is locally closed, it is a Lefschetz subcomplex
 of ``X`` as well, and we have already seen that its Lefschetz homology
-satisfies ``H_*(V) \cong H_*(\mathrm{cl}\, V, \mathrm{mo}\, V)``.
+satisfies ``H_*(V) \cong H_*(\mathrm{cl}\, V, \mathrm{mo}\, V).``
 For more details, see [Relative Homology](@ref).
 
 The above classification of multivectors is motivated by the
 case of classical *Forman vector fields*. These are a special 
 case of multivector fields, in that they also form a partition
 of the underlying Lefschetz complex. This time, however, there 
-are only two types of multivectors:
+are only two types of multivectors.
 
 * A *critical cell* is a multivector consisting of exactly
   one cell of the Lefschetz complex. One can easily see that
   in this case the ``k``-th homology group is isomorphic
-  to ``F``, as long as the cell has dimension ``k``. All
+  to ``F,`` as long as the cell has dimension ``k.`` All
   other homology groups vanish. Thus, every critical cell 
   is a critical multivector.
 * A *Forman arrow* is a multivector consisting of two
-  cells ``\sigma^-`` and ``\sigma^+``, where ``\sigma^-``
-  is a facet of ``\sigma^+``. In other words, one has to
-  have ``\kappa(\sigma^+, \sigma^-) \neq 0``, which also
-  implies that ``1 + \dim\sigma^- = \dim\sigma^+``. One
+  cells ``\sigma^-`` and ``\sigma^+,`` where ``\sigma^-``
+  is a facet of ``\sigma^+.`` In other words, one has to
+  have ``\kappa(\sigma^+, \sigma^-) \neq 0,`` which also
+  implies that ``1 + \dim\sigma^- = \dim\sigma^+.`` One
   can show that all homology groups of a Forman arrow are
   zero, and therefore it is a regular multivector.
 
@@ -73,7 +73,7 @@ are referenced via their indices or labels. Recall that it is
 easy to convert between these two forms using the command
 [`convert_cellsubsets`](@ref). The subsets specified by the vector
 entries have to be disjoint. They do not, however, have to exhaust 
-the underlying Lefschetz complex ``X``. Any cells that are not part
+the underlying Lefschetz complex ``X.`` Any cells that are not part
 of a specified multivector will be considered as one-element critical
 cells. This reduces the size of the representation in many situations.
 
@@ -84,13 +84,13 @@ transitions*. This is based on the following result.
 
 !!! danger "Theorem: Multivector fields via dynamical transitions"
     Let ``X`` be a Lefschetz complex and let ``\mathcal{D}`` denote
-    an arbitrary collection of subsets of ``X``. Then there exists
+    an arbitrary collection of subsets of ``X.`` Then there exists
     a uniquely determined minimal multivector field ``\mathcal{V}``
-    which satisfies the following:
+    which satisfies the following.
     * For every ``D \in \mathcal{D}`` there exists a
-      ``V \in \mathcal{V}`` such that ``D \subset V``.
+      ``V \in \mathcal{V}`` such that ``D \subset V.``
     Note that the sets in ``\mathcal{D}`` do not have to be disjoint,
-    and their union does not have to exhaust ``X``. One can think of
+    and their union does not have to exhaust ``X.`` One can think of
     the sets in ``\mathcal{D}`` as all allowable dynamical transitions.
 
 The above result shows that as long as one has an idea about the 
@@ -98,26 +98,26 @@ transitions that a system has to be allowed to do, one can always
 find a smallest multivector field which realizes them. Needless to
 say, if too many transitions are specified, then it is possible that
 the result leads to the trivial multivector field ``\mathcal{V} =
-\{ X \}``. In most cases, however, the resulting multivector field
+\{ X \}.`` In most cases, however, the resulting multivector field
 is more useful. See also the examples later in this section of the
 manual.
 
 The package
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 provides a number of functions for creating and manipulating multivector
-fields on Lefschetz complexes:
+fields on Lefschetz complexes.
 
 * The function [`create_mvf_hull`](@ref) implements the above
-  theorem on dynamical transitions. It expects two input arguments:
-  A Lefschetz complex `lc`, as well as a vector `mvfbase` that defines
-  the dynamical transitions in ``\mathcal{D}``. The latter has to have
+  theorem on dynamical transitions. It expects two input arguments,
+  namely a Lefschetz complex `lc` and a vector `mvfbase` that defines
+  the dynamical transitions in ``\mathcal{D}.`` The latter has to have
   type `Vector{Vector{Int}}` or `Vector{Vector{String}}`.
 * The function [`mvf_forward_orbit`](@ref) determines the forward
   orbit of a given cell or set of cells, with respect to an
   underlying multivector field. More precisely, it returns all
   multivectors that can be reached from the source cells, and critical
   cells in the forward orbit are included as singletons. This function
-  has four different signatures:
+  has four different signatures.
   1. `mvf_forward_orbit(lc::LefschetzComplex, mvf::CellSubsets, cs::Cells)`
   2. `mvf_forward_orbit(lc::LefschetzComplex, mvf::CellSubsets, c::Cell)`
   3. `mvf_forward_orbit(lc::LefschetzComplex, mvf::CellSubsets, cs::Cells, n::Int)`
@@ -158,9 +158,9 @@ fields on Lefschetz complexes:
 * The function [`mvf_information`](@ref) displays basic information
   about a given multivector field. It expects both a Lefschetz complex
   and a multivector field as arguments, and returns a `Dict{String,Any}`
-  with the information. The `keys` of this dictionary are as follows:
+  with the information. The `keys` of this dictionary are as follows.
   - `"N mv"`: Number of multivectors
-  - `"N critical"`: Number of critcal multivectors
+  - `"N critical"`: Number of critical multivectors
   - `"N regular"`: Number of regular multivectors
   - `"Lengths critical"`: Length distribution of critical multivectors
   - `"Lengths regular"`: Length distribution of regular multivectors
@@ -194,7 +194,7 @@ fields on Lefschetz complexes:
 * The function [`create_spatial_mvf`](@ref) creates a multivector field
   which approximates the dynamics of a given spatial vector field.
   While it expects the same arguments as its planar counterpart, the
-  Lefschetz complex has to be of one of the following two types:
+  Lefschetz complex has to be of one of the following two types.
   - The Lefschetz complex is a *tetrahedral mesh* of a region in
     three dimensions, i.e., it is a simplicial complex.
   - The Lefschetz complex is a three-dimensional *cubical complex*,
@@ -236,11 +236,11 @@ complex through the iteration of a multivalued map. This
 ```
 
 where ``[x]_{\mathcal V}`` denotes the unique multivector in
-``{\mathcal V}`` which contains ``x``. The definition of the
+``{\mathcal V}`` which contains ``x.`` The definition of the
 flow map shows that the induced dynamics combines two types
-of behavior:
+of behavior.
 
-* From a cell ``x``, it is always possible to flow towards
+* From a cell ``x,`` it is always possible to flow towards
   the boundary of the cell, i.e., to any one of its faces.
 * In addition, it is always possible to move freely within
   a multivector.
@@ -249,27 +249,27 @@ The multivalued map ``\Pi_{\mathcal V} : X \multimap X``
 naturally leads to a solution concept for multivector fields.
 A *path* is a sequence ``x_0, x_1, \ldots, x_n \in X`` such
 that ``x_k \in \Pi_{\mathcal{V}}(x_{k-1})`` for all indices
-``k = 1,\ldots,n``. Paths of bi-infinite length are called
+``k = 1,\ldots,n.`` Paths of bi-infinite length are called
 solutions. More precisely, a *solution* of the combinatorial
 dynamical system induced by the multivector field is then a
 map ``\rho : \mathbb{Z} \to X`` which satisfies
 ``\rho(k+1) \in \Pi_{\mathcal V}(\rho(k))`` for all
-``k \in \mathbb{Z}``. We say that this solution *passes
+``k \in \mathbb{Z}.`` We say that this solution *passes
 through the cell* ``x \in X`` if in addition one has
-``\rho(0) = x``. It is clear from the definition of the
+``\rho(0) = x.`` It is clear from the definition of the
 flow map that every constant map is a solution, since we have
-the inclusion ``x \in \Pi_{\mathcal V}(x)``. Thus, rather than
+the inclusion ``x \in \Pi_{\mathcal V}(x).`` Thus, rather than
 considering solutions in the above (classical) sense, we focus
 on a more restrictive notion.
 
 !!! tip "Definition: Essential solution"
     Let ``\rho : \mathbb{Z} \to X`` be a solution for the
-    multivector field ``\mathcal{V}``. Then ``\rho`` is
-    an *essential solution*, if the following holds:
+    multivector field ``\mathcal{V}.`` Then ``\rho`` is
+    an *essential solution*, if the following holds.
     - If for ``k \in \mathbb{Z}`` the cell ``\rho(k)`` lies
-      in a regular multivector ``V \in \mathcal{V}``, then there
+      in a regular multivector ``V \in \mathcal{V},`` then there
       exist integers ``\ell_1 < k < \ell_2`` for which we have
-      ``\rho(\ell_i) \not\in V`` for ``i = 1,2``.
+      ``\rho(\ell_i) \not\in V`` for ``i = 1,2.``
     In other words, an essential solution has to leave a
     regular multivector both in forward and in backward time.
     It can, however, stay in a critical multivector for as long
@@ -326,8 +326,8 @@ of ``A``* as
 ```
 
 It is certainly possible that the invariant part of a set is 
-empty. If, however, the invariant part of ``A`` is all of ``A``,
-i.e., if we have ``\mathrm{Inv}_{\mathcal{V}}(A) = A``, then
+empty. If, however, the invariant part of ``A`` is all of ``A,``
+i.e., if we have ``\mathrm{Inv}_{\mathcal{V}}(A) = A,`` then
 the set ``A`` is called *invariant*. In the context of our
 above logo example, the image of the essential solution
 ``\rho_P`` is clearly an invariant set.
@@ -338,50 +338,50 @@ to study. Conley realized in [conley:78a](@cite) that if one
 restricts the attention to a more specialized notion of invariance,
 then topological methods can be used to formulate a coherent 
 general theory. For this, we need to introduce the notion of 
-*isolated invariant set*:
+*isolated invariant set*.
 
 !!! tip "Definition: Isolated invariant set"
     A closed set ``N \subset X`` *isolates* an invariant set
-    ``S \subset N``, if the following two conditions are satisfied:
+    ``S \subset N,`` if the following two conditions are satisfied.
     * Every path in ``N`` with endpoints in ``S`` is a path in
-      ``S``.
-    * We have ``\Pi_{\mathcal{V}}(S) \subset N``.
+      ``S.``
+    * We have ``\Pi_{\mathcal{V}}(S) \subset N.``
     An invariant set ``S`` is an *isolated invariant set*,
-    if there exists a closed set ``N`` which isolates ``S``.
+    if there exists a closed set ``N`` which isolates ``S.``
 
 It is clear that the whole Lefschetz complex ``X`` isolates its
 invariant part. Therefore, the set ``\mathrm{Inv}_{\mathcal{V}}(X)``
 is an isolated invariant set. Moreover, one can readily show that
-if ``N`` is an isolating set for an isolated invariant set ``S``,
-then any closed set ``S \subset M \subset N`` also isolates ``S``.
+if ``N`` is an isolating set for an isolated invariant set ``S,``
+then any closed set ``S \subset M \subset N`` also isolates ``S.``
 Thus, the closure ``\mathrm{cl}\, S`` is the smallest isolating
-set for ``S``. With these observations in mind, one obtains
+set for ``S.`` With these observations in mind, one obtains
 the following result from [lipinski:etal:23a](@cite):
 
 !!! danger "Theorem: Characterization of isolated invariant sets"
     An invariant set ``S \subset X`` is an isolated invariant set,
-    if and only if the following two conditions hold:
+    if and only if the following two conditions hold.
     * ``S`` is *``\mathcal{V}``-compatible*, i.e., it is the union
       of multivectors.
     * ``S`` is locally closed.
     In this case, the isolated invariant set ``S`` is isolated
-    by its closure ``\mathrm{cl}\, S``.
+    by its closure ``\mathrm{cl}\, S.``
 
 Returning to our earlier logo example, notice that the cells
 visited by the periodic essential solution ``\rho_P`` do not
 form an isolated invariant set, but rather just an invariant
 set. However, if we consider the larger set ``S_P`` which
 consists of all cells except for the cells ``\mathbf{ABC}``
-and ``\mathbf{D}``, then we do obtain an isolated invariant
-set which contains the periodic orbit ``\rho_P``.
+and ``\mathbf{D},`` then we do obtain an isolated invariant
+set which contains the periodic orbit ``\rho_P.``
 
 With this characterization at hand, identifying isolated invariant
 sets becomes straightforward. In addition, since isolated invariant
-sets are locally closed, we can now also define their *Conley index*:
+sets are locally closed, we can now also define their *Conley index*.
 
 !!! tip "Definition: Conley index"
     Let ``S \subset X`` be an isolated invariant set the
-    multivalued flow map ``\Pi_{\mathcal{V}}``. Then the
+    multivalued flow map ``\Pi_{\mathcal{V}}.`` Then the
     *Conley index of ``S``* is the relative (or Lefschetz)
     homology
     ```math
@@ -406,7 +406,7 @@ a wrapper function to keep the notation uniform. In addition,
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 contains a function which provides basic information about an
 isolated invariant set. These two functions can be described
-as follows:
+as follows.
 
 * The function [`conley_index`](@ref) determines the Conley
   index of an isolated invariant set. It expects a Lefschetz
@@ -417,13 +417,13 @@ as follows:
   argument does not specify a locally closed set. Since the
   Conley index of a locally closed set ``S`` is the Lefschetz
   homology of ``S`` itself, the computation only involves the
-  cells in ``S``, and its cost does not depend on the size of
+  cells in ``S,`` and its cost does not depend on the size of
   the Lefschetz complex. The function accepts two optional
   arguments. The argument `algorithm::String` selects the homology
   algorithm. The choices `"morse"`, `"pmorse"`, and `"matrix"`
   are as for the function [`homology`](@ref), while `"rank"`
   computes the Betti numbers directly from the ranks of the
-  boundary maps restricted to ``S``. The default `"auto"` uses
+  boundary maps restricted to ``S.`` The default `"auto"` uses
   `"rank"` if ``S`` contains at most 100 cells, and `"morse"`
   otherwise. All choices return the same result, and the reason
   for this default is explained below. The argument
@@ -435,10 +435,10 @@ as follows:
 
   The default `algorithm="auto"` is motivated by the different
   scaling of the two fastest algorithms. The `"rank"` algorithm
-  row reduces the boundary matrix restricted to ``S``, without
+  row reduces the boundary matrix restricted to ``S,`` without
   any further setup. For small sets this is very fast, but due
   to fill-in during the row reduction its cost grows roughly
-  quadratically with the number of cells in ``S``. In contrast,
+  quadratically with the number of cells in ``S.`` In contrast,
   the `"morse"` algorithm first extracts the subcomplex and
   constructs a Morse matching. This adds a fixed overhead, but
   afterwards its cost grows almost linearly. In benchmarks on
@@ -454,13 +454,13 @@ as follows:
   Morse sets or large multivectors. Near the threshold the two
   algorithms differ by less than a factor of 1.5, so its precise
   value is not critical, and since the decision only uses the
-  number of cells in ``S``, it has no cost.
+  number of cells in ``S,`` it has no cost.
 * The function [`isoinvset_information`](@ref) expects a
   Lefschetz complex `lc::LefschetzComplex`, a multivector
   field `mvf::CellSubsets`, as well as an isolated invariant
   set `iis::Cells` as its three arguments. It returns a
   `Dict{String,Any}` with the information. The `keys` of
-  this dictionary are as follows:
+  this dictionary are as follows.
   - `"Conley index"` contains the Conley index of the 
     isolated invariant set.
   - `"N multivectors"` contains the number of multivectors
@@ -470,7 +470,7 @@ as follows:
 
 The characterization of isolated invariant sets also leads to the
 notion of an *isolating block*, i.e., a set ``N \subset X`` such that
-every path ``x, y, z`` with ``x, z \in N`` satisfies ``y \in N``.
+every path ``x, y, z`` with ``x, z \in N`` satisfies ``y \in N.``
 These are exactly the locally closed and ``\mathcal{V}``-compatible
 sets, and the invariant part of an isolating block is an isolated
 invariant set, whose Conley index can be computed from the block. The
@@ -485,10 +485,10 @@ number of examples, in the separate chapter
 
 We now turn our attention to the global dynamics of a combinatorial
 dynamical system. This is accomplished through the notion of
-*Morse decomposition*, and it requires some auxilliary definitions:
+*Morse decomposition*, and it requires some auxiliary definitions.
 
 * Suppose we are given a solution ``\varphi : \mathbb{Z} \to X`` for
-  the multivector field ``\mathcal{V}``. Then the long-term limiting
+  the multivector field ``\mathcal{V}.`` Then the long-term limiting
   behavior of ``\varphi`` can be described using the *ultimate backward
   and forward images*
   ```math
@@ -509,9 +509,9 @@ dynamical system. This is accomplished through the notion of
   ```
 * The *``\mathcal{V}``-hull* of a set ``A \subset X`` is the
   intersection of all ``\mathcal{V}``-compatible and locally
-  closed sets containing ``A``. It is denoted by
-  ``\langle A \rangle_{\mathcal{V}}``, and is the smallest 
-  candidate for an isolated invariant set which contains ``A``.
+  closed sets containing ``A.`` It is denoted by
+  ``\langle A \rangle_{\mathcal{V}},`` and is the smallest 
+  candidate for an isolated invariant set which contains ``A.``
 * The ``\alpha``- and ``\omega``-limit sets of ``\varphi``
   are then defined as
   ```math
@@ -528,13 +528,13 @@ essential solution both of its limit sets are in fact isolated
 invariant sets.
 
 !!! danger "Theorem: Limit sets are nontrivial"
-    Let ``\varphi`` be an essential solution in ``X``. Then both
+    Let ``\varphi`` be an essential solution in ``X.`` Then both
     limit sets ``\alpha(\varphi)`` and ``\omega(\varphi)`` are
     nonempty isolated invariant sets.
 
 We briefly pause to illustrate these concepts in the context
 of the above logo example. For the periodic essential solution
-``\rho_P``, both its ultimate backward and forward images 
+``\rho_P,`` both its ultimate backward and forward images 
 are precisely the cells visited by the solution. The
 ``\mathcal{V}``-hull of ``\mathrm{im}\, \rho_P`` is the set ``S_P``
 which consists of all cells except the index 0 and 2 critical
@@ -554,9 +554,9 @@ between them. This can be abstracted through the concept of a
     finite poset. Then an indexed collection ``\mathcal{M} =
     \left\{ M_p \, : \, p \in \mathbb{P} \right\}`` is called a
     *Morse decomposition* of ``X`` if the following conditions are
-    satisfied:
+    satisfied.
     * The indexed family ``\mathcal{M}`` is a family of mutually
-      disjoint, isolated invariant subsets of ``X``.
+      disjoint, isolated invariant subsets of ``X.``
     * For every essential solution ``\varphi`` in ``X`` either one has
       ``\mathrm{im} \, \varphi \subset M_r`` for an ``r \in \mathbb{P}``
       or there exist two poset elements ``p,q \in \mathbb{P}`` such
@@ -571,8 +571,8 @@ between them. This can be abstracted through the concept of a
       be empty.
 
 Given a combinatorial multivector field ``\mathcal{V}`` on an
-arbitrary Lefschetz complex ``X``, there always exists a finest
-Morse decomposition ``\mathcal{M}``. It can be found by
+arbitrary Lefschetz complex ``X,`` there always exists a finest
+Morse decomposition ``\mathcal{M}.`` It can be found by
 determining those strongly connected components of the digraph
 associated with the multivalued flow map ``\Pi_{\mathcal{V}} :
 X \multimap X`` which contain essential solutions. The
@@ -602,7 +602,7 @@ in fact will be, empty in many cases.
 While the Morse sets of a Morse decomposition are the fundamental
 building blocks for the global dynamics, there usually are many
 additional isolated invariant sets for the multivector field
-``\mathcal{V}``. Of particular interest are *Morse intervals*.
+``\mathcal{V}.`` Of particular interest are *Morse intervals*.
 To define them, let ``I \subset \mathbb{P}`` denote an interval
 in the index poset. Then
 
@@ -629,7 +629,7 @@ under the graph. More details can be found in
 Morse decompositions and intervals can be easily computed 
 and manipulated in
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-using the following commands:
+using the following commands.
 
 * The function [`morse_sets`](@ref) expects a Lefschetz
   complex and a multivector field as arguments, and
@@ -638,7 +638,7 @@ using the following commands:
   matching the format used for the multivector field.
   If the optional argument `poset=true` is added, then
   the function also returns a matrix which encodes the
-  Hasse diagram of the poset ``\mathbb{P}``. Note that
+  Hasse diagram of the poset ``\mathbb{P}.`` Note that
   this is the transitive reduction of the full poset, 
   i.e., it only contains necessary relations.
   Internally, a strongly connected component of the flow
@@ -659,7 +659,7 @@ using the following commands:
   can be converted to label form using [`convert_cells`](@ref).
 * The function [`restrict_dynamics`](@ref) restricts a multivector
   field to a Lefschetz subcomplex. The function expects three
-  arguments: A Lefschetz complex `lc`, a multivector field
+  arguments, namely a Lefschetz complex `lc`, a multivector field
   `mvf`, and a subcomplex of the Lefschetz complex which is
   given by the locally closed set represented by `lcsub`.
   It returns the associated Lefschetz subcomplex `lcreduced`
@@ -712,7 +712,7 @@ as an object, what its main properties are, and how it can
 be computed in
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl).
 Assume therefore that we are given a Morse decomposition
-``\mathcal{M}`` of an isolated invariant set ``S``. Then
+``\mathcal{M}`` of an isolated invariant set ``S.`` Then
 the *connection matrix* is a linear map
 
 ```math
@@ -723,11 +723,11 @@ the *connection matrix* is a linear map
 i.e., it is a linear map which is defined on the direct sum of
 all Conley indices of the Morse sets in the Morse decomposition.
 One usually writes the connection matrix ``\Delta`` as a matrix
-in the form ``\Delta = (\Delta(p,q))_{p,q \in \mathbb{P}}``,
-which is indexed by the poset ``\mathbb{P}``, and where
+in the form ``\Delta = (\Delta(p,q))_{p,q \in \mathbb{P}},``
+which is indexed by the poset ``\mathbb{P},`` and where
 the entries ``\Delta(p,q) : CH_*(M_q) \to CH_*(M_p)`` are
 linear maps between homological Conley indices. If ``I``
-denotes an interval in the poset ``\mathbb{P}``, then one
+denotes an interval in the poset ``\mathbb{P},`` then one
 further defines the restricted connection matrix
 
 ```math
@@ -737,14 +737,14 @@ further defines the restricted connection matrix
 ```
 
 Any connection matrix ``\Delta`` has the following
-fundamental properties:
+fundamental properties.
 
 * The matrix ``\Delta`` is *strictly upper triangular*, i.e.,
-  if ``\Delta(p,q) \not= 0`` then ``p < q``.
+  if ``\Delta(p,q) \not= 0`` then ``p < q.``
 * The matrix ``\Delta`` is a *boundary operator*, i.e., we
-  have ``\Delta \circ \Delta = 0``, and ``\Delta`` maps
+  have ``\Delta \circ \Delta = 0,`` and ``\Delta`` maps
   ``k``-th level homology to ``(k-1)``-st level homology
-  for all ``k \in \mathbb{Z}``.
+  for all ``k \in \mathbb{Z}.``
 * For every interval ``I`` in ``\mathbb{P}`` we have
   ```math
      H_*\Delta(I) \; = \;
@@ -753,9 +753,9 @@ fundamental properties:
   ```
   In other words, the *Conley index of a Morse interval*
   can be determined via the *homology* of the associated
-  *connection matrix minor* ``\Delta(I)``.
+  *connection matrix minor* ``\Delta(I).``
 * If ``\{ p, q \}`` is an interval in ``\mathbb{P}`` and
-  ``\Delta(p,q) \neq 0``, then the *connection set
+  ``\Delta(p,q) \neq 0,`` then the *connection set
   ``\mathcal{C}(M_q,M_p)`` is not empty*.
 
 We would like to point out that these properties do not
@@ -783,7 +783,7 @@ the following result was shown in
 
 In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 connection matrices can be computed over arbitrary finite fields or the
-rationals:
+rationals.
 
 * The function [`connection_matrix`](@ref) computes a connection matrix
   for the multivector field `mvf` on the Lefschetz complex `lc` over the
@@ -795,7 +795,7 @@ rationals:
 
 At the present time, there are four different algorithms implemented for
 the computation of connection matrices. A specific algorithm can be
-selected by passing the optional argument `algorithm::String`:
+selected by passing the optional argument `algorithm::String`.
 
 * `algorithm = "DLMS"` selects the original algorithm due to Dey,
   Lipinski, Mrozek, and Slechta [dey:etal:24a](@cite). This algorithm
@@ -821,7 +821,7 @@ of all four algorithms, including reproducible timing examples, is provided in
 the section [Algorithm Comparisons](@ref) below.
 
 The connection matrix is returned in an object with the composite
-data type [`ConleyMorseCM`](@ref). Its docstring is as follows:
+data type [`ConleyMorseCM`](@ref). Its docstring is as follows.
 
 ```@docs; canonical=false
 ConleyMorseCM
@@ -839,7 +839,7 @@ cells.
 
 The underlying Lefschetz complex, multivector field, and
 connection matrix can be computed over the field ``GF(2)``
-as follows:
+as follows.
 
 ```@example Cconnmatrix
 using ..ConleyDynamics # hide
@@ -850,7 +850,8 @@ sparse_show(cm.matrix)
 
 The field `cm.poset` indicates which Morse set each column
 belongs to, while the field `cm.labels` shows which cell
-label the column corresponds to. For the example one obtains:
+label the column corresponds to. For the example, these two fields
+are as follows.
 
 ```@example Cconnmatrix
 print(cm.poset)
@@ -865,13 +866,13 @@ belong to unique Morse sets whose Conley index is a one-dimensional
 vector space. The third and fourth column correspond to the 
 periodic orbit, whose Conley index is a two-dimensional vector 
 space. The Conley indices for all eight Morse sets can be seen
-in the field `cm.conley`:
+in the field `cm.conley`.
 
 ```@example Cconnmatrix
 cm.conley
 ```
 
-The full associated Morse sets are list in `cm.morse`:
+The full associated Morse sets are listed in `cm.morse`.
 
 ```@example Cconnmatrix
 cm.morse
@@ -890,24 +891,24 @@ cm.complex.labels
 The Morse interval consisting of the two index 2 critical
 cells ``\mathbf{ADE}`` and ``\mathbf{FGJ}`` should have
 as Conley index the sum of the two individual indices,
-and the following computation demonstrates this:
+and the following computation demonstrates this.
 
 ```@example Cconnmatrix
 conley_index(cm.complex, ["ADE", "FGJ"])
 ```
 
 In contrast, since there is exactly one connecting orbit
-between ``\mathbf{ADE}`` and ``\mathbf{BF}``, the Conley
-index of this interval should be trivial:
+between ``\mathbf{ADE}`` and ``\mathbf{BF},`` the Conley
+index of this interval should be trivial.
 
 ```@example Cconnmatrix
 conley_index(cm.complex, ["ADE", "BF"])
 ```
 
 Finally, there are exactly two connecting orbits
-between the Morse sets ``\mathbf{ADE}`` and ``\mathbf{EF}``,
+between the Morse sets ``\mathbf{ADE}`` and ``\mathbf{EF},``
 and therefore the Conley index of this last interval is
-again the sum of the separate indices:
+again the sum of the separate indices.
 
 ```@example Cconnmatrix
 conley_index(cm.complex, ["ADE", "EF"])
@@ -916,7 +917,7 @@ conley_index(cm.complex, ["ADE", "EF"])
 In order to simplify the inspection of connection matrices, the
 function [`sparse_show`](@ref) has a special method for an
 argument of type [`ConleyMorseCM`](@ref). In our example, it
-produces the following output:
+produces the following output.
 
 ```@example Cconnmatrix
 sparse_show(cm)
@@ -950,7 +951,7 @@ vary by machine, but the relative scaling behavior is representative.
 ### Small Complexes
 
 For a small example one can use the built-in [`example_forman2d`](@ref), which creates
-a Lefschetz complex with 39 cells:
+a Lefschetz complex with 39 cells.
 
 ```julia
 using ConleyDynamics
@@ -961,7 +962,7 @@ end
 ```
 
 Representative timings on this example are as follows. They are medians of
-many runs, measured after an initial run which includes compilation:
+many runs, measured after an initial run which includes compilation.
 
 | Algorithm | Approx. time |
 |-----------|-------------|
@@ -980,7 +981,7 @@ present even if Julia runs with a single thread.
 ### Large Complexes
 
 For a more demanding example one can use the planar flow from the section
-[Analysis of a Planar System](@ref), with a finer triangulation than used there:
+[Analysis of a Planar System](@ref), with a finer triangulation than used there.
 
 ```julia
 using ConleyDynamics, Random
@@ -1003,7 +1004,7 @@ end
 This creates a Lefschetz complex with approximately 71,000 cells. Representative
 timings on this example are as follows. They were measured after an initial run,
 which includes compilation, and for the fast algorithms they are the median of
-several runs:
+several runs.
 
 | Algorithm        | Approx. time |
 |------------------|-------------|
@@ -1015,7 +1016,7 @@ several runs:
 | `pmorse` (8 threads) | 0.10 s  |
 
 At this scale the picture changes substantially. The Morse-theory-based algorithms
-scale considerably more favorably than the matrix-reduction approaches: both `HMS`
+scale considerably more favorably than the matrix-reduction approaches. Both `HMS`
 and `pmorse` are 40 to 50 times faster than `DHL`, and several hundred times faster
 than `DLMS`. Among the matrix-based algorithms, `DHL` — due to Dey, Haas, and
 Lipinski — is significantly more efficient than `DLMS`, which performs a complete
@@ -1050,7 +1051,7 @@ consists of a small number of large levels. The functions
 code as `HMS` for `algorithm = "morse"`, and the same code as `pmorse` for
 `algorithm = "pmorse"`. The following example creates a simplicial complex
 with approximately 270,000 cells, together with a filtration with eight
-levels:
+levels.
 
 ```julia
 using ConleyDynamics, Random
@@ -1067,7 +1068,7 @@ With eight threads, `pmorse` is about one and a half times as fast as
 `morse`. The following table shows representative timings, which are
 medians of several runs after an initial run which includes compilation,
 for this example as well as for the same complex with different numbers
-of filtration levels:
+of filtration levels.
 
 | Filtration levels | `morse` (8 threads) | `pmorse` (8 threads) |
 |-------------------|---------------------|----------------------|
@@ -1102,7 +1103,7 @@ study the forward orbits generated by the Forman vector field. The map
 ``\Phi`` is a chain map which is chain homotopic to the identity, and
 it therefore mimics the concept of a time-1-map associated with a
 dynamical system. Forman shows that upon iteration this map stabilizes
-as a map ``\Phi^\infty``, which encodes the connecting orbits in the
+as a map ``\Phi^\infty,`` which encodes the connecting orbits in the
 associated combinatorial dynamical system. This *stabilized combinatorial
 flow* can then be used to find the connection matrix in this case. For
 more details, we refer to
@@ -1111,25 +1112,26 @@ stabilized version can be computed using the following two functions.
 
 - [`forman_comb_flow`](@ref) expects a Lefschetz complex and a Forman
   vector field as input arguments. It returns matrix representations
-  of Forman's combinatorial flow ``\Phi``, as well as of the associated
+  of Forman's combinatorial flow ``\Phi,`` as well as of the associated
   chain homotopy ``\Gamma`` between the flow chain map and the identity.
 - [`forman_stab_flow`](@ref) also requires both a Lefschetz complex and
   a Forman vector field as arguments. It then returns matrix representations
-  of Forman's stabilized combinatorial flow ``\Phi^\infty``, and of the
-  associated chain homotopy ``\Gamma^\infty``. This time, there is a
+  of Forman's stabilized combinatorial flow ``\Phi^\infty,`` and of the
+  associated chain homotopy ``\Gamma^\infty.`` This time, there is a
   third return argument `stabilized`. This boolean flag indicates whether
   or not the combinatorial flow stabilized. If it did not, then the
   returned chain map is the last computed iterate, together with the
   corresponding chain homotopy. There are two possible reasons for
-  failing stabilization: Either the underlying Forman vector field is
+  failing stabilization. Either the underlying Forman vector field is
   not gradient (note that this is not checked!), or the maximal number
   of iterations has been reached. In the latter case, one just has to
-  pass the optional paramter `maxit` with a larger number of allowed
+  pass the optional parameter `maxit` with a larger number of allowed
   iterations.
 - [`forman_conley_maps`](@ref) computes the chain maps and chain 
   homotopies associated with the Conley complex of a Forman gradient
   vector field. The function expects a Lefschetz complex and a
-  Forman gradient vector field as arguments, and it returns:
+  Forman gradient vector field as arguments, and it returns the
+  following objects.
   - `pp:SparseMatrix`: The chain equivalence which maps the Lefschetz
     complex to the Conley complex.
   - `jj:SparseMatrix`: The chain equivalence which maps the Conley
@@ -1148,7 +1150,7 @@ stabilized version can be computed using the following two functions.
     Lefschetz complex `lc` starting at `x`. These are solution
     paths which consist exclusively of Forman vectors, i.e., they
     contain an even number of cells whose dimensions alternate
-    between ``\dim x`` and ``1 + \dim x``. Every cell of
+    between ``\dim x`` and ``1 + \dim x.`` Every cell of
     dimension ``\dim x`` is an arrow source which is followed
     by its arrow target, while every cell of dimension ``1 + \dim x``
     is an arrow target which is succeeded by a cell in its boundary,
@@ -1156,9 +1158,9 @@ stabilized version can be computed using the following two functions.
     as such a cell exists.
   - The call `forman_gpaths(lc, fvf, x, y)` computes all
     Forman gradient paths between the cells `x` and `y`.
-    Nontrivial paths are only returned if ``|\dim x - \dim y| \le 1``.
-    More precisely, the following paths are returned:
-    - If ``\dim x = \dim y - 1``, the function returns all
+    Nontrivial paths are only returned if ``|\dim x - \dim y| \le 1.``
+    More precisely, the following paths are returned.
+    - If ``\dim x = \dim y - 1,`` the function returns all
       solution paths between `x` and `y` which consist entirely
       of Forman arrows. All the sources have the dimension
       of `x`, and the targets the dimension of `y`.
@@ -1167,9 +1169,9 @@ stabilized version can be computed using the following two functions.
       is a Forman gradient path in the above sense, and `p[end]`
       lies in the boundary of `p[end-1]` and is different from
       the cell `p[end-2]`. For this, the length of the path has
-      to be at least 3. If on the other hand one has ``x = y``,
+      to be at least 3. If on the other hand one has ``x = y,``
       then only a 1-element path is returned.
-    - Finally, if ``\dim x = \dim y + 1``, then the function
+    - Finally, if ``\dim x = \dim y + 1,`` then the function
       returns all solution paths `p` between `x` and `y`
       for which `p[2:end]` is a Forman gradient path in the
       sense of the second item, and `p[2]` lies
@@ -1187,7 +1189,7 @@ stabilized version can be computed using the following two functions.
   the function returns the sum of all weights of these paths.
 
 The following two functions allow one to extract cells of certain
-types from a Forman vector field:
+types from a Forman vector field.
 
 - [`forman_critical_cells`](@ref) extracts all critical cells
   from a Forman vector field.
@@ -1206,13 +1208,13 @@ In general, these vectors are extremely sparse, and only contain a
 handfull of nonzero entries.
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 therefore provides the following two functions for the creation and
-analysis of sparse chain vectors:
+analysis of sparse chain vectors.
 
 - [`chain_vector`](@ref) is a function that simplifies the creation
   of a sparse vector representation of a chain. The chain can be specified
   by simply listing the cells in the support of the chain. If no coefficients
   are specified, then the chain is just the sum of these cells, each with
-  coefficient `1`. The function has several associated methods: The coefficients
+  coefficient `1`. The function has several associated methods. The coefficients
   of the chain can be omitted or specified, and the cells can be listed in
   index or label form. More details can be found in the description of each
   method.
@@ -1220,14 +1222,14 @@ analysis of sparse chain vectors:
   vector. In its simplest form, the function returns a `Vector{String}`
   which contains the labels of all the cells which have nonzero coefficients
   in the chain. If one passes the optional parameter `coeff=true`, then the
-  function returns two arguments: In addition to the vector of labels as
+  function returns two arguments. In addition to the vector of labels as
   above, it also returns the vector of associated coefficients.
 
 ## [References](@id refconley)
 
 See the [full bibliography](@ref References) for a complete list
 of references cited throughout this documentation. This section cites
-the following references:
+the following references.
 
 ```@bibliography
 Pages = ["conley.md"]

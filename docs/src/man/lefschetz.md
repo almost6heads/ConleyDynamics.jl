@@ -35,10 +35,10 @@ The original definition of a Lefschetz complex can be found in
     ```
     The elements of ``X`` are referred to as *cells*, the
     value ``\kappa(x,y) \in F`` is called the *incidence coefficient*
-    of the cells ``x`` and ``y``, and the map ``\kappa`` is the
+    of the cells ``x`` and ``y,`` and the map ``\kappa`` is the
     *incidence coefficient map*. In addition, one defines the
-    *dimension* of a cell ``x\in X_k`` as the integer ``k``, and
-    denotes it by ``k = \dim x``. Whenever the incidence coefficient
+    *dimension* of a cell ``x\in X_k`` as the integer ``k,`` and
+    denotes it by ``k = \dim x.`` Whenever the incidence coefficient
     map is clear from context, we often just refer to ``X`` as the
     *Lefschetz complex*.
 
@@ -53,7 +53,7 @@ and two-dimensional cells are called *faces* and take the form
 of open two-dimensional membranes.
 
 The incidence coefficient map encodes how these cells are glued
-together to form the Lefschetz complex ``X``. In order to shed
+together to form the Lefschetz complex ``X.`` In order to shed
 more light on this, consider the *boundary map* ``\partial``
 which is defined on cells via
 
@@ -62,13 +62,13 @@ which is defined on cells via
 ```
 
 This map sends a cell ``x`` of dimension ``k`` to a specific 
-linear combination of cells of dimension ``k-1``, called the
-*boundary* of ``x``. By using ideas from linear algebra, the
+linear combination of cells of dimension ``k-1,`` called the
+*boundary* of ``x.`` By using ideas from linear algebra, the
 boundary map can be extended to map a general linear combination
 of ``k``-dimensional cells to the corresponding linear combination
 of the separate boundaries. For example, if one chooses the field
 ``F = \mathbb{Q}`` of rationals, one has ``\partial  (x_1 - 2x_2)
-= \partial x_1 - 2 \partial x_2``. Notice that using this extended
+= \partial x_1 - 2 \partial x_2.`` Notice that using this extended
 definition of the boundary map, one can rewrite the summation
 condition in the definition of a Lefschetz complex in the
 equivalent form
@@ -82,7 +82,7 @@ equivalent form
 In other words, the boundary of any cell is itself boundaryless.
 
 With the help of the boundary map, one can often infer the
-overall geometric structure of a Lefschetz complex ``X``. For this,
+overall geometric structure of a Lefschetz complex ``X.`` For this,
 think of a Lefschetz complex as being build *from the ground up* in
 the following way. First, start by putting down all vertices of ``X``
 at different locations in some ambient space. Since the boundary of
@@ -99,29 +99,29 @@ and so on for higher dimensions. Needless to say, in the case
 of a general complicated Lefschetz complex this procedure is
 of limited use, since the boundary of a cell can be an arbitrary
 linear combination of cells, with coefficients that can be any
-nonzero numbers in the field ``F``. Yet, in many simple cases
+nonzero numbers in the field ``F.`` Yet, in many simple cases
 the above intuition is sufficient.
 
 In addition to the Lefschetz complex definition, there are
 a handful of other concepts which will be important for our
 discussion of Lefschetz complexes. Specifically, the following
-notions are important:
+notions are important.
 
 - A *facet* of a cell ``x \in X`` is any cell ``y`` which satisfies
-  ``\kappa(x,y) \neq 0``.
+  ``\kappa(x,y) \neq 0.``
 - One can define a partial order on the cells of ``X`` by letting
   ``x \le y`` if and only if for some integer ``n \in \mathbb{N}``
   there exist cells ``x = x_1, \ldots, x_n = y`` such that ``x_k``
-  is a facet of ``x_{k+1}`` for all ``k = 1, \ldots, n-1``.
+  is a facet of ``x_{k+1}`` for all ``k = 1, \ldots, n-1.``
   It is not difficult to show that this defines a partial order on
-  ``X``, i.e., this relation is reflexive, antisymmetric, and
+  ``X,`` i.e., this relation is reflexive, antisymmetric, and
   transitive. We call this partial order the *face relation*. 
-  Moreover, if ``x \le y`` then ``x`` is called a *face* of ``y``.
+  Moreover, if ``x \le y`` then ``x`` is called a *face* of ``y.``
 - A subset ``C \subset X`` of a Lefschetz complex is called *closed*,
   if for every ``x \in C`` all the faces of the cell ``x`` are also
-  contained in the subset ``C``.
+  contained in the subset ``C.``
 - The *closure* of a subset ``C \subset X`` is the collection of all
-  faces of all cells in ``C``, and it is denoted by ``\mathrm{cl}\, C``.
+  faces of all cells in ``C,`` and it is denoted by ``\mathrm{cl}\, C.``
   Thus, a subset of a Lefschetz complex is closed if and only if it
   equals its closure.
 - A subset ``S \subset X`` is called *locally closed*, if its *mouth*
@@ -132,7 +132,7 @@ notions are important:
 While the first two points merely introduce notation for describing
 the combinatorial boundary of cells, the remaining three points establish
 important *topological concepts*. In fact, the above definition of
-closedness defines a topology on the Lefschetz complex ``X``, which
+closedness defines a topology on the Lefschetz complex ``X,`` which
 is the so-called *Alexandrov topology* from [alexandrov:37a](@cite).
 As usual in the field of topology, a subset of a Lefschetz complex
 will be called *open*, if and only if its complement is closed.
@@ -140,25 +140,25 @@ will be called *open*, if and only if its complement is closed.
 We would like to point out that while the concept of local closedness
 is rarely considered in standard topology courses, it is of utmost important
 for the study of combinatorial topological dynamics. For the moment, we
-just mention the following result:
+just mention the following result.
 
 !!! danger "Theorem: Lefschetz subcomplexes"
-    Let ``X`` be a Lefschetz complex over a field ``F``, and let
+    Let ``X`` be a Lefschetz complex over a field ``F,`` and let
     ``\kappa : X \times X \to F`` denote its incidence coefficient
     map. Then a subset ``S \subset X`` is again a Lefschetz complex,
-    with respect to the restriction of ``\kappa`` to ``S \times S``,
+    with respect to the restriction of ``\kappa`` to ``S \times S,``
     if the subset ``S`` is locally closed.
 
 This result goes back to [mrozek:batko:09a; Theorem 3.1](@cite). In
 other words, in the category of Lefschetz complexes local closedness
 arises naturally. Due to its importance, we also mention the following
-two equivalent formulations:
+two equivalent formulations.
 
 - A subset ``S \subset X`` is locally closed, if and only if it is the
-  difference of two closed subsets of ``X``.
+  difference of two closed subsets of ``X.``
 - A subset ``S \subset X`` is locally closed, if and only if it is an
-  interval with respect to the face relation on ``X``, i.e., whenever
-  we have three cells with ``S \ni x \le y \le z \in S``, then one
+  interval with respect to the face relation on ``X,`` i.e., whenever
+  we have three cells with ``S \ni x \le y \le z \in S,`` then one
   has to have ``y \in S`` as well.
 
 The proof of these characterizations can be found in
@@ -180,14 +180,14 @@ the definition in [massey:91a](@cite) and the discussion in
 
 For the efficient and easy manipulation of Lefschetz complexes in
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-we make use of a specific composite data type:
+we make use of a specific composite data type.
 
 ```@docs; canonical=false
 LefschetzComplex
 ```
 
 The fields of this struct relate to the mathematical definition
-of a Lefschetz complex ``X`` in the following way:
+of a Lefschetz complex ``X`` in the following way.
 
 - Internally, every cell of the Lefschetz complex is represented
   by an integer between 1 and the total number of cells. However,
@@ -206,7 +206,7 @@ of a Lefschetz complex ``X`` in the following way:
   matrix `boundary`. This matrix is a square matrix with `ncells` 
   rows and columns. The ``k``-th column contains the incidence
   coefficients ``\kappa(k,\cdot)`` in the sense that the entry
-  in row ``m`` and column ``k`` equals the value ``\kappa(k,m)``.
+  in row ``m`` and column ``k`` equals the value ``\kappa(k,m).``
   Since for most Lefschetz complexes the majority of the incidence
   coefficients is zero, the matrix is represented using the sparse
   format [`SparseMatrix`](@ref), which is described in more detail
@@ -214,7 +214,7 @@ of a Lefschetz complex ``X`` in the following way:
   square of the boundary matrix is not zero.
 
 When creating a Lefschetz complex, only the above three items have
-to be specified, as they define a unique Lefschetz complex ``X``.
+to be specified, as they define a unique Lefschetz complex ``X.``
 In other words, a Lefschetz complex is generally created via the
 command
 
@@ -223,9 +223,9 @@ command
 ```
 
 During the construction of the Julia object, additional fields
-are initialized which simplify working with a Lefschetz complex:
+are initialized which simplify working with a Lefschetz complex.
 
-- The integer `ncells` gives the total number of cells in ``X``.
+- The integer `ncells` gives the total number of cells in ``X.``
   Internally, these cells are numbered by integers ranging from `1`
   to `ncells`.
 - The integer `dim` describes the overall dimension of the Lefschetz
@@ -302,13 +302,13 @@ types, such as simplicial and cubical complexes, and then restrict the
 complex to a locally closed set using the function
 [`lefschetz_subcomplex`](@ref). As an alternative, if one is 
 interested in a fairly small Lefschetz complex over the field
-``GF(2)``, then the following special function can be used:
+``GF(2),`` then the following special function can be used.
 
 - [`create_lefschetz_gf2`](@ref) creates a Lefschetz complex over
   the two-element field ``GF(2)`` by specifying its essential cells and
   boundaries. The input argument `defcellbnd` of the function has to be
   a vector of vectors. Each entry `defcellbnd[k]` then has to be of one
-  of the following two forms:
+  of the following two forms.
   * `[String, Int, String, String, ...]`: The first `String` contains
      the label for the cell `k`, followed by its dimension in the second
      entry. The remaining entries are for the labels of the cells which
@@ -343,14 +343,14 @@ One of the earliest types of complexes that have been studied in
 topology are *simplicial complexes*. As already mentioned in the
 tutorial, an *abstract simplicial complex* ``X`` is a finite collection
 of finite sets, called *simplices*, which is closed under taking subsets.
-Each simplex ``\sigma`` has a *dimension* ``\dim\sigma``, which is one
+Each simplex ``\sigma`` has a *dimension* ``\dim\sigma,`` which is one
 less than the number of its elements.
 
 In order to see why every simplicial complex is automatically a 
 Lefschetz complex, we need to be able to define the incidence 
-coefficient map ``\kappa``. For this, we make use of some notions
+coefficient map ``\kappa.`` For this, we make use of some notions
 from [munkres:84a](@cite). Let ``X_0`` denote the collection of all
-vertices of the simplicial complex ``X``. Then we use the notation
+vertices of the simplicial complex ``X.`` Then we use the notation
 
 ```math
    \sigma = \left[ v_0, v_1, \ldots, v_d \right]
@@ -410,7 +410,7 @@ vertex permutation. In either case, one can show that the so-defined map
 For more details, see [munkres:84a; Lemma 5.3](@cite).
 
 In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-there are three basic commands for defining a simplicial complex:
+there are three basic commands for defining a simplicial complex.
 
 - [`create_simplicial_complex`](@ref) is the most general method, and it
   expects two input arguments. The first is usually called `labels`, and 
@@ -425,8 +425,8 @@ there are three basic commands for defining a simplicial complex:
   `Vector{Vector{Int}}`, depending on whether the vertices are identified
   via their labels or integer indices, respectively. Finally, the optional
   parameter `p` can be used to specify the underlying field for the 
-  boundary matrix. If `p` is a prime, then ``F = GF(p)``, while for
-  `p = 0` the function uses ``F = \mathbb{Q}``. If the argument `p`
+  boundary matrix. If `p` is a prime, then ``F = GF(p),`` while for
+  `p = 0` the function uses ``F = \mathbb{Q}.`` If the argument `p`
   is ommitted, the function defaults to `p = 2`.
 - [`create_simplicial_rectangle`](@ref) expects two integer arguments
   `nx` and `ny`, and then creates a triangulation of the square
@@ -453,7 +453,7 @@ complex. Note that the above commands only specify the labels for the
 vertices. The labels for simplices of dimension at least one are
 automatically generated by concatenating the labels for their vertices,
 sorted in lexicographic order. This can be seen in the following
-Julia output:
+Julia output.
 
 ```julia
 julia> sc.labels[end-4:end]
@@ -494,7 +494,7 @@ please see [Analyzing Planar Vector Fields](@ref).
 
 In addition to the above methods,
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-also provides a few special simplicial complexes for illustration purposes:
+also provides a few special simplicial complexes for illustration purposes.
 
 - [`simplicial_torus`](@ref) constructs a triangulation of the
   two-dimensional torus.
@@ -503,8 +503,8 @@ also provides a few special simplicial complexes for illustration purposes:
 - [`simplicial_projective_plane`](@ref) constructs a triangulation of the
   projective plane.
 - [`simplicial_torsion_space`](@ref) returns a simplicial complex ``K``
-  with the integer homology groups ``H_0(K) \cong {\mathbb Z}``, as
-  well as ``H_1(K) \cong {\mathbb Z}_n`` and ``H_2(K) \cong 0``. In
+  with the integer homology groups ``H_0(K) \cong {\mathbb Z},`` as
+  well as ``H_1(K) \cong {\mathbb Z}_n`` and ``H_2(K) \cong 0.`` In
   other words, this simplicial complex has nontrivial torsion in
   dimension 1. For ``n = 3`` and ``n = 4`` these triangulations are
   shown in the figure of the simplicial torsion spaces. Notice that
@@ -524,7 +524,7 @@ The second important special case of a Lefschetz complex is called
 definitions that are essential for our purposes.
 
 Loosely speaking, a cubical complex is a collection of cubes of
-varying dimensions in some Euclidean space ``\mathbb{R}^d``.
+varying dimensions in some Euclidean space ``\mathbb{R}^d.``
 More precisely, we say that an interval ``I \subset \mathbb{R}``
 is an *elementary interval* if it is of the form
 
@@ -540,7 +540,7 @@ If the elementary interval ``I`` consists of only one point,
 then it is called *degenerate*, and it is *nondegenerate* if
 it is of length one. Elementary intervals are the building
 blocks for the cubes in a cubical complex. For a complex in
-``\mathbb{R}^d``, an *elementary cube* ``Q`` is of the form
+``\mathbb{R}^d,`` an *elementary cube* ``Q`` is of the form
 
 ```math
    Q \; = \;
@@ -552,17 +552,17 @@ where ``I_1, \ldots, I_d`` are elementary intervals. The *dimension*
 ``\dim Q`` of an elementary cube is given by the number of nondegenerate
 intervals in its representation. For example, the cube ``Q = [0,0] 
 \times [1,1]`` is a zero-dimensional elementary cube in ``\mathbb{R}^2``
-which contains only the point ``(0,1)``, while the elementary cube
+which contains only the point ``(0,1),`` while the elementary cube
 ``R = [2,2] \times [3,4]`` is one-dimensional, and consists of the 
-closed vertical line segment between the points ``(2,3)`` and ``(2,4)``.
+closed vertical line segment between the points ``(2,3)`` and ``(2,4).``
 
 After these preparations, the definition of a cubical complex is now
 straightforward. A *cubical complex* ``X`` in ``\mathbb{R}^d`` is a
 finite collection of elementary cubes in ``\mathbb{R}^d`` which is
 closed under the inclusion of elementary subcubes. More precisely,
 if ``Q \in X`` is an elementary cube in the cubical complex, and if
-``R \subset Q`` is any elementary cube contained in ``Q``, then one
-also has ``R \in X``.
+``R \subset Q`` is any elementary cube contained in ``Q,`` then one
+also has ``R \in X.``
 
 The definition of a cubical complex is reminiscent of that of a
 simplicial complex. It is therefore not surprising that also in
@@ -572,9 +572,9 @@ Lefschetz complex. For this, we need more notation.
 
 Let ``Q = I_1 \times I_2 \times \ldots \times I_d`` denote an
 elementary cube, and let the nondegenerate elementary intervals
-in this decomposition be given by ``I_{i_1}, \ldots, I_{i_n}``,
-where ``I_{i_j} = [k_j, k_j + 1]`` and ``j = 1,\ldots,n = \dim Q``.
-For every index ``j``, we further define the two ``(n-1)``-dimensional
+in this decomposition be given by ``I_{i_1}, \ldots, I_{i_n},``
+where ``I_{i_j} = [k_j, k_j + 1]`` and ``j = 1,\ldots,n = \dim Q.``
+For every index ``j,`` we further define the two ``(n-1)``-dimensional
 elementary cubes
 
 ```math
@@ -589,7 +589,7 @@ elementary cubes
 ```
 
 Geometrically, the two elementary cubes ``Q_j^-`` and ``Q_j^+`` are
-directly opposite sides of the elementary cube ``Q``. Using them,
+directly opposite sides of the elementary cube ``Q.`` Using them,
 one can define the algebraic *boundary* of the cube as
 
 ```math
@@ -609,11 +609,11 @@ coefficient map via
    j = 1, \ldots, n \; .
 ```
 
-For all remaining pairs of elementary cubes in ``X`` we let ``\kappa = 0``.
+For all remaining pairs of elementary cubes in ``X`` we let ``\kappa = 0.``
 Then it was shown in [kaczynski:etal:04a; Proposition 2.37](@cite) that the
 so-defined incidence coefficient map satisfies the summation condition in
 the definition of a Lefschetz complex, i.e., we have ``\partial(\partial Q)
-= 0`` for every ``Q \in X``. This in turn implies that every cubical complex
+= 0`` for every ``Q \in X.`` This in turn implies that every cubical complex
 is indeed a Lefschetz complex.
 
 Cubical complexes in
@@ -622,74 +622,74 @@ are a little more restricted. Since a cubical complex in the above sense
 is always finite, one can assume without loss of generality that the left
 endpoints of all involved elementary intervals are nonnegative. In other
 words, we always assume that the cubical complex only contains elementary
-cubes from the set ``(\mathbb{R}_0^+)^d``. This allows for a simple encoding
+cubes from the set ``(\mathbb{R}_0^+)^d.`` This allows for a simple encoding
 of elementary cubes via labels of a fixed length, and without having
 to worry about the sign of an integer.
 
 To describe this, fix a dimension ``d`` of the ambient space. Then
 every elementary cube in ``(\mathbb{R}_0^+)^d`` has the following
-label, which depends on a *coordinate width* ``L``:
+label, which depends on a *coordinate width* ``L{:}``
 
 - The first ``d \cdot L`` characters of the label encode the 
   starting points of the elementary intervals ``I_1, \ldots, I_d``
   in the standard representation of the elementary cube. For this,
   the starting points, which are nonnegative integers, are concatenated
   without spaces, but with leading zeros. For example, with ``L = 2``
-  the string `"010203"` would correspond to the starting points ``1``,
-  ``2``, and ``3``. Note that for given coordinate width ``L``, one
-  can only encode starting points between ``0`` and ``10^L-1``.
+  the string `"010203"` would correspond to the starting points ``1,``
+  ``2,`` and ``3.`` Note that for given coordinate width ``L,`` one
+  can only encode starting points between ``0`` and ``10^L-1.``
 - The next entry in the label string is a period `.`.
 - The remaining ``d`` characters of the string are integers 0 or 1,
-  which give the interval lengths of ``I_1, \ldots, I_d``.
+  which give the interval lengths of ``I_1, \ldots, I_d.``
 
 For example, for ``L = 2`` the string `"030600.000"` corresponds to
 the point ``(3,6,0)`` in three dimensions. Similarly, the label
 `"030600.101"` represents the two-dimensional elementary cube
-``[3,4] \times [6,6] \times [0,1] \subset \mathbb{R}^3``. Note,
+``[3,4] \times [6,6] \times [0,1] \subset \mathbb{R}^3.`` Note,
 however, that the label representation is not unique, since
-it depends on the coordinate width ``L``. Thus, with ``L = 1`` the
+it depends on the coordinate width ``L.`` Thus, with ``L = 1`` the
 latter cube could also be written as `"360.101"`, or with ``L = 3``
 as `"003006000.101"`. As we will see in a moment, though, **within
 a given cubical complex all labels have to use the same coordinate
-width** ``L``! This implies in particular that for a given
+width** ``L!`` This implies in particular that for a given
 coordinate width ``L`` one can only represent bounded cubical
 complexes which are contained in the ``d``-dimensional box
-``[0,10^L-1]^d``.
+``[0,10^L-1]^d.``
 
 The following three helper functions simplify the work with these
-types of cube labels:
+types of cube labels.
 
 - [`cube_field_size`](@ref) determines the field sizes of a
   given cube label. The first return value gives the dimension
   ``d`` of the ambient space, while the second value returns
-  the coordinate width ``L``.
+  the coordinate width ``L.``
 - [`cube_information`](@ref) returns all information encoded
   in the cube label. The function returns an integer vector
-  of length ``2d+1``, where ``d`` is the dimension of the ambient
+  of length ``2d+1,`` where ``d`` is the dimension of the ambient
   space. The first ``d`` entries give the vector of elementary
   interval starting points, while the next ``d`` values yield
   the corresponding interval lengths. The last entry specifies
   the dimension of the cube.
 - [`cube_label`](@ref) creates a label from a cube's coordinate
   information. As function parameters, one has to specify ``d``
-  and ``L``, and then pass an integer vector of length six which
+  and ``L,`` and then pass an integer vector of length six which
   specifies the coordinates of the starting points and the interval
   lengths as in the previous item.
 
 In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 there are four basic commands for defining a cubical complex and working
-with it:
+with it.
 
 - [`create_cubical_complex`](@ref) creates a cubical complex in the
   Lefschetz complex data format. The complex is specified via a list
   of all the highest-dimensional cubes which are necessary to define
   the cubical complex. For this, every cube has to be given using the
   above-described special label format, with the same coordinate width
-  ``L``. In other words, all label strings have to be of the same length!
+  ``L.`` In other words, all label strings have to be of the same length!
   If the optional parameter `p` is specified, the complex will be defined
   over a field with characteristic `p`, analogous to the case of a
   simplicial complex. If the characteristic is not specified, then
-  the function defaults to the field ``GF(2)``.
+  the function defaults to the field ``GF(2).``
 - [`get_cubical_coords`](@ref) determines the coordinates of all 
   vertices of a given cubical complex from the cube labels. This
   vector can then be used for plotting purposes, see below.
@@ -738,7 +738,7 @@ define and illustrate a second cubical complex.
 
 Finally, it is also possible to perturb the vertices in a cubical
 rectangle to obtain a Lefschetz complex consisting of quadrilaterals
-in the plane. This can be accomplied as follows:
+in the plane. This can be accomplished as follows.
 
 ```julia
 cc3, coords3 = create_cubical_rectangle(5,2,randomize=0.2)
@@ -758,26 +758,26 @@ The function [`create_golden_ratio_rectangle`](@ref) creates a planar
 recursively subdividing a given rectangle using a *golden ratio subdivision
 rule*, similar to the results of [cochran:etal:13a](@cite).
 The subdivision works as follows. Given a rectangle with side lengths
-``a \ge b``, the longer edge is split into two segments of lengths
-``\sigma a`` and ``(1-\sigma)a``, yielding two smaller rectangles of the
-same height ``b``. Which piece is placed on which side is chosen uniformly
+``a \ge b,`` the longer edge is split into two segments of lengths
+``\sigma a`` and ``(1-\sigma)a,`` yielding two smaller rectangles of the
+same height ``b.`` Which piece is placed on which side is chosen uniformly
 at random at each step.
 
-The default subdivision parameter is ``\sigma = (\sqrt{5}-1)/2 \approx 0.618``,
+The default subdivision parameter is ``\sigma = (\sqrt{5}-1)/2 \approx 0.618,``
 which is the golden ratio minus one.  Starting from a square, this choice
 produces subrectangles with aspect ratios ``\varphi = (\sqrt{5}+1)/2``
-and ``\varphi^2``, where ``\varphi`` denotes the golden ratio.
+and ``\varphi^2,`` where ``\varphi`` denotes the golden ratio.
 Crucially, further subdivisions of these rectangles stay
-within the same set of shapes: Only three rectangle types with aspect ratios
-``1``, ``\varphi``, and ``\varphi^2`` ever appear during the process.
+within the same set of shapes. Only three rectangle types with aspect ratios
+``1,`` ``\varphi,`` and ``\varphi^2`` ever appear during the process.
 
-The depth of the recursive subdivision is governed by three keyword arguments:
+The depth of the recursive subdivision is governed by three keyword arguments.
 
 - `sdmin` (default `0`): The minimum number of subdivision levels applied
   unconditionally to every rectangle. With the default value of zero, no
   splits are forced.
 - `sdmax` (default `7`): A hard upper bound on the number of subdivision
-  levels; no rectangle will be split more than `sdmax` times.
+  levels, i.e., no rectangle is split more than `sdmax` times.
 - `sdfunction` (default `(_, _) -> false`): A function
   `sdfunction(bmin, bmax)` that accepts the lower-left and upper-right
   corners of a rectangle as `Vector{Float64}` arguments and returns a `Bool`.
@@ -792,9 +792,9 @@ the leaf rectangles produced by the subdivision.  Wherever a longer edge is
 shared between two differently-refined adjacent rectangles, it is
 automatically represented as a sequence of shorter segments whose endpoints
 agree with the corners of the finer neighbor.  The boundary coefficients
-follow the same sign convention as in a cubical complex: Bottom and right
-segments carry coefficient ``+1``, top and left segments carry coefficient
-``-1``.
+follow the same sign convention as in a cubical complex. Bottom and right
+segments carry coefficient ``+1,`` top and left segments carry coefficient
+``-1.``
 
 To illustrate the basic usage, the following commands create a golden ratio
 subdivision of the unit square at uniform depth 3:
@@ -807,7 +807,7 @@ lefschetz_information(ec1)
 
 With this seed the result is a complex with ``8`` rectangles, ``25`` edges,
 and ``18`` vertices (``51`` cells in total).  The Euler characteristic is
-``1`` and the homology is ``(1, 0, 0)``, confirming that the complex is
+``1`` and the homology is ``(1, 0, 0),`` confirming that the complex is
 contractible, as expected. The Lefschetz complex is shown in the left panel
 of the figure of the Lefschetz complexes created by the golden ratio
 function.
@@ -817,7 +817,7 @@ function.
 By default, the algorithm uses the golden ratio for the subdivisions, 
 based on their implications for the rectangle aspect ratios discussed
 above. The value ``\sigma`` can, however, be changed via the keyword
-argument `sigma`, as the following example shows:
+argument `sigma`, as the following example shows.
 
 ```julia
 ec2 = create_golden_ratio_rectangle([0.0,0.0],[1.0,1.0]; sdmin=4, sigma=0.8)
@@ -831,7 +831,7 @@ only be done in exceptional circumstances.
 
 Adaptive subdivision can be achieved by supplying an `sdfunction`.  The
 following example keeps refining until all rectangles have an ``x``-extent
-of at most ``0.1``:
+of at most ``0.1{:}``
 
 ```julia
 import Random; Random.seed!(7)
@@ -850,9 +850,9 @@ left panel of the figure on mesh refinement via the golden ratio.
 Finally, it is also possible to create more complicated refinement 
 functions. For example, the following function `sdfpt` makes sure that
 rectangles with center within a circle of radius ``0.3`` and center
-``(0.7, 0.3)`` have maximum edge length at most ``0.07``, and rectangles
+``(0.7, 0.3)`` have maximum edge length at most ``0.07,`` and rectangles
 whose ``x``-coordinate are at most ``0.2`` have maximum edge length at
-most ``0.05``. The resulting Lefschetz complex is shown in the right
+most ``0.05.`` The resulting Lefschetz complex is shown in the right
 panel of the figure on mesh refinement.
 
 ```julia
@@ -876,7 +876,7 @@ lefschetz_information(ec4)
 The figure in the right panel shows the line ``x = 0.2`` in green, and the
 circle of radius ``0.3`` and center ``(0.7, 0.3)`` in red. Moreover, we 
 visualized only the edges and rectangles of this Lefschetz complex. The
-figure on mesh refinement was created using the following commands:
+figure on mesh refinement was created using the following commands.
 
 ```julia
 using Plots
@@ -920,7 +920,7 @@ not possible to deduce the location of, for example, an edge, by looking
 at the location of its vertices -- since one or both vertices might be
 missing from the complex. As of version `v0.7.5`, the package
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-provides a second complex datatype to address this issue:
+provides a second complex datatype to address this issue.
 
 ```@docs; canonical=false
 EuclideanComplex
@@ -950,7 +950,7 @@ of manipulations and queries that one has to be able to perform
 on the complex. At the moment,
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 supplies a number of functions for this. The following four functions 
-provide *basic information*:
+provide *basic information*.
 
 - [`lefschetz_information`](@ref) provides basic information about the
   Lefschetz complex, including its Euler characteristic and homology,
@@ -978,15 +978,15 @@ provide *basic information*:
   complex or not.
 
 The next set of functions can be used to extract certain *topological
-features* from a Lefschetz complex:
+features* from a Lefschetz complex.
 
 - [`lefschetz_boundary`](@ref) computes the support of the boundary
-  ``\partial\sigma`` of a Lefschetz complex cell ``\sigma``. In
-  other words, it returns the vector of all facets of ``\sigma``.
+  ``\partial\sigma`` of a Lefschetz complex cell ``\sigma.`` In
+  other words, it returns the vector of all facets of ``\sigma.``
   The cell can either be specified via its index or its label,
   and the return format corresponds to the input format.
 - [`lefschetz_coboundary`](@ref) returns all cells which lie
-  in the coboundary of the specified cell ``\sigma``, i.e., it
+  in the coboundary of the specified cell ``\sigma,`` i.e., it
   returns all cells which have ``\sigma`` as a facet.
 - [`lefschetz_closure`](@ref) determines the closure of a 
   given cell subset, i.e., the union of all faces of cells
@@ -995,7 +995,7 @@ features* from a Lefschetz complex:
   given cell subset. For this, the Lefschetz complex is interpreted
   as a finite topological space, where a set ``A`` is open if and
   only if for every cell ``\sigma \in A`` all of its cofaces are
-  also contained in the set ``A``.
+  also contained in the set ``A.``
 - [`lefschetz_openhull`](@ref) computes the open hull of a
   cell subset, i.e., the smallest open set which contains
   the given cell subset. For this, we again interpret a Lefschetz
@@ -1030,14 +1030,14 @@ features* from a Lefschetz complex:
   ``k``-skeleton of the closure of the given subset `subcomp`.
 - [`manifold_boundary`](@ref) returns a list of cells which form
   the "manifold boundary" of the given Lefschetz complex. More 
-  precisely, if the complex has dimension ``d``, then it determines
+  precisely, if the complex has dimension ``d,`` then it determines
   all cells of dimension ``d-1`` which have at most one cell in
   their coboundary, as well as all cells of dimensions less
   than ``d-1`` which have no cell in their coboundary, and
   finally returns the closure of the resulting cell subset.
 
 The following functions create *Lefschetz subcomplexes* from a Lefschetz
-complex:
+complex.
 
 - [`lefschetz_subcomplex`](@ref) determines a Lefschetz subcomplex
   from a given Lefschetz complex. The subcomplex has to be locally
@@ -1050,7 +1050,7 @@ complex:
   closure of the specified collection of cells.
 
 In addition, it is possible to create a new Lefschetz complex from
-an existing one using the following functions:
+an existing one using the following functions.
 
 - [`permute_lefschetz_complex`](@ref) determines a new Lefschetz
   complex which is obtained from the original one by a permutation
@@ -1075,7 +1075,7 @@ an existing one using the following functions:
   information. Besides the reduced Lefschetz complex, it also returns
   the chain equivalences between the original and the reduced complex,
   as well as the chain homotopy relating one of their compositions
-  to the identity. The return values of this function are as follows:
+  to the identity. The return values of this function are as follows.
   * `lcred`: The first return variable contains the reduced Lefschetz
     complex, just as in the previous function.
   * `pp`: This is a sparse matrix representation of the chain equivalence
@@ -1109,24 +1109,24 @@ It was shown in [edelsbrunner:mrozek:23a](@cite) that
 suitable reduction pairs for [`lefschetz_reduction`](@ref) can be found
 easily via the concept of filters. A *filter* on a Lefschetz complex is a
 function ``\varphi : X \to {\mathbb R}`` which has the property that
-``\varphi(x) \le \varphi(y)`` if ``x`` is a face of ``y``. Every such
+``\varphi(x) \le \varphi(y)`` if ``x`` is a face of ``y.`` Every such
 filter induces *shallow pairs*, which in the case of an injective filter
 generate a gradient Forman vector field on the Lefschetz complex. It turns
 out that these shallow pairs can be used to reduce the complex. In
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-there are three functions for working with filters:
+there are three functions for working with filters.
 
 - [`create_random_filter`](@ref) creates a random injective filter on a
   Lefschetz complex. The filter is created by assigning integers to cell
   groups, increasing with dimension. Within each dimension the assignment is
   random, but all filter values of cells of dimension ``k`` are less than
-  all filter values of cells with dimension ``k+1``. The function returns
+  all filter values of cells with dimension ``k+1.`` The function returns
   the filter as `Vector{Int}`, with indices corresponding to the cell
   indices in the Lefschetz complex.
 - [`filter_shallow_pairs`](@ref) finds all shallow pairs for the filter
-  ``\varphi``. These are face-coface pairs ``(x,y)`` whose dimensions differ
+  ``\varphi.`` These are face-coface pairs ``(x,y)`` whose dimensions differ
   by one, and such that ``y`` has the smallest filter value on the coboundary
-  of ``x``, and ``x`` has the largest filter value on the boundary of ``y``.
+  of ``x,`` and ``x`` has the largest filter value on the boundary of ``y.``
   For injective filters, these pairs give rise to a Forman vector field on
   the underlying Lefschetz complex. For noninjective filters this is not
   true in general.
@@ -1137,7 +1137,7 @@ there are three functions for working with filters:
 
 Notice that a special class of filters, called *filtrations*, are used in
 the context of persistent homology. There are two functions devoted to
-dealing with them:
+dealing with them.
 
 - [`lefschetz_filtration`](@ref) computes a filtration on a
   Lefschetz subset. Based on integer filtration values assigned
@@ -1152,18 +1152,18 @@ dealing with them:
   by the previous function. For the Lefschetz complex `lc`, and
   the filtration `fvalues` given on the Lefschetz complex, this
   multivector field is generated by the filtration in the following
-  way. For every filtration value ``k``, the cells which are assigned
+  way. For every filtration value ``k,`` the cells which are assigned
   this value form a locally closed set, which can then be decomposed into
   connected components that are all locally closed as well. The union
-  of all these connected components, as ``k`` ranges from ``1`` to ``N``,
+  of all these connected components, as ``k`` ranges from ``1`` to ``N,``
   forms the multivector field `mvf` that is returned by the function.
 
 There are also a few *helper functions* which implement various
-conversion tasks:
+conversion tasks.
 
 - [`lefschetz_gfp_conversion`](@ref) changes the base field
   of the given Lefschetz complex from the rationals
-  ``\mathbb{Q}`` to a finite field ``GF(p)``. Note that it
+  ``\mathbb{Q}`` to a finite field ``GF(p).`` Note that it
   is not possible to perform the reverse conversion.
 - [`euclidean_to_lefschetz`](@ref) converts a [`EuclideanComplex`](@ref)
   to a [`LefschetzComplex`](@ref) by removing the coordinate field.
@@ -1181,7 +1181,7 @@ In addition,
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 provides the following helper functions for the fundamental objects
 of *cells and cell subsets*, which can be represented either by
-integer cell indices or by cell labels:
+integer cell indices or by cell labels.
 
 - [`convert_cells`](@ref) converts a vector of cells from
   integer to label format, or vice versa.
@@ -1211,8 +1211,8 @@ integer cell indices or by cell labels:
 - [`locate_planar_cellsubsets`](@ref) expects a list of cell
   subsets, for example the collection of Morse sets, or a
   multivector field, and it extracts the subsets whose closure
-  lies in the interior of a geometric object ``G``, and also the
-  ones whose closure intersects the boundary of ``G``. At the
+  lies in the interior of a geometric object ``G,`` and also the
+  ones whose closure intersects the boundary of ``G.`` At the
   moment, ``G`` can be either a planar rectangle with sides 
   parallel to the coordinate axes, or a circle in the plane.
   The same command is used for both, the version of ``G`` is
@@ -1232,7 +1232,7 @@ integer cell indices or by cell labels:
 
 Finally, there are a couple of *geometry helper functions*
 which allow for the transformation of vertex coordinates
-in a Lefschetz complex:
+in a Lefschetz complex.
 
 - [`convert_planar_coordinates`](@ref) transforms a given
   collection of planar coordinates in such a way that the
@@ -1263,7 +1263,7 @@ see their documentation in the API section of the manual.
 
 See the [full bibliography](@ref References) for a complete list
 of references cited throughout this documentation. This section cites
-the following references:
+the following references.
 
 ```@bibliography
 Pages = ["lefschetz.md"]

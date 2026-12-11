@@ -26,7 +26,7 @@ complex flow.
 ![A one-dimensional simplicial complex flow](img/examplebkmw1a.png)
 
 The simplicial complex and Forman vector field can be created using
-the function [`example_forman1d`](@ref):
+the function [`example_forman1d`](@ref).
 
 ```@docs; canonical=false
 example_forman1d()
@@ -34,10 +34,10 @@ example_forman1d()
 
 The commands from the docstring show that the connection matrix has
 five rows and columns. The last three of these correspond to the
-critical cells ``\mathrm{F}``, ``\mathrm{BF}``, and ``\mathrm{DE}``,
+critical cells ``\mathrm{F},`` ``\mathrm{BF},`` and ``\mathrm{DE},``
 while the first two correspond to the two generators of the homological
 Conley index of the periodic orbit, given by ``\mathrm{A}`` and
-``\mathrm{AD}``.
+``\mathrm{AD}.``
 
 ![Morse decomposition of the one-dimensional example](img/examplebkmw1b.png)
 
@@ -45,7 +45,7 @@ The full Morse decomposition of this combinatorial dynamical system
 is depicted in the figure of the Morse decomposition of the
 one-dimensional example, and all four Morse sets are indicated
 in the simplicial complex by different colors. They are also listed,
-together with their Conley indices, in the following Julia output:
+together with their Conley indices, in the following Julia output.
 
 ```julia
 julia> cm.morse
@@ -83,7 +83,7 @@ The disk is represented as a simplicial complex with 10 vertices,
 19 edges, and 10 triangles. The Forman vector field has 7 critical
 cells, and 16 arrows. Both the simplicial complex and the Forman
 vector field can be defined using the function
-[`example_forman2d`](@ref):
+[`example_forman2d`](@ref).
 
 ```@docs; canonical=false
 example_forman2d()
@@ -136,9 +136,9 @@ fact an isolated invariant set for this Forman vector field.
 Note also that this cell does not correspond to an interval
 in the Conley-Morse graph either, and this is indicated via gray
 shading in the Conley-Morse graph in the figure of the Morse
-decomposition of the planar flow. The set ``S``, together
+decomposition of the planar flow. The set ``S,`` together
 with its closure and its mouth, can be generated using the 
-following commands:
+following commands.
 
 ```julia
 S = ["ADE","DEH","EFI","EHI",
@@ -164,7 +164,7 @@ julia> relative_homology(lc,clS,moS)
 ```
 
 Notice that this is the same as the relative homology of the
-pair ``(\mathrm{cl}\, S, \mathrm{mo}\, S)``, as expected.
+pair ``(\mathrm{cl}\, S, \mathrm{mo}\, S),`` as expected.
 
 ## The Multivector Field from the Logo
 
@@ -178,14 +178,14 @@ Clearly, this is the multivector field from the
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 logo. Since it was already discussed in detail in the [Tutorial](@ref),
 we only show how the underlying simplicial complex and the multivector
-field can be created quickly using the function [`example_julia_logo`](@ref):
+field can be created quickly using the function [`example_julia_logo`](@ref).
 
 ```@docs; canonical=false
 example_julia_logo()
 ```
 
 The Morse sets and associated Conley indices can be accessed using
-the commands:
+the following commands.
 
 ```julia
 julia> cm.morse
@@ -208,13 +208,13 @@ simplicial complex is contained in one of the Morse sets.
 
 The next example considers the arguably simplest situation of a
 Forman vector field on a simplicial complex. The simplicial complex
-``X`` is given by a single simplex of dimension ``n``, together
+``X`` is given by a single simplex of dimension ``n,`` together
 with all its faces, while the Forman vector field on ``X`` contains
 only singletons. In other words, every simplex in the complex
 is a critical cell. Thus, this combinatorial dynamical system has
-one equilibrium of index ``n``, and ``n+1`` stable equilibria. In
+one equilibrium of index ``n,`` and ``n+1`` stable equilibria. In
 addition, there are ``2^{n+1} - n - 3`` additional stationary states
-whose indices lie strictly between ``0`` and ``n``, as well as a 
+whose indices lie strictly between ``0`` and ``n,`` as well as a 
 wealth of algebraically induced heteroclinic orbits. All of these
 can be found by using the connection matrix for the problem, as
 outlined in the following description for the function
@@ -248,11 +248,11 @@ example_moebius
 Note that for the combinatorial flow on the Moebius strip `lc2` the
 choice of field characteristic ``p`` leads to potentially different 
 connection matrices. While for characteristic ``p=2`` the connection
-matrix has only one nontrivial entry, it has two for ``p=7``.
+matrix has only one nontrivial entry, it has two for ``p=7.``
 
 We only briefly include some sample computations for the latter case.
 One can create the complexes, Forman vector fields, and associated
-connection matrices for ``p=7`` using the following commands:
+connection matrices for ``p=7`` using the following commands.
 
 ```julia
 lc1, mvf1, lc2, mvf2 = example_moebius(7)
@@ -262,7 +262,7 @@ cm2 = connection_matrix(lc2,mvf2, algorithm="DHL")
 
 For the first example, the combinatorial flow on the cylinder has
 four Morse sets. Two critical equilibria of indices 1 and 2, as well
-as two periodic orbits. This can be shown as follows:
+as two periodic orbits. This can be shown as follows.
 
 ```julia
 julia> cm1.morse
@@ -334,7 +334,7 @@ julia> print(cm2.labels)
 In this case, the connection matrix is able to identify the
 connecting orbits between the index 2 stationary state and
 both the periodic orbit and the index 1 equilibrium. The 
-latter one is not recognized over the field ``GF(2)``.
+latter one is not recognized over the field ``GF(2).``
 
 ## Nonunique Connection Matrices
 
@@ -389,7 +389,7 @@ doing this.
 In the left copy, the vector `["7", "79"]` is removed,
 while the one on the right breaks up `["8", "78"]`. The corresponding
 modified Forman vector fields, and their connection matrices, can be
-created as follows:
+created as follows.
 
 ```julia
 mvf1 = deepcopy(mvf);
@@ -477,7 +477,7 @@ the lower right.
 
 As the following docstring for [`example_three_cm`](@ref) demonstrates,
 the connection matrix, which this time is computed over the rationals
-``\mathbb{Q}``, only identifies three of the five connecting orbits
+``\mathbb{Q},`` only identifies three of the five connecting orbits
 between index 2 invariant sets and index 1 sets.
 
 ```@docs; canonical=false
@@ -499,7 +499,7 @@ The resulting Forman vector fields are all of gradient type, and
 therefore have a unique connection matrix. These three vector
 fields can be obtained via the function [`example_three_cm`](@ref)
 by specifying the integer argument as `1`, `2`, or `3`. For the
-first vector field one obtains the following connection matrix:
+first vector field one obtains the following connection matrix.
 
 ```julia
 julia> lc1, mvf1 = example_three_cm(1);
@@ -521,7 +521,8 @@ julia> full_from_sparse(cm1.matrix)
  0  0   0   0  0  0   0  0
 ```
 
-In contrast, the second vector field leads to:
+In contrast, the second vector field leads to the following
+connection matrix.
 
 ```julia
 julia> lc2, mvf2 = example_three_cm(2);
@@ -543,7 +544,8 @@ julia> full_from_sparse(cm2.matrix)
  0  0   0   0  0  0   0   0
 ```
 
-Finally, the third gradient vector field gives:
+Finally, the third gradient vector field gives the following
+connection matrix.
 
 ```julia
 julia> lc3, mvf3 = example_three_cm(3);
@@ -601,13 +603,13 @@ example with trivial connection matrix.
 
 The example is a combinatorial representation of the multiflow shown
 in the right panel of this figure, which features nonunique forward
-dynamics at the point labeled ``5``. Note that the underlying Lefschetz
+dynamics at the point labeled ``5.`` Note that the underlying Lefschetz
 complex is defined
 as the subset of the depicted simplicial complex, where the vertices
-``\mathrm{A}``, ``\mathrm{B}``, ``\mathrm{D}``, ``\mathrm{E}``, and
+``\mathrm{A},`` ``\mathrm{B},`` ``\mathrm{D},`` ``\mathrm{E},`` and
 ``\mathrm{F}`` have been removed. This Lefschetz complex `lc` and 
 the depicted multivector field `mvf` can be created using the
-function [`example_multiflow`](@ref):
+function [`example_multiflow`](@ref).
 
 ```@docs; canonical=false
 example_multiflow()
@@ -621,7 +623,7 @@ of the dynamical system, one cannot expect any particular
 heteroclinic to be present.
 
 The Morse decomposition of the system, and the associated 
-Conley indices encompass precisely the four critical edges:
+Conley indices encompass precisely the four critical edges.
 
 ```julia
 julia> cm.morse
@@ -643,7 +645,7 @@ Combined with the fact that the connection matrix is trivial,
 this means that the homology of the underlying Lefschetz
 complex `lc` is the sum of the Conley indices of the Morse
 sets. This can be confirmed using the function
-[`homology`](@ref):
+[`homology`](@ref).
 
 ```julia
 julia> homology(lc)
@@ -669,12 +671,12 @@ figure of the small Lefschetz complex with periodic orbit.
 
 On the complex, consider the multivector field depicted
 in the middle panel of this figure, which consists of the critical 
-cells ``\alpha`` and ``b``, as well as the two regular multivectors
-``\{ A, a \}`` and ``\{ B, c \}``. For this small example, one can
+cells ``\alpha`` and ``b,`` as well as the two regular multivectors
+``\{ A, a \}`` and ``\{ B, c \}.`` For this small example, one can
 easily determine the Morse decomposition, and it is shown in the
 rightmost panel. The example can be generated in
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-using the function [`example_small_periodicity`](@ref):
+using the function [`example_small_periodicity`](@ref).
 
 ```@docs; canonical=false
 example_small_periodicity()
@@ -682,7 +684,7 @@ example_small_periodicity()
 
 The function provides two different representations of the same
 Lefschetz complex, which only differ in the ordering of the 1-cells.
-This can be seen from the commands:
+This can be seen from the following commands.
 
 ```julia
 julia> print(lc1.labels)
@@ -709,12 +711,12 @@ pair*, which contains a cell and one of its faces of one dimension less.
 These two cells are then removed from the Lefschetz complex and the
 boundary is modified in such a way that the new smaller complex still
 has the same homology as the previous one. If in our above example
-one uses the reduction pair ``\{ B, c \}``, then the boundary matrix
+one uses the reduction pair ``\{ B, c \},`` then the boundary matrix
 of the reduced Lefschetz complex is the connection matrix `cm1`,
-while `cm2` is the result of using the reduction pair ``\{ A, a \}``.
+while `cm2` is the result of using the reduction pair ``\{ A, a \}.``
 These manipulations can be done in
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-using the function [`lefschetz_reduction`](@ref):
+using the function [`lefschetz_reduction`](@ref).
 
 ```julia
 julia> rc1 = lefschetz_reduction(lc1, "B", "c");
@@ -724,8 +726,8 @@ julia> rc2 = lefschetz_reduction(lc1, "A", "a");
 
 These two commands compute the reduced Lefschetz complexes `rc1`
 and `rc2` for the respective elementary reduction pairs ``\{ B, c \}``
-and ``\{ A, a \}``. As the following commands show, the
-first one leads to our earlier connection matrix `cm1`:
+and ``\{ A, a \}.`` As the following commands show, the
+first one leads to our earlier connection matrix `cm1`.
 
 ```julia
 julia> full_from_sparse(rc1.boundary)
@@ -740,7 +742,7 @@ julia> println(rc1.labels)
 ```
 
 Similarly, the connection matrix `cm2` is the result of the second
-reduction:
+reduction.
 
 ```julia
 julia> full_from_sparse(rc2.boundary)
@@ -771,15 +773,15 @@ by removing two vertices. In addition to the multivector field
 shown in the leftmost panel, we also consider two Forman vector
 fields. Notice that the multivector field has one multivector
 of size four, which is given by ``\{ \mathrm{C}, \mathrm{AC}, 
-\mathrm{BC}, \mathrm{ABC} \}``. This vector can be split into
+\mathrm{BC}, \mathrm{ABC} \}.`` This vector can be split into
 two Forman arrows, and in view of the required local closedness
 this can be achieved in precisely two ways. The splitting into
 the arrows ``\{ \mathrm{C}, \mathrm{AC} \}`` and ``\{ \mathrm{BC},
 \mathrm{ABC} \}`` gives the Forman vector field shown in the middle
 panel, while the one depicted in the rightmost panel uses the
 arrows ``\{ \mathrm{C}, \mathrm{BC} \}`` and ``\{ \mathrm{AC},
-\mathrm{ABC} \}``. These fields can be created using the
-function [`example_subdivision`](@ref):
+\mathrm{ABC} \}.`` These fields can be created using the
+function [`example_subdivision`](@ref).
 
 ```@docs; canonical=false
 example_subdivision()
@@ -823,7 +825,7 @@ julia> cm0.conley
  [0, 1, 0]
 ```
 
-The three connection matrices are as follows:
+The three connection matrices are as follows.
 
 ```julia
 julia> full_from_sparse(cm0.matrix)
@@ -870,12 +872,12 @@ as shown in the figure of the combinatorial Lorenz system.
 Notice that the underlying simplicial complex does not represent
 a manifold in this case, but rather a *branched manifold*. As
 indicated in this figure, the two triangles ``\mathbf{hin}`` and
-``\mathbf{hio}`` only intersect in the edge ``\mathbf{hi}``, and
-this edge is also contained in the third triangle ``\mathbf{chi}``.
+``\mathbf{hio}`` only intersect in the edge ``\mathbf{hi},`` and
+this edge is also contained in the third triangle ``\mathbf{chi}.``
 This system is a combinatorial version of the famous *Lorenz
 butterfly*, which is well-known for its chaotic behavior. The
 simplicial complex and the Forman vector field can be created
-using the function [`example_clorenz`](@ref):
+using the function [`example_clorenz`](@ref).
 
 ```@docs; canonical=false
 example_clorenz()
@@ -883,15 +885,15 @@ example_clorenz()
 
 The first of the above commands creates the simplicial complex `lc`
 and the Forman vector field `mvf`. These are then analyzed using
-the following commands:
+the following commands.
 
 * Using `cm = connection_matrix(lc, mvf, algorithm="DHL")` one
   can compute the connection matrix of the example. This connection
   matrix has two nonzero entries, which indicate connecting orbits
   from the index 1 critical cell ``\mathbf{bc}`` to each of the
   stable periodic orbits spanned by the vertices
-  ``\mathbf{h}``, ``\mathbf{g}``, ``\mathbf{m}`` and
-  ``\mathbf{i}``, ``\mathbf{j}``, ``\mathbf{p}``, respectively.
+  ``\mathbf{h},`` ``\mathbf{g},`` ``\mathbf{m}`` and
+  ``\mathbf{i},`` ``\mathbf{j},`` ``\mathbf{p},`` respectively.
 * The command `ms, ps = morse_sets(lc, mvf, poset=true)` shows,
   however, that there is more to this example. While the above
   connection matrix indicates only three isolated invariant
@@ -908,7 +910,7 @@ is comprised of all triangles, as well as all edges which are
 contained in at least two triangles. This set contains infinitely
 many periodic orbits. For any bi-infinite sequence of symbols ``L``
 and ``R`` there is a periodic orbit which loops around the left
-hole for ``L`` and around the right hole for ``R``, as one traverses
+hole for ``L`` and around the right hole for ``R,`` as one traverses
 the symbol sequence from left to right. Such behavior is one potential
 indicator for chaos. In fact, it was shown in [mrozek:wanner:21a](@cite)
 that it is possible to define a classical semiflow on the branched manifold
@@ -926,7 +928,7 @@ the Dunce hat.
 ![Forman chaos in the Dunce hat](img/exampleduncechaos.png)
 
 The required simplicial complex and Forman vector field can
-be created using the function [`example_dunce_chaos`](@ref):
+be created using the function [`example_dunce_chaos`](@ref).
 
 ```@docs; canonical=false
 example_dunce_chaos
@@ -937,21 +939,21 @@ and two Forman vector fields. The simplicial complex contains a
 minimal triangulation of the Dunce hat, which has 8 vertices,
 24 edges, and 17 triangles. The variable `vfG` returns a gradient
 vector field, as shown in the figure of the Forman chaos in the Dunce
-hat. This vector field has the three critical simplices ``\mathrm{1}``,
-``\mathrm{12}``,
-and ``\mathrm{128}``. Finally, the chaotic Forman vector field is
+hat. This vector field has the three critical simplices ``\mathrm{1},``
+``\mathrm{12},``
+and ``\mathrm{128}.`` Finally, the chaotic Forman vector field is
 returned in `vfC`. It is obtained from the gradient field by combining
 the two critical cells ``\mathrm{12}`` and ``\mathrm{128}`` into
 a Forman arrow, which is indicated in green in this figure. This
 reverses the flow between these two simplices. In more detail,
-the above example provides the following analysis:
+the above example provides the following analysis.
 
 * The command `homology(sc)` shows that the Dunce hat has the
   homology of a point, i.e., it is contractible.
 * The next command `cmG = connection_matrix(sc, vfG, algorithm="DHL")`
   determines the connection matrix for the gradient system. As the
   entry `cmG.labels` shows, the Morse sets are the three simplices
-  ``\mathrm{1}``, ``\mathrm{12}``, and ``\mathrm{128}``,
+  ``\mathrm{1},`` ``\mathrm{12},`` and ``\mathrm{128},``
   and the nontrivial entry in the connection matrix indicates
   at least one connection between the index ``2`` critical cell
   and the index ``1`` critical cell. In fact, there are three
@@ -959,7 +961,7 @@ the above example provides the following analysis:
 * The command `cmC = connection_matrix(sc, vfC, algorithm="DHL")` 
   computes the connection matrix. This time, the matrix is the
   zero matrix with one row and column, which correspond to the
-  stable critical cell ``\mathrm{1}``.
+  stable critical cell ``\mathrm{1}.``
 * But there is nontrivial dynamics, as the command
   `msC, psC = morse_sets(sc, vfC, poset=true)` demonstrates.
   It produces *two Morse sets*. In addition to the stable
@@ -979,11 +981,11 @@ One can see from the figure of the Forman chaos in the Dunce hat
 that the chaotic isolated invariant
 set for the Forman vector field `vfC` has two periodic orbits.
 Starting with the edge ``\mathrm{12}`` in the upper right, they
-both traverse the edges ``\mathrm{28}``, ``\mathrm{78}``,
-``\mathrm{68}``, ``\mathrm{56}``, and ``\mathrm{25}``. But while
+both traverse the edges ``\mathrm{28},`` ``\mathrm{78},``
+``\mathrm{68},`` ``\mathrm{56},`` and ``\mathrm{25}.`` But while
 the first periodic orbit then returns directly to ``\mathrm{12}``
 along the bottom edge, the second one moves first through
-``\mathrm{15}`` and ``\mathrm{14}``, before returning to
+``\mathrm{15}`` and ``\mathrm{14},`` before returning to
 ``\mathrm{12}`` along the left edge.
 
 ## Chaos in a Space with Torsion
@@ -996,13 +998,13 @@ field into an arrow, once obtains a Forman vector field with chaotic
 behavior. The simplicial complexes are based on the function
 [`simplicial_torsion_space`](@ref), and the Forman vector fields
 can be seen in the figure of the Forman chaos in a space with
-torsion for the cases ``n=3`` and ``n=4``.
+torsion for the cases ``n=3`` and ``n=4.``
 
 ![Forman chaos in a space with torsion](img/exampletorsionchaos.png)
 
 After specifying the torsion coefficient ``n`` and the field characteristic
-``p``, the underlying simplicial complex and the two Forman vector fields
-can be created using the function [`example_torsion_chaos`](@ref):
+``p,`` the underlying simplicial complex and the two Forman vector fields
+can be created using the function [`example_torsion_chaos`](@ref).
 
 ```@docs; canonical=false
 example_torsion_chaos
@@ -1017,27 +1019,27 @@ Forman vector field. It is obtained from the gradient field by combining
 the two critical cells ``\mathrm{0w0x}`` and ``\mathrm{0w0x1s}`` into
 a Forman arrow, which is indicated in green in this figure. Note that
 this reverses the flow between these two simplices. In the above
-example, we use ``n=3`` and ``p=7``.
+example, we use ``n=3`` and ``p=7.``
 
 The gradient Forman vector field `vfG` is then analyzed using the
-following commands:
+following commands.
 
-* The command `homology(sc)` shows that in the field ``GF(7)``, 
+* The command `homology(sc)` shows that in the field ``GF(7),`` 
   the space has the homology of a point.
 * The next command `cmG = connection_matrix(sc, vfG, algorithm="DHL")`
   determines the connection matrix for the gradient system. As the
   entry `cmG.labels` shows, the Morse sets are the three simplices
-  ``\mathrm{0w}``, ``\mathrm{0w0x}``, and ``\mathrm{0w0x1s}``,
+  ``\mathrm{0w},`` ``\mathrm{0w0x},`` and ``\mathrm{0w0x1s},``
   and the nontrivial entry in the connection matrix indicates
   three connections between the index ``2`` critical cell and
   the index ``1`` critical cell.
 
-The next commands analyze the chaotic Forman vector field `vfC`:
+The next commands analyze the chaotic Forman vector field `vfC`.
 
 * As before, the command `cmC = connection_matrix(sc, vfC, algorithm="DHL")` 
   computes the connection matrix. This time, the matrix is the
   zero matrix with one row and column, which correspond to the
-  stable critical cell ``\mathrm{0w}``.
+  stable critical cell ``\mathrm{0w}.``
 * But there is nontrivial dynamics, as the command
   `msC, psC = morse_sets(sc, vfC, poset=true)` demonstrates.
   It produces *two Morse sets*. In addition to the stable
@@ -1045,7 +1047,7 @@ The next commands analyze the chaotic Forman vector field `vfC`:
   with trivial index. This set exhibits chaotic behavior, and
   is shown in purple in the figure of the Forman chaos in a space
   with torsion. In the case
-  ``n = 3``, it consists of ``26`` simplices. In the general
+  ``n = 3,`` it consists of ``26`` simplices. In the general
   case, it will have ``12n - 10`` simplices.
 * The return variable `psC` gives the flow-induced order
   between the Morse sets, which shows that there are 
@@ -1056,7 +1058,7 @@ The next commands analyze the chaotic Forman vector field `vfC`:
 
 See the [full bibliography](@ref References) for a complete list
 of references cited throughout this documentation. This section cites
-the following references:
+the following references.
 
 ```@bibliography
 Pages = ["examples.md"]

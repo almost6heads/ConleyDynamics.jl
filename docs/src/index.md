@@ -122,7 +122,7 @@ If you use
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 please cite the JOSS paper [wanner:25a](@cite), which is available at
 [https://doi.org/10.21105/joss.08085](https://doi.org/10.21105/joss.08085).
-The BibTeX entry for this paper is:
+The BibTeX entry for this paper is as follows.
 
 ```bibtex
 @article{wanner:25a,

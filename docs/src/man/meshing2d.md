@@ -18,7 +18,7 @@ complexes is described in the [Visualization](@ref) chapter.
 ## [Loading the Required Packages](@id meshing2d_loading)
 
 `DelaunayTriangulation.jl` is a *weak dependency* of
-[ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl):
+[ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl).
 It is not installed together with
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 and the functions described in this chapter only become available once
@@ -32,7 +32,7 @@ Pkg.add("DelaunayTriangulation")
 
 Versions `1.x` of `DelaunayTriangulation.jl` are supported. In every
 Julia session which uses the functions of this chapter, both packages
-then have to be loaded:
+then have to be loaded.
 
 ```julia
 using DelaunayTriangulation
@@ -50,7 +50,7 @@ and `get_area` used below belong to `DelaunayTriangulation.jl` itself,
 which is why it has to be loaded with `using` to call them without the
 module prefix. If one of the above functions is called without loading
 `DelaunayTriangulation.jl`, Julia reports that no matching method
-exists:
+exists.
 
 ```julia
 using ConleyDynamics
@@ -72,7 +72,7 @@ The
 [DelaunayTriangulation.jl](https://github.com/JuliaGeometry/DelaunayTriangulation.jl)
 package computes Delaunay triangulations of planar point sets, optionally with
 constrained edges and boundary curves. Of the five functions provided by
-the extension, the following three form the basic workflow:
+the extension, the following three form the basic workflow.
 
 * [`delaunay_points_bnd_rectangle`](@ref) — initialise a point list and
   outer boundary for a rectangular domain,
@@ -91,7 +91,7 @@ and then convert the result with `delaunay_to_simplicial`.
 outer boundary. Its two arguments are vectors `bmin = [xmin, ymin]` and
 `bmax = [xmax, ymax]` giving the lower-left and upper-right corners. It
 returns a point list and a `bndcurve` in the format expected by the
-`boundary_nodes` keyword of `triangulate`:
+`boundary_nodes` keyword of `triangulate`.
 
 ```julia
 using DelaunayTriangulation
@@ -115,7 +115,7 @@ A finer triangulation of the underlying rectangle can be achieved by
 adding interior nodes to the list of points describing the boundary.
 This can be achieved with the function `delaunay_points_add_nodes`.
 For example, we can add twelve interior nodes to the above square
-using the following commands:
+using the following commands.
 
 ```julia
 newpoints = [-4 .+ 8 .* rand(2) for k in 1:12]   # 12 random points
@@ -159,7 +159,7 @@ treated as *open*.
 
 The function has two calling forms. The two-argument form initialises a
 fresh segment set and is convenient for the first constraint curve; the
-three-argument form extends an existing `segments::Set{Tuple{Int,Int}}`:
+three-argument form extends an existing `segments::Set{Tuple{Int,Int}}`.
 
 ```julia
 using DelaunayTriangulation
@@ -188,7 +188,7 @@ The resulting Delaunay triangulation is shown in the left panel of the
 figure of the Delaunay triangulations with constraint curves. In addition
 to the generated mesh, it also shows the two constraint curves in red and
 green. This plot was generated using the following
-commands:
+commands.
 
 ```julia
 using Plots
@@ -210,7 +210,7 @@ that the **curves do not intersect each other** and that each curve is
 satisfied, then
 [DelaunayTriangulation.jl](https://github.com/JuliaGeometry/DelaunayTriangulation.jl)
 will automatically remove some of the constraints. Consider for the
-example the following additional commands:
+example the following additional commands.
 
 ```julia
 # Open polygonal cut inside the domain
@@ -246,7 +246,7 @@ the constraint have been added to the interior nodes.
 After `triangulate`, `DelaunayTriangulation.jl` provides the function
 `refine!` to improve the quality of the triangulation. Passing `max_area`
 as a fraction of the total domain area and `min_angle` in degrees is a
-practical starting point:
+practical starting point.
 
 ```julia
 triarea1 = get_area(tri1)
@@ -264,7 +264,7 @@ triangulations of a square.
 ![Two refined Delaunay triangulations of a square](img/delaunayext3.png)
 
 We can also refine the second mesh from above, the one with the 
-bad constraint curve `badcut`:
+bad constraint curve `badcut`.
 
 ```julia
 triarea2 = get_area(tri2)
@@ -276,7 +276,7 @@ The resulting triangulation is shown in the right panel of the figure
 with two refined Delaunay triangulations of a square. Notice that while
 the nodes determining `badcut` are still part of the triangulation, the
 edge is not -- just as before. This figure was created using the
-following commands:
+following commands.
 
 ```julia
 p3 = plot_simplicial(sc3)
@@ -296,7 +296,7 @@ savefig(pcombined34, "delaunayext3.png")
 ### Complete Example
 
 The following self-contained snippet combines all three steps — bounding
-rectangle, two closed constraint curves, mesh refinement, and conversion:
+rectangle, two closed constraint curves, mesh refinement, and conversion.
 
 ```julia
 using Plots
@@ -359,13 +359,13 @@ programmatically and may share crossings or collinear overlaps --
 `delaunay_points_add_split_segs` provides a safe alternative.
 
 Internally it calls [`split_segments`](@ref), which computes the planar
-straight-line arrangement of the given segments: All crossings and collinear
+straight-line arrangement of the given segments. All crossings and collinear
 overlaps are resolved and the input segments are split at every intersection
 point, yielding a non-crossing set of sub-segments. These vertices and
 sub-segments are then appended to the existing point list and constraint-edge
 set exactly as `delaunay_points_add_segment` would.
 
-The function signature mirrors that of `delaunay_points_add_segment`: The
+The function signature mirrors that of `delaunay_points_add_segment`. The
 two-argument form initialises a fresh segment set, and the three-argument
 form extends an existing one. An optional keyword argument `verbose=true`
 prints a brief summary of the splitting process.
@@ -382,7 +382,7 @@ prints a brief summary of the splitting process.
     intersect the existing ones.
 
 The basic usage of [`delaunay_points_add_segment`](@ref) is illustrated in the
-following code segment:
+following code segment.
 
 ```julia
 using DelaunayTriangulation
@@ -418,7 +418,7 @@ by the mesh.
 
 The following more complex example with three mutually intersecting segments
 demonstrates that the function [`delaunay_points_add_split_segs`](@ref) also
-handles multiple simultaneous crossings correctly:
+handles multiple simultaneous crossings correctly.
 
 ```julia
 using DelaunayTriangulation
@@ -447,7 +447,7 @@ Delaunay triangulations with split constraint curves.
 The three intersection points (origin, and the two axis crossings with the
 diagonal) are automatically detected, and each input segment is split into
 two sub-segments at its crossings. This figure was created using the
-following commands:
+following commands.
 
 ```julia
 using Plots

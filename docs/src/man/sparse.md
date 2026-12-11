@@ -17,7 +17,7 @@ described in the following.
 ## Sparse Matrix Format
 
 Sparse matrices in this package have to be of the composite
-data type [`SparseMatrix`](@ref), which is structured as follows:
+data type [`SparseMatrix`](@ref), which is structured as follows.
 
 ```@docs; canonical=false
 SparseMatrix
@@ -25,15 +25,15 @@ SparseMatrix
 
 In this struct, the type `T` has to be either `Int` or `Rational{Int}`,
 depending on whether the sparse matrix is interpreted as a matrix
-with entries in the finite field ``GF(p)`` for some prime ``p``, or
+with entries in the finite field ``GF(p)`` for some prime ``p,`` or
 over the field of rationals, respectively. The data type has the
-following fields:
+following fields.
 
 - `nrow::Int` designates the number of rows.
 - `ncol::Int` gives the number of columns.
 - `char::Int` specifies the characteristic of
-  the underlying field ``F``. If `char=0`, then the field is the
-  rationals ``\mathbb{Q}``, and one has to have `T = Rational{Int}`.
+  the underlying field ``F.`` If `char=0`, then the field is the
+  rationals ``\mathbb{Q},`` and one has to have `T = Rational{Int}`.
   If, on the other hand, the finite field ``F = GF(p)`` is used,
   then `char=p` has to be a prime number. In this case, the data
   type of the matrix entries has to be `T = Int`.
@@ -61,8 +61,8 @@ field `rows` is not needed to uniquely determine the matrix. However,
 the type [`SparseMatrix`](@ref) is fundamental for almost every aspect
 of [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 as it is used to encode the incidence coefficient
-map ``\kappa``, and therefore also the matrix representation of the
-boundary operator ``\partial``. And for many operations on or queries
+map ``\kappa,`` and therefore also the matrix representation of the
+boundary operator ``\partial.`` And for many operations on or queries
 of Lefschetz complexes, one needs fast access to both the cells in
 the boundary and the coboundary of a given cells. While the boundary
 can easily be accessed via the field `columns`, the fast coboundary
@@ -80,14 +80,14 @@ The package provides a number of methods for creating sparse
 matrices with the data type [`SparseMatrix`](@ref). These are
 geared towards their usage within
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-and are therefore by no means exhaustive:
+and are therefore by no means exhaustive.
 
 - [`sparse_from_full`](@ref) is usually invoked in the form
   `A = sparse_from_full(AF, p=PP)`. The first input argument `AF`
   has to be a regular Julia integer matrix. This matrix is then
   converted to sparse format and returned as `A`. If the optional
   parameter `p` is omitted, the resulting sparse matrix is over
-  the rational numbers ``\mathbb{Q}``, otherwise it is over the
+  the rational numbers ``\mathbb{Q},`` otherwise it is over the
   finite field with characteristic `PP`.
 - [`full_from_sparse`](@ref) converts a given sparse matrix into
   a standard full matrix in Julia. The data type of the entries is
@@ -97,8 +97,8 @@ and are therefore by no means exhaustive:
   be mindful of the size of the sparse matrix!
 - [`sparse_from_lists`](@ref) creates a sparse matrix solely
   based on its nonzero entries and their locations. It expects
-  the following required input arguments, in the order they are
-  listed:
+  the following required input arguments, in the order in which
+  they are listed.
   - `nr::Int`: Number of rows
   - `nc::Int`: Number of columns
   - `tchar`: Field characteristic, which has to be 0 if
@@ -126,14 +126,14 @@ and are therefore by no means exhaustive:
   If the optional characteristic parameter specified and positive,
   then the matrix is considered over the finite field with
   characteristic `PP`, otherwise it is over the rationals
-  ``\mathbb{Q}``.
+  ``\mathbb{Q}.``
 - [`sparse_zero`](@ref) creates a sparse zero matrix.
   It is invoked as `A = sparse_zero(nr, nc, p=PP)`, and returns
   a sparse zero matrix `A` with `nr` rows and `nc` columns.
   If the optional characteristic parameter specified and positive,
   then the matrix is considered over the finite field with
   characteristic `PP`, otherwise it is over the rationals
-  ``\mathbb{Q}``.
+  ``\mathbb{Q}.``
 - [`sparse_diagonal`](@ref) creates a sparse diagonal matrix.
   The function is called as `sparse_diagonal(nr, nc, d, p=pp)`,
   and it creates a sparse matrix with `nr` rows and `nc` columns,
@@ -151,7 +151,7 @@ and are therefore by no means exhaustive:
 Of these methods, the function [`sparse_from_lists`](@ref)
 provides the easiest and quickest way to create a sparse
 matrix. In addition, it is also possible to combine given
-sparse matrices using the following functions:
+sparse matrices using the following functions.
 
 - [`sparse_hcat`](@ref) concatenates sparse matrices horizontally,
   as long as they have the same number of rows, and are all defined
@@ -190,7 +190,7 @@ sparse matrices using the following functions:
 ## Sparse Matrix Access
 
 Access to the entries of sparse matrices is provided via the
-following commands:
+following commands.
 
 - [`sparse_get_entry`](@ref) extracts the matrix entry `val`
   of the matrix `A` located in row `ri` and column `ci`, if it
@@ -232,7 +232,7 @@ the assignment.
 ## Elementary Matrix Operations
 
 The following commands perform the basic sparse matrix operations
-that are needed for the functionality of the package:
+that are needed for the functionality of the package.
 
 - [`sparse_add_column!`](@ref) is invoked using the form
   `sparse_add_column!(A,ci1,ci2,cn,cd)`, and it replaces the
@@ -323,7 +323,7 @@ implemented if they become necessary.
 Finally,
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 provides the following functions 
-for quickly extracting certain information from sparse matrices:
+for quickly extracting certain information from sparse matrices.
 
 - [`sparse_size`](@ref) is invoked as `size = sparse_size(A,dim)`,
   and it returns the number of rows if `dim=1`, or the number of

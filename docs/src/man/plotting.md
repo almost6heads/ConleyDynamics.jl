@@ -1,8 +1,8 @@
 # Visualization
 
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-provides two independent visualization backends for planar complexes:
-a *Luxor.jl-based* backend that produces PDF, PNG, or SVG files directly,
+provides two independent visualization backends for planar complexes,
+namely a *Luxor.jl-based* backend that produces PDF, PNG, or SVG files directly,
 and a *Plots.jl-based* backend that integrates with the Julia plotting
 ecosystem. In addition, complexes embedded in three dimensions, such as
 tetrahedral meshes, cubical complexes in space, and triangulated
@@ -23,7 +23,7 @@ coordinate vector for the vertices of the complex. The type of the
 image file is indicated by the filename ending.
 
 As a simple example, the following commands create a PDF image of a
-small simplicial complex together with its Morse sets:
+small simplicial complex together with its Morse sets.
 
 ```julia
 using ConleyDynamics
@@ -39,7 +39,7 @@ plot_planar_simplicial_morse(lc, coords, fname, cm.morse)
 For cubical complexes the workflow is analogous. The function
 [`get_cubical_coords`](@ref) extracts vertex coordinates from the
 cube labels, so no separate coordinate vector needs to be specified
-manually:
+manually.
 
 ```julia
 using ConleyDynamics
@@ -52,7 +52,7 @@ plot_planar_cubical(cc, coords, fname)
 Both families of Luxor functions also accept a [`EuclideanComplex`](@ref)
 as their first argument. In that case the coordinate vector can be omitted
 entirely. For example, the first of the above two plots can alternatively
-be created using the following commands:
+be created using the following commands.
 
 ```julia
 using ConleyDynamics
@@ -66,7 +66,7 @@ plot_planar_simplicial_morse(ec, fname, cm.morse)
 ## Plots-Based Plotting
 
 The [Plots.jl](https://github.com/JuliaPlots/Plots.jl) backend provides
-eight convenience functions:
+eight convenience functions.
 
 | Function | Description |
 |----------|-------------|
@@ -92,7 +92,7 @@ and it does not need to be installed unless you want to use the
 [Plots.jl](https://github.com/JuliaPlots/Plots.jl) backend. The eight
 functions above are stub definitions that become active only after
 [Plots.jl](https://github.com/JuliaPlots/Plots.jl) has been loaded.
-The required loading order is:
+The required loading order is as follows.
 
 ```julia
 using Plots
@@ -106,7 +106,7 @@ lazily. However, loading Plots first is the recommended order.
 
 All eight functions return a `Plots.Plot` object, so the full
 [Plots.jl](https://github.com/JuliaPlots/Plots.jl)
-interface applies: the result can be displayed with `display(p)`,
+interface applies. The result can be displayed with `display(p)`,
 saved with `savefig(p, "output.png")`, or composed with other plots.
 In particular, several plots can be combined in one plot, and it
 is possible to increase the plot resolution to generate high-quality
@@ -117,7 +117,7 @@ images. Some of this functionality is included in the examples below.
 The [Plots.jl](https://github.com/JuliaPlots/Plots.jl) backend works
 exclusively with [`EuclideanComplex`](@ref) objects, which carry
 embedded vertex coordinates. The simplest way to obtain such a
-complex is to pass `euclidean=true` when creating a complex:
+complex is to pass `euclidean=true` when creating a complex.
 
 ```julia
 ec, mvf = example_forman2d(euclidean=true)
@@ -148,7 +148,7 @@ complexes.
 
 As a first example, the following commands are used to create the
 simplicial complex and associated Forman vector field shown in the
-left panel of the figure with the sample Forman vector field plots:
+left panel of the figure with the sample Forman vector field plots.
 
 ```julia
 using Plots
@@ -182,7 +182,7 @@ contains both plots side-by-side. This
 was achieved directly using the
 [Plots.jl](https://github.com/JuliaPlots/Plots.jl) framework.
 One can combine both plots in a single one, change the resolution to
-`dpi = 300`, and then save the figure using the following commands:
+`dpi = 300`, and then save the figure using the following commands.
 
 ```julia
 pcombined = plot(sp, cp, layout=(1,2))
@@ -196,7 +196,7 @@ the keyword argument `pdim::Vector{Bool}` controls which dimensions
 of the simplicial or cubical complex are drawn. The three entries
 correspond to vertices (dimension 0), edges (dimension 1), and
 faces (dimension 2), respectively. For example, `pdim = [false,true,true]`
-suppresses vertices:
+suppresses vertices.
 
 ```julia
 p = plot_cubical(create_cubical_rectangle(4, 3, euclidean=true),
@@ -272,7 +272,7 @@ edges of the underlying simplicial complex are highlighted as well.
 ![Sample Morse plots using `Plots.jl`](img/plots_morse.png)
 
 The same vector field can also be analyzed using a cubical complex with
-randomly perturbed vertex locations:
+randomly perturbed vertex locations.
 
 ```julia
 cc  = create_cubical_rectangle(40, 40, randomize=0.4, euclidean=true);
@@ -296,8 +296,8 @@ figure of the color palette for Conley indices.
 All of these colors are taken from *Paul Tol's qualitative palette*,
 which is designed for colorblind-friendly data visualization.
 
-As before, both plots `pls` and `plc` where combined side-by-side,
-and then printed:
+As before, both plots `pls` and `plc` were combined side-by-side,
+and then printed.
 
 ```julia
 pcombined = plot(pls, plc, layout=(1,2))
@@ -326,7 +326,7 @@ multivector as a single colored region. The region geometry is
 computed as an inflated convex hull of the cell barycenters, so
 adjacent multivectors are visually separated by a visible gap.
 
-As a first example, consider the following code snippet:
+As a first example, consider the following code snippet.
 
 ```julia
 using Plots
@@ -442,7 +442,7 @@ the `mvfcolor` palette.
 ### Plotting a Single Multivector
 
 The [`plot_simplicial_mv`](@ref) and [`plot_cubical_mv`](@ref)
-functions highlight a single multivector on the complex background:
+functions highlight a single multivector on the complex background.
 
 ```julia
 using Plots
@@ -459,7 +459,7 @@ display(p1)
 
 ![Plotting a single multivector or locally closed set](img/plots_single_mv.png)
 
-Cell labels (strings) are also accepted in place of integer indices:
+Cell labels (strings) are also accepted in place of integer indices.
 
 ```julia
 lcset = ["ADE", "AE", "DE", "E", "EF", "FJ", "F"]
@@ -481,7 +481,7 @@ complexes created by [`create_cubical_box`](@ref), or triangulated
 surfaces, are visualized with the [Makie.jl](https://docs.makie.org)
 plotting ecosystem. Makie supports interactive three-dimensional
 graphics with depth ordering and transparency, which the planar
-backends above cannot provide. The table below lists the available functions:
+backends above cannot provide. The table below lists the available functions.
 
 | Function | Description |
 |:---------|:------------|
@@ -501,13 +501,13 @@ and returns it. The variant with a trailing exclamation mark, such as
 [`plot_simplicial3d!`](@ref), draws into an existing Makie axis, which
 allows several plots to be combined in one figure or one axis. The
 simplicial and cubical functions accept the same arguments. They differ
-only in the way two-dimensional cells are drawn: Triangles are drawn as
+only in the way two-dimensional cells are drawn. Triangles are drawn as
 they are, while squares are split into two triangles.
 
 ### Makie Backends
 
 Makie itself only describes plots. To display or save them, one of its
-*backends* has to be loaded:
+*backends* has to be loaded.
 
 * [GLMakie](https://docs.makie.org/stable/explanations/backends/glmakie)
   opens interactive windows, in which plots can be rotated with the
@@ -526,7 +526,7 @@ Makie itself only describes plots. To display or save them, one of its
 All three backends load `Makie.jl`, which is a weak dependency of
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 and the plotting functions become available as soon as one of them has
-been loaded:
+been loaded.
 
 ```julia
 using GLMakie          # or CairoMakie, or WGLMakie
@@ -564,7 +564,7 @@ The function [`plot_simplicial3d`](@ref) draws a complex embedded in
 three dimensions. For a tetrahedral mesh, it shows the boundary surface
 of the union of all tetrahedra, semi-transparent, together with its
 edges. The following commands create a mesh of a box with
-[`tetgen_mesh`](@ref) and plot it:
+[`tetgen_mesh`](@ref) and plot it.
 
 ```julia
 using TetGen
@@ -578,7 +578,7 @@ fig = plot_simplicial3d(ec)
 
 The result is shown in the left panel of the figure with three plots
 of a tetrahedral mesh. The appearance can be changed with a number of
-optional arguments:
+optional arguments.
 
 * `pdim::Vector{Bool}`: which cell dimensions are drawn. The four
   entries correspond to vertices, edges, two-dimensional cells which are
@@ -603,7 +603,7 @@ optional arguments:
   of the complex.
 
 The plain variants additionally accept the following arguments, which
-determine the figure:
+determine the figure.
 
 * `axis`: the type of the axis. The default `:scene` creates an
   `LScene`, a plain three-dimensional scene without axis decorations,
@@ -613,7 +613,7 @@ determine the figure:
 * `size`: the size of the figure in pixels, by default `(800,600)`.
 
 The middle and right panels of the same figure illustrate some of these
-options:
+options.
 
 ```julia
 fig2 = plot_simplicial3d(ec; clip=([-1,-1,-1], 0.0), pdim=[true,true,true,true],
@@ -672,7 +672,7 @@ The variants with an exclamation mark draw into an existing axis, which
 is passed as the first argument. This makes it possible to arrange
 several plots in one figure, as in all the figures of this section, or
 to overlay several plots in one axis. The figure with three plots of a
-tetrahedral mesh was created with the following commands:
+tetrahedral mesh was created with the following commands.
 
 ```julia
 using CairoMakie
@@ -713,7 +713,7 @@ constructor or changed later, for example with `ax1.azimuth = 0.3*pi`.
 
 The plain variants return the figure, and the axis they created can be
 retrieved with `content(fig[1,1])`. This allows the plain variants to be
-combined with the other functions as well:
+combined with the other functions as well.
 
 ```julia
 fig = plot_simplicial3d(ec; axis=:axis3)
@@ -728,7 +728,7 @@ cells, given by their indices or labels, into an existing axis. It is
 the basic building block of all the plotting functions of this section,
 and it is the tool of choice for constraint surfaces, exit sets, or the
 result of any computation that returns cells. Cells are drawn according
-to their dimension:
+to their dimension.
 
 * Three-dimensional cells are drawn by the boundary surface of their
   union (or by all their faces if `hull_only=false`).
@@ -743,9 +743,9 @@ The optional arguments are `color` (default `:darkorange`), `alpha`
 (default `1.0`), `pdim` (by default all dimensions are drawn),
 `hull_only`, `clip`, `linewidth` (default `4`), and `markersize`. As an
 example, the following commands plot a triangulated torus surface and
-three cell subsets on it: the edges of a meridian circle, a band of
+three cell subsets on it, namely the edges of a meridian circle, a band of
 triangles, and the first three cells of the complex, which are vertices
-selected by their labels:
+selected by their labels.
 
 ```julia
 Vt, Tt = trisurface_torus([0,0,0], 2.0, 0.7, 36, 12)
@@ -786,7 +786,7 @@ The functions [`plot_simplicial3d_morse`](@ref) and
 background, and every Morse set in its own color on top of it. Each
 Morse set is drawn as described for [`plot_cells3d!`](@ref) above. The
 following example uses the vector field from the documentation of
-[`create_spatial_mvf`](@ref):
+[`create_spatial_mvf`](@ref).
 
 ```julia
 function samplevf(x::Vector{Float64})
@@ -813,7 +813,7 @@ of the saddle contains only six of its fourteen faces.
 
 ![Morse sets of a vector field on a tetrahedral mesh](img/makie3d_morse.png)
 
-The optional arguments are:
+The optional arguments are as follows.
 
 * `ci::Bool`: if `true`, the Morse sets are colored by their Conley
   index, with the same colors as in the planar plots, see the
@@ -837,7 +837,7 @@ The optional arguments are:
 The Morse sets can be given as cell indices or as labels, i.e., as a
 `Vector{Vector{Int}}` or a `Vector{Vector{String}}`, and in particular
 the field `morse` of the result of [`connection_matrix`](@ref) can be
-passed directly. The functions are not restricted to Morse sets: Any
+passed directly. The functions are not restricted to Morse sets. Any
 collection of cell subsets can be plotted, such as isolated invariant
 sets or isolating blocks.
 
@@ -853,7 +853,7 @@ complete multivector field. Every multivector with at least two cells is
 drawn in its own color, and singletons are omitted. The colors are
 chosen by a greedy coloring, so that adjacent multivectors receive
 different colors whenever possible. Since the multivectors cover the
-whole complex, these plots are mostly useful together with clipping:
+whole complex, these plots are mostly useful together with clipping.
 
 ```julia
 mvlargest = mvf[argmax(length.(mvf))]
@@ -890,7 +890,7 @@ same optional arguments. Cubical complexes are usually created with
 mapped to the region of interest with
 [`convert_spatial_coordinates`](@ref). The following commands plot a
 small cubical complex with its vertices, and the multivector field of
-the sample vector field from above, clipped at the plane `z = 0`:
+the sample vector field from above, clipped at the plane `z = 0`.
 
 ```julia
 lc, coords = create_cubical_box(6, 4, 4)
@@ -907,7 +907,7 @@ diagonal along which a square is split is not drawn, since it is not an
 edge of the complex, but it can be visible in the shading of
 semi-transparent squares. For a larger example, we return to the
 three-dimensional projection of the Allen-Cahn equation discussed in the
-section [Analysis of a Spatial System](@ref):
+section [Analysis of a Spatial System](@ref).
 
 ```julia
 function allencahn3d(x::Vector{Float64})
@@ -931,14 +931,14 @@ msa  = morse_sets(eca, mvfa)
 fig3 = plot_cubical3d_morse(eca, msa; ci=true)
 ```
 
-The Morse decomposition consists of seven Morse sets: two attracting
+The Morse decomposition consists of seven Morse sets, namely two attracting
 equilibria, two equilibria with one-dimensional unstable manifolds, two
 equilibria with two-dimensional unstable manifolds, and the trivial
 equilibrium, whose unstable manifold is
 three-dimensional. The three plots are shown in the figure of the
 cubical complexes in three dimensions. In the right panel, the colors of
 the Conley indices immediately identify the
-index of each equilibrium: the attractors are dark blue, the Morse sets
+index of each equilibrium. The attractors are dark blue, the Morse sets
 with index `[0,1,0,0]` are sand-colored, the ones with index `[0,0,1,0]`
 are green, and the trivial equilibrium is purple. Note that one of the
 two green Morse sets is hidden behind a sand-colored one in this view.
@@ -950,7 +950,7 @@ helps to see all Morse sets.
 ### Practical Tips
 
 The following remarks summarize the experience gained with the figures
-in this manual:
+in this manual.
 
 * **Transparency.** CairoMakie sorts the triangles of a single plot
   object by depth, but it draws different plot objects in the order in

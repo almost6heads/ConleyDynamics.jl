@@ -24,7 +24,7 @@ consider the planar ordinary differential equation given by
 
 The dynamics of this system is characterized by the existence of a global
 attractor in the shape of a closed disk. Inside the attractor, there are
-nine different Morse sets:
+nine different Morse sets.
 
 - The origin is an equilibrium of index 2, i.e., it is an unstable
   stationary state with a two-dimensional unstable manifold.
@@ -71,8 +71,8 @@ ec.ncells
 ```
 
 The integer in the output gives the number of cells in the created Lefschetz
-complex ``X``. Note that we are using a Delaunay triangulation over an initial
-box of size ``300 \times 300``, where the target triangle size is about 5.
+complex ``X.`` Note that we are using a Delaunay triangulation over an initial
+box of size ``300 \times 300,`` where the target triangle size is about 5.
 This box is then rescaled to cover the above square. We would like to point
 out that in the above form, the commands produce a `EuclideanComplex`, which
 has the coordinates of all cells embedded. We can then create a multivector
@@ -102,9 +102,9 @@ complete Morse decomposition, we would only like to consider a
 part of it. This can be done as long as we restrict our attention
 to an *interval in the Morse decomposition*. Such an interval
 ``\mathcal{I}`` can be created from a selection ``\mathcal{S}``
-of the Morse sets in the following way:
+of the Morse sets in the following way.
 
-- In addition to the Morse sets in ``\mathcal{S}``, the interval
+- In addition to the Morse sets in ``\mathcal{S},`` the interval
   ``\mathcal{I}`` contains all Morse sets that lie between two
   Morse sets in ``\mathcal{S}`` with respect to the poset order
   underlying the Morse decomposition. Recall that this poset order
@@ -115,13 +115,13 @@ of the Morse sets in the following way:
 With every interval ``\mathcal{I}`` of the Morse decomposition one
 can assign a smallest isolated invariant set ``X_{\mathcal{I}}
 \subset X`` which describes the complete dynamics within and
-between the Morse sets in ``\mathcal{I}``. In fact, in can be
-characterized as follows:
+between the Morse sets in ``\mathcal{I}.`` In fact, in can be
+characterized as follows.
 
 - The set ``X_{\mathcal{I}}`` consists of all cells in the 
   underlying Lefschetz complex ``X`` through which one can find
   a solution which originates in one Morse set of ``\mathcal{I}``
-  and ends in another Morse set of ``\mathcal{I}``, where the
+  and ends in another Morse set of ``\mathcal{I},`` where the
   two involved Morse sets can be the same. In other words, one
   needs to combine the interval Morse sets with all *connecting
   orbits* between them.
@@ -135,7 +135,7 @@ consists of the five Morse sets corresponding to all unstable
 equilibrium solutions, while the second one considers the
 four index 1 and the four stable stationary states. The
 associated isolated invariant sets for these two intervals
-can be computed as follows:
+can be computed as follows.
 
 ```@example Cmorseinterval
 subset1 = findall(x -> x[2]+x[3]>0, conleyindices);
@@ -148,13 +148,13 @@ ecsub2 = morse_interval(ec, mvf, morsedecomp[subset2]);
 The output shows that we have in fact extracted five and eight
 Morse sets, respectively. It also shows that the Lefschetz
 complexes corresponding to these two isolated invariant sets
-are much smaller than ``X``.
+are much smaller than ``X.``
 
 So far, we have just determined the collections of cells that 
 correspond to the two isolated invariant sets for these intervals.
 We can now restrict the combinatorial dynamics to these subsets. 
 Note that since they are both isolated invariant sets, they are
-locally closed in ``X``, and therefore the restrictions provide
+locally closed in ``X,`` and therefore the restrictions provide
 us with two new Lefschetz complexes `ecr1` and `ecr2`, which have
 the type `EuclideanComplex`, along with induced multivector
 fields `mvfr1` and `mvfr2`, respectively. In
@@ -202,7 +202,7 @@ decomposition intervals can also be visualized in
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl).
 For this, recall that the function [`plot_planar_simplicial_morse`](@ref)
 can plot an underlying simplicial complex together with any collection
-of cell subsets. For our purposes, we use the following commands:
+of cell subsets. For our purposes, we use the following commands.
 
 ```julia
 show1 = [[ecr1.labels]; cmr1.morse];
@@ -226,7 +226,7 @@ supports of the two Morse intervals on the whole triangulation.
 
 The figure of the interval support for the first interval shows the
 five Morse sets surrounding the stationary
-states at the origin and at ``(\pm 1/2, \pm 1/2)``. In addition, it
+states at the origin and at ``(\pm 1/2, \pm 1/2).`` In addition, it
 highlights the support of the isolated invariant set associated with
 this Morse decomposition interval. One can clearly see rough outer
 approximations for the four heteroclinics which start at the origin
@@ -254,7 +254,7 @@ the correct coordinate information for plotting automatically embedded
 also in the restricted complexes. Therefore, it is possible to only
 plot these restricted complexes, together with their Morse sets. For
 this, one just has to change the first argument in each of the above
-two plot commands as follows:
+two plot commands as follows.
 
 ```julia
 show3 = cmr1.morse;
@@ -365,7 +365,7 @@ In the above example we used the original fixed cubical grid,
 which is just a scaled version of the grid on the integer
 lattice. It is also possible to work with a *randomized
 grid*, in which the coordinates of the vertices are randomly
-perturbed. This can be achieved with the following commands:
+perturbed. This can be achieved with the following commands.
 
 ```julia
 nR = 75
@@ -380,7 +380,7 @@ plot_planar_cubical_morse(lcR, coordsRN, fnameR, cmR.morse, pv=true, vfac=1.1, h
 ![Morse sets of the planar circles vector field via randomized cubes](img/cubicalcirclesR.png)
 
 To constrast the above example with the use of a Delaunay triangulation,
-we reanalyze the vector field in the following way:
+we reanalyze the vector field in the following way.
 
 ```julia
 lc2, coords2 = create_simplicial_delaunay(400, 400, 10, 30, p=2)
@@ -463,8 +463,8 @@ then the three coefficients of the approximating sum satisfy the
 above three-dimensional ordinary differential equation. Thus, this
 system provides a model for the dynamics of the partial differential
 equation, at least for sufficiently small values of the parameter
-``\lambda``. It can be implemented in Julia using the following
-commands:
+``\lambda.`` It can be implemented in Julia using the following
+commands.
 
 ```julia
 function allencahn3d(x::Vector{Float64})
@@ -481,9 +481,9 @@ function allencahn3d(x::Vector{Float64})
 end
 ```
 
-Notice that for our example we use the parameter value ``\lambda = 3\pi``.
+Notice that for our example we use the parameter value ``\lambda = 3\pi.``
 In this particular case, one can show numerically that the system has seven
-equilibrium solutions. These are approximately given as follows:
+equilibrium solutions. These are approximately given as follows.
 
 - Two equilibria ``\pm(1.45165, \; 0, \; 0.24396)`` of index 0.
 - Two equilibria ``\pm(0, \; 1.09796, \; 0)`` of index 1.
@@ -502,7 +502,7 @@ mvf = create_spatial_mvf(lc, coordsN, allencahn3d);
 ```
 
 These commands create a cubical box of size ``25 \times 25 \times 25``
-which covers the region ``[-1.8,1.8] \times [-1.5,1.5] \times [-1.0,1.0]``.
+which covers the region ``[-1.8,1.8] \times [-1.5,1.5] \times [-1.0,1.0].``
 In addition, we construct a multivector field `mvf` which encapsulates
 the possible dynamics of the system. After these preparations, the Morse
 decomposition can be computed via
@@ -522,7 +522,7 @@ matrix.
 
 To see whether the above commands did indeed find the correct dynamical
 behavior, we first inspect the computed Conley indices of the Morse
-sets:
+sets.
 
 ```julia
 julia> cmi.conley
@@ -538,7 +538,7 @@ julia> cmi.conley
 
 Clearly, these are the correct indices based on our numerical information 
 concerning the stationary states of the system. The connection matrix 
-is given by:
+is as follows.
 
 ```julia
 julia> full_from_sparse(cmi.matrix)
@@ -564,8 +564,8 @@ states.
 
 The location of the computed Morse sets is illustrated in the
 figure of the dynamics of the Allen-Cahn model, which shows the
-Morse sets as colored cubes and uses ``x``, ``y``, and ``z`` instead
-of the variable names ``x_1``, ``x_2``, and ``x_3``, respectively.
+Morse sets as colored cubes and uses ``x,`` ``y,`` and ``z`` instead
+of the variable names ``x_1,`` ``x_2,`` and ``x_3,`` respectively.
 Notice that while the stationary states of index 0, 2, and 3 are
 all well-localized, this cannot be said about the two equilibria
 of index 1. The computed enclosures for the latter two are elongated
@@ -600,7 +600,7 @@ associated Matlab code can be found at [isoblockval:website](@cite).
 
 See the [full bibliography](@ref References) for a complete list
 of references cited throughout this documentation. This section cites
-the following references:
+the following references.
 
 ```@bibliography
 Pages = ["flowexamples.md"]

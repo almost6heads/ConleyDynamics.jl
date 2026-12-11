@@ -390,6 +390,64 @@ Plots.scatter!(p2, ang3, theta3[verts3], markersize=3, markerstrokewidth=0,
 p = Plots.plot(p1, p2, layout=(1, 2), size=(900, 450))
 savefig(p, joinpath(imgdir, "coh_circular_annulus.png"))
 
+# The relaxation picture: all vertices start at the angle zero, and in
+# every step each vertex moves to the average of its neighbors, where a
+# neighbor across the wall counts one turn ahead or behind (Jacobi
+# iteration for the normal equations)
+
+function circ_relax(ec, cells, alpha, nsteps)
+    #
+    # Run nsteps Jacobi steps from zero, and return the circular
+    # coordinates on all cells of the closed set cells
+    #
+    verts = [k for k in cells if ec.dimensions[k] == 0]
+    nbrs = Dict(v => Tuple{Int,Float64}[] for v in verts)
+    for k in cells
+        ec.dimensions[k] == 1 || continue
+        bd = sparse_get_nz_column(ec.boundary, k)
+        bcol = sparse_get_column(ec.boundary, k)
+        w, v = bd[bcol[bd] .== 1][1], bd[bcol[bd] .!= 1][1]
+        a = alpha[k] == 2 ? -1.0 : Float64(alpha[k])
+        push!(nbrs[v], (w, a))
+        push!(nbrs[w], (v, -a))
+    end
+    f = Dict(v => 0.0 for v in verts)
+    for _ in 1:nsteps
+        f = Dict(v => sum(f[u] + a for (u, a) in nbrs[v]) / length(nbrs[v])
+                 for v in verts)
+    end
+    theta = fill(NaN, ec.ncells)
+    for k in cells
+        vs = ec.dimensions[k] == 0 ? [k] :
+             unique(reduce(vcat, [sparse_get_nz_column(ec.boundary, e)
+                                  for e in sparse_get_nz_column(ec.boundary, k)];
+                           init=sparse_get_nz_column(ec.boundary, k)))
+        vs = [u for u in vs if ec.dimensions[u] == 0]
+        vals = [f[u] for u in vs]
+        theta[k] = mod(atan(sum(sinpi.(2 .* vals)), sum(cospi.(2 .* vals))) /
+                       (2pi), 1.0)
+    end
+    return theta
+end
+
+relaxsteps = (0, 10, 100, 2000)
+panels = []
+for ns in relaxsteps
+    thetar = circ_relax(ec3, annulus3, sparse_get_column(cgens3[2], 1), ns)
+    vr = [v for v in annulus3 if ec3.dimensions[v] == 0]
+    println("relaxation after ", ns, " steps, spread against theta: ",
+            circ_spread(thetar[vr], theta3[vr]))
+    title = ns == 0 ? "start" : (ns == last(relaxsteps) ? "equilibrium" :
+                                 "$ns steps")
+    pr = Plots.plot(aspect_ratio=:equal, framestyle=:none, legend=false,
+                    title=title, titlefontsize=11)
+    gen_plot_values(ec3, annulus3, thetar, cmap, p=pr)
+    Plots.plot!(pr, xs, ys, linecolor=:black, linewidth=3)
+    push!(panels, pr)
+end
+p = Plots.plot(panels..., layout=(1, 4), size=(1200, 330))
+savefig(p, joinpath(imgdir, "coh_circular_relax.png"))
+
 # ------------------------------------------------------------------
 # Example 7: Circular coordinates on the torus
 # ------------------------------------------------------------------
@@ -397,7 +455,7 @@ savefig(p, joinpath(imgdir, "coh_circular_annulus.png"))
 println("\n=== Example 7: circular coordinates on the torus ===")
 
 n = 12
-tlab(v) = join(lpad.(string.(mod.(v, n)), 2, '0'), ".")
+tlab(v) = join(Char.(Int('A') .+ mod.(v, n)))
 tlabels = [tlab([i, j]) for i in 0:n-1 for j in 0:n-1]
 tsimplices = Vector{Vector{String}}()
 tpos = Vector{Vector{Vector{Float64}}}()
@@ -452,10 +510,15 @@ for j in 1:2
             round.([thetat[j][t2.indices[l]] for l in vloop], digits=3))
 end
 
+# The figure: both coordinates, each with its cocycle in black. An edge
+# on the periodic boundary of the square is drawn on both sides.
+
 panels = []
 for j in 1:2
     pt = Plots.plot(aspect_ratio=:equal, framestyle=:none, legend=false,
                     title="theta $j", titlefontsize=11)
+    cedges = Set(sparse_get_nz_column(cgenst[2], j))
+    xs, ys = Float64[], Float64[]
     for (s, pos) in zip(tsimplices, tpos)
         vals = [thetat[j][t2.indices[v]] for v in s]
         cm = mod(atan(sum(sinpi.(2 .* vals)), sum(cospi.(2 .* vals))) /
@@ -464,7 +527,14 @@ for j in 1:2
         Plots.plot!(pt, [q[1] for q in pos[[1, 2, 3, 1]]],
                     [q[2] for q in pos[[1, 2, 3, 1]]], seriestype=:shape,
                     fillcolor=col, linecolor=:gray40, linewidth=0.3)
+        for (a, b) in ((1, 2), (2, 3), (1, 3))
+            e = t2.indices[join(sort([s[a], s[b]]))]
+            e in cedges || continue
+            push!(xs, pos[a][1], pos[b][1], NaN)
+            push!(ys, pos[a][2], pos[b][2], NaN)
+        end
     end
+    Plots.plot!(pt, xs, ys, linecolor=:black, linewidth=3)
     push!(panels, pt)
 end
 p = Plots.plot(panels..., layout=(1, 2), size=(900, 450))

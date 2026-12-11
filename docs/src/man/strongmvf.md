@@ -37,7 +37,7 @@ current version of the package.
 
 Let ``\varphi`` be a flow on a compact region ``\mathbf{X}`` in phase
 space, and let ``\mathcal{X}`` be a cellular decomposition of
-``\mathbf{X}``, such as a triangulation. For a point ``x``, let
+``\mathbf{X},`` such as a triangulation. For a point ``x,`` let
 ``\mathrm{fti}(x)`` denote the collection of all cells whose interiors
 are visited by the solution through ``x`` at arbitrarily small positive
 times. For every cell ``\sigma`` through which the flow does not leave
@@ -49,17 +49,17 @@ the region, the *immediate future* of ``\sigma`` is then defined as
      \bigcup_{\tau \in \mathrm{fti}(x)} \mathrm{Star}\,\tau ,
 ```
 
-where ``\mathring{\sigma}`` denotes the interior of the cell ``\sigma``,
+where ``\mathring{\sigma}`` denotes the interior of the cell ``\sigma,``
 and where the *star* ``\mathrm{Star}\,\tau`` of a cell ``\tau`` is the
 collection of all cells which have ``\tau`` as a face, including ``\tau``
-itself. The star is the smallest open set which contains ``\tau``, i.e.,
-the open hull of ``\{\tau\}``, and it can be computed with
+itself. The star is the smallest open set which contains ``\tau,`` i.e.,
+the open hull of ``\{\tau\},`` and it can be computed with
 [`lefschetz_openhull`](@ref). In other words, the immediate future is
 the union of the stars of all cells which solutions starting in
 ``\sigma`` enter at arbitrarily small positive times, i.e., the smallest
 open collection of cells which contains all of these cells. The set
 ``D_\sigma = \{\sigma\} \cup \mathrm{Ift}(\sigma)`` is called the
-*dynamical transition* of ``\sigma``. It describes in a set-valued way
+*dynamical transition* of ``\sigma.`` It describes in a set-valued way
 where the flow can go from the cell ``\sigma`` in short forward time. For
 example, if an edge of a planar triangulation is crossed transversally by
 the flow, then its immediate future consists of the triangle into which
@@ -67,14 +67,14 @@ the flow enters, while the immediate future of an edge at which the flow
 is tangent can contain both adjacent triangles.
 
 !!! tip "Definition: Accumulating multivector field"
-    Let ``\varphi`` be a flow on ``\mathbf{X}``, and let ``\mathcal{X}``
+    Let ``\varphi`` be a flow on ``\mathbf{X},`` and let ``\mathcal{X}``
     be a cellular decomposition of ``\mathbf{X}`` as above. A multivector
     field ``\mathcal{V}`` on ``\mathcal{X}`` is called *accumulating* with
-    respect to the flow ``\varphi``, if every multivector
+    respect to the flow ``\varphi,`` if every multivector
     ``V \in \mathcal{V}`` contains the immediate futures of all of its
-    cells with respect to ``\varphi``, i.e., if
+    cells with respect to ``\varphi,`` i.e., if
     ``\mathrm{Ift}(\sigma) \subset V`` holds for every cell
-    ``\sigma \in V``.
+    ``\sigma \in V.``
 
 Thus, in an accumulating multivector field, every cell together with all
 cells that can be reached from it in short forward time lie in a single
@@ -108,7 +108,7 @@ top-dimensional cells, into which the flow can enter from `c`. Cells
 through which the flow leaves the region do not appear in the list, and
 the trivial transitions of the toplexes are omitted as well. It suffices
 to list the toplexes, since every cell of ``\mathrm{Ift}(c)`` lies between
-`c` and one of the toplexes in ``\mathrm{Ift}(c)``. Thus, these cells are
+`c` and one of the toplexes in ``\mathrm{Ift}(c).`` Thus, these cells are
 added automatically when the transitions are turned into locally closed
 multivectors. The dynamical transitions of the *reversed* flow, which
 approximate the *immediate past* ``\mathrm{Ipt}(\sigma)`` of the cells,
@@ -118,7 +118,7 @@ transitions are consistent with each other.
 
 We illustrate these functions with an example which is included in the
 package. The function [`example_ouroboros`](@ref) returns a small
-triangulation of the rectangle ``[0,4] \times [0,5]``, together with a
+triangulation of the rectangle ``[0,4] \times [0,5],`` together with a
 planar vector field which points toward the center of the rectangle,
 except near a few edges, where it has been modified. The forward and
 backward transitions are computed via
@@ -172,11 +172,11 @@ panel shows a set ``N`` which resembles it.
 
 Consider a planar flow which is directed radially inward toward the
 center, as indicated by the green arrows, and the lightly shaded set
-``N``. This set is a curved strip which winds around the center once, and
+``N.`` This set is a curved strip which winds around the center once, and
 whose head touches its tail at a single point, the blue vertex. The inner
 boundary of the strip, together with the segment which forms the end of
-the head, constitutes the exit set ``N^-``, which is closed and shown in
-blue. The outer boundary of the strip forms the entry set ``N^+``, which
+the head, constitutes the exit set ``N^-,`` which is closed and shown in
+blue. The outer boundary of the strip forms the entry set ``N^+,`` which
 is shown in vermillion, and the two sets intersect only at the black
 vertex. Every boundary point of ``N`` is an exit or an entry point, and
 therefore ``N`` is an isolating block. However, the outer boundary of the
@@ -233,20 +233,20 @@ on all cells except the entrance cells.
 !!! tip "Definition: Backward accumulating multivector field"
     A multivector field ``\mathcal{W}`` on the cells which are not
     entrance cells is called *backward accumulating* with respect to the
-    flow ``\varphi``, if every multivector ``W \in \mathcal{W}`` contains
-    the immediate pasts of all of its cells with respect to ``\varphi``,
+    flow ``\varphi,`` if every multivector ``W \in \mathcal{W}`` contains
+    the immediate pasts of all of its cells with respect to ``\varphi,``
     i.e., if ``\mathrm{Ipt}(\sigma) \subset W`` holds for every cell
-    ``\sigma \in W``.
+    ``\sigma \in W.``
 
 !!! tip "Definition: Strongly accumulating multivector field"
     A multivector field ``\mathcal{V}`` which is accumulating with
     respect to the flow ``\varphi`` is called *strongly accumulating* with
-    respect to ``\varphi``, if there exists a multivector field
+    respect to ``\varphi,`` if there exists a multivector field
     ``\mathcal{V}^*`` which is backward accumulating with respect to
-    ``\varphi``, and such that the multivectors of ``\mathcal{V}``
+    ``\varphi,`` and such that the multivectors of ``\mathcal{V}``
     and of ``\mathcal{V}^*`` contain exactly the same groups of toplexes.
     In this case, ``\mathcal{V}^*`` is called the *dual multivector field*
-    of ``\mathcal{V}``.
+    of ``\mathcal{V}.``
 
 The dual multivector field is uniquely determined, and the dual of a
 multivector ``V`` is given by
@@ -256,14 +256,14 @@ multivector ``V`` is given by
      \mathrm{Ipt}(\sigma) \cap V \neq \emptyset \right\} ,
 ```
 
-i.e., it consists of all cells whose immediate past reaches into ``V``.
+i.e., it consists of all cells whose immediate past reaches into ``V.``
 The multivector ``V`` and its dual ``V^*`` have the same closure, and they
 differ only along the boundary of this closure. More precisely, ``V``
 contains the boundary cells through which the flow enters, and ``V^*`` the
 ones through which it leaves. The most important consequence is that for
 every multivector ``V`` of a strongly accumulating multivector field, the
 closure of ``V`` is a strong isolating block, whose exit set is given by
-the mouth of ``V``, and whose entry set is given by the mouth of ``V^*``.
+the mouth of ``V,`` and whose entry set is given by the mouth of ``V^*.``
 
 The duals can be computed with the following two functions.
 
@@ -547,7 +547,7 @@ multivectors of the result are again connected, up to the effects of
 sampling.
 
 We illustrate this with a planar vector field which has an attracting
-periodic orbit, the circle of radius one around the point ``(2,2)``, as
+periodic orbit, the circle of radius one around the point ``(2,2),`` as
 well as an unstable focus at its center. Its finest strongly accumulating
 multivector field on a triangulation of the square ``[0,4]^2`` is computed
 via
@@ -606,12 +606,12 @@ existence of periodic orbits, which is based on the brick decompositions
 of [mrozek:etal:22a](@cite). Let ``\mathcal{V}`` be a strongly
 accumulating multivector field, let ``\mathcal{U}`` be a locally closed
 union of multivectors, for example a Morse set, and let ``\mathcal{C}`` be
-the collection of multivectors in ``\mathcal{U}``. For every multivector
-``V`` in ``\mathcal{C}``, let ``B_V`` denote the closure of ``V``, which
+the collection of multivectors in ``\mathcal{U}.`` For every multivector
+``V`` in ``\mathcal{C},`` let ``B_V`` denote the closure of ``V,`` which
 is a strong isolating block. Finally, suppose that ``\mathcal{C}`` is
-split into ``p`` subcollections ``\mathcal{C}_1, \ldots, \mathcal{C}_p``,
+split into ``p`` subcollections ``\mathcal{C}_1, \ldots, \mathcal{C}_p,``
 which are numbered cyclically, i.e., the subcollection after
-``\mathcal{C}_p`` is ``\mathcal{C}_1``. Then the closure of
+``\mathcal{C}_p`` is ``\mathcal{C}_1.`` Then the closure of
 ``\mathcal{U}`` contains a periodic orbit of the flow, if the following
 hypotheses are satisfied.
 
@@ -621,22 +621,22 @@ hypotheses are satisfied.
   i.e., its Conley index, is not trivial, and for either ``r = 0`` or
   ``r = 1`` it satisfies
   ``\dim H_{2n+r}(\mathcal{U}) = \dim H_{2n+1+r}(\mathcal{U})`` for all
-  integers ``n``. In other words, the dimensions agree in pairs of
+  integers ``n.`` In other words, the dimensions agree in pairs of
   consecutive degrees, either in the pairs ``(0,1), (2,3), \ldots`` or in
-  the pairs ``(1,2), (3,4), \ldots``. This is for example the case for the
+  the pairs ``(1,2), (3,4), \ldots.`` This is for example the case for the
   Conley index of an attracting periodic orbit, which has dimensions
-  ``1, 1, 0, \ldots``, and for the index of a repelling periodic orbit in
-  the plane, which has dimensions ``0, 1, 1``.
-* **(C1)** The number of subcollections satisfies ``p \ge 3``.
+  ``1, 1, 0, \ldots,`` and for the index of a repelling periodic orbit in
+  the plane, which has dimensions ``0, 1, 1.``
+* **(C1)** The number of subcollections satisfies ``p \ge 3.``
 * **(C2)** The closures of the unions of consecutive subcollections
   intersect.
 * **(C3)** The closures of the unions of non-consecutive subcollections
   are disjoint, and for ``p = 3`` the closures of all three unions have
   no common cell.
 * **(C4)** Every path in the multivector digraph which starts in a
-  subcollection ``\mathcal{C}_i`` and stays in ``\mathcal{C}``, and which
+  subcollection ``\mathcal{C}_i`` and stays in ``\mathcal{C},`` and which
   cannot be extended, eventually either reaches a multivector whose mouth
-  lies in the mouth of ``\mathcal{U}``, or it reaches the next subcollection
+  lies in the mouth of ``\mathcal{U},`` or it reaches the next subcollection
   ``\mathcal{C}_{i+1}`` without passing through ``\mathcal{C}_{i+2}``
   before.
 
@@ -646,14 +646,14 @@ one around the ring, unless it leaves the wall altogether. All hypotheses
 except (D) are purely combinatorial, and they can be checked by finite
 computations. Hypothesis (D) has to be verified separately. A simple
 sufficient condition is the existence of a direction ``v`` with
-``v \cdot f(x) > 0`` on ``B_V``, where ``f`` denotes the vector field,
+``v \cdot f(x) > 0`` on ``B_V,`` where ``f`` denotes the vector field,
 since then the function ``x \mapsto v \cdot x`` increases along all
-solutions in ``B_V``.
+solutions in ``B_V.``
 
 **The multivector digraph.** The combinatorial hypotheses are formulated
 in terms of the *multivector digraph*, whose vertices are the
 multivectors, and which contains an edge from ``V`` to ``W`` if the mouth
-of ``V`` intersects ``W``. Since the only way to leave a multivector is
+of ``V`` intersects ``W.`` Since the only way to leave a multivector is
 through its mouth, this digraph describes the dynamics of the multivector
 field at the level of multivectors. The following functions are
 available.
@@ -718,7 +718,7 @@ length(C)
 ```
 
 Hypothesis (L) requires the Lefschetz homology over the rationals, while
-the complex above uses the default field ``GF(2)``. Since the cells of a
+the complex above uses the default field ``GF(2).`` Since the cells of a
 complex and their order do not depend on the field, the same complex over
 the rationals can be used to compute it. The vertex coordinates play no
 role in this computation, and they therefore do not have to be rescaled.
@@ -797,7 +797,7 @@ the following two functions.
   maximizes the smallest value, i.e., the direction of the point of
   smallest norm in the convex hull of the normalized samples. The function
   returns these smallest values, where a positive value indicates that
-  (D) holds up to the sampling, and the diameters of the sets ``B_V``. The
+  (D) holds up to the sampling, and the diameters of the sets ``B_V.`` The
   test is not rigorous, since the vector field is only evaluated at
   finitely many points.
 
@@ -815,23 +815,23 @@ skipped ahead through ``\mathcal{C}_{i+2}`` before. A single multivector
 does not carry this information, since the same multivector can be
 reached both by good and by bad paths. Therefore, the iteration attaches
 a flag ``f \in \{0, 1\}`` to every multivector, which serves as a
-memory of the path. It works with pairs ``(V, f)``, where ``V`` is a
-multivector in ``\mathcal{C}``, and ``f = 1`` means that the path has
+memory of the path. It works with pairs ``(V, f),`` where ``V`` is a
+multivector in ``\mathcal{C},`` and ``f = 1`` means that the path has
 already visited ``\mathcal{C}_{i+2}`` since its start, while ``f = 0``
-means that it has not. Every path starts with ``f = 0``. When the path
-moves along an edge from ``V`` to the next multivector ``W``, the flag is
-switched on if ``W`` belongs to ``\mathcal{C}_{i+2}``, and otherwise it
+means that it has not. Every path starts with ``f = 0.`` When the path
+moves along an edge from ``V`` to the next multivector ``W,`` the flag is
+switched on if ``W`` belongs to ``\mathcal{C}_{i+2},`` and otherwise it
 keeps its previous value. In particular, once the flag has been switched
 on, it stays on for the rest of the path. For example, if ``V`` lies in
-``\mathcal{C}_i``, ``W`` in ``\mathcal{C}_{i+2}``, and ``X`` in
-``\mathcal{C}_{i+1}``, then the path ``(V, W, X)`` corresponds to the
-pairs ``(V, 0)``, ``(W, 1)``, and ``(X, 1)``. The flag ``1`` at ``X``
+``\mathcal{C}_i,`` ``W`` in ``\mathcal{C}_{i+2},`` and ``X`` in
+``\mathcal{C}_{i+1},`` then the path ``(V, W, X)`` corresponds to the
+pairs ``(V, 0),`` ``(W, 1),`` and ``(X, 1).`` The flag ``1`` at ``X``
 records that this path has reached ``\mathcal{C}_{i+1}`` only after
-passing through ``\mathcal{C}_{i+2}``, which violates (C4). In contrast,
-a direct edge from ``V`` to ``X`` leads from ``(V, 0)`` to ``(X, 0)``.
+passing through ``\mathcal{C}_{i+2},`` which violates (C4). In contrast,
+a direct edge from ``V`` to ``X`` leads from ``(V, 0)`` to ``(X, 0).``
 
 A pair ``(V, f)`` is a *goal* if either the mouth of ``V`` lies in the
-mouth of ``\mathcal{U}``, or if ``V \in \mathcal{C}_{i+1}`` and ``f = 0``.
+mouth of ``\mathcal{U},`` or if ``V \in \mathcal{C}_{i+1}`` and ``f = 0.``
 Finally, a pair is called *safe* if every maximal path starting at it
 reaches a goal. The safe pairs can be characterized recursively, since a
 pair is safe if and only if it is a goal, or if it has at least one
@@ -839,12 +839,12 @@ successor and all of its successors are safe. Note that a pair without
 successors corresponds to the end of a maximal path, and it is therefore
 only safe if it is a goal.
 
-For a fixed index ``i``, the iteration considers all ``2 |\mathcal{C}|``
-pairs ``(V, f)`` with ``V \in \mathcal{C}``, i.e., two copies of every
+For a fixed index ``i,`` the iteration considers all ``2 |\mathcal{C}|``
+pairs ``(V, f)`` with ``V \in \mathcal{C},`` i.e., two copies of every
 multivector, and all edges of the multivector digraph between
-multivectors in ``\mathcal{C}``. Every such edge from ``V`` to ``W``
+multivectors in ``\mathcal{C}.`` Every such edge from ``V`` to ``W``
 gives one edge starting at ``(V, 0)`` and one edge starting at
-``(V, 1)``, whose targets are determined by the flag rule above. The
+``(V, 1),`` whose targets are determined by the flag rule above. The
 computation then proceeds in the following three steps.
 
 * *Initialization.* Every goal is marked as safe and put on a to-do list.
@@ -873,7 +873,7 @@ every edge between pairs is processed at most once. Since every edge of
 the multivector digraph gives exactly two edges between pairs, the cost of
 the iteration is linear in the size of the multivector digraph, i.e.,
 proportional to the number of multivectors in ``\mathcal{C}`` plus the
-number of edges between them, for every index ``i``. Pairs on a cycle
+number of edges between them, for every index ``i.`` Pairs on a cycle
 which never reaches a goal wait for each other, their counters never reach
 zero, and they are correctly classified as not safe. Similarly, a pair
 without successors which is not a goal starts with the counter zero, but
@@ -881,7 +881,7 @@ since it never enters the to-do list, it is not marked as safe. This is
 correct, since a maximal path ends at such a pair without reaching a goal.
 
 Hypothesis (C4) holds for ``\mathcal{C}_i`` if and only if the pair
-``(V, 0)`` is safe for every ``V \in \mathcal{C}_i``, and the entry
+``(V, 0)`` is safe for every ``V \in \mathcal{C}_i,`` and the entry
 `fails[i]` of the result counts the multivectors for which this is not
 the case. This is the standard algorithm for deciding whether all paths
 in a finite digraph eventually reach a given set, which is also known as
@@ -986,7 +986,7 @@ around the orbit, see the section
 
 **A periodic orbit in three dimensions.** The same tools work for vector
 fields in three dimensions. As an example, we consider a system with an
-attracting periodic orbit in the plane ``x_3 = 0``, given by
+attracting periodic orbit in the plane ``x_3 = 0,`` given by
 
 ```julia
 function cyclevf3d(x::Vector{Float64})
@@ -996,9 +996,9 @@ function cyclevf3d(x::Vector{Float64})
 end
 ```
 
-The periodic orbit is the unit circle in the plane ``x_3 = 0``, and the
+The periodic orbit is the unit circle in the plane ``x_3 = 0,`` and the
 origin is an unstable focus. We use a tetrahedral mesh of the box
-``[-2,2]^2 \times [-1,1]``, see [Meshing in 3D](@ref meshing3d_loading)
+``[-2,2]^2 \times [-1,1],`` see [Meshing in 3D](@ref meshing3d_loading)
 for the package `TetGen.jl`.
 
 ```julia
@@ -1053,13 +1053,13 @@ minimum(values), count(<=(0), values)
 All hypotheses are satisfied, up to sampling. Alternatively, the
 circular coordinates of the chapter on [Cohomology](@ref cohomology_chapter)
 give a partition without any geometric input. For this example, the
-resulting subcollections satisfy (C2) to (C4) for ``p = 4``, ``6``, and
-``8``, while (C4) fails for ``p = 3``.
+resulting subcollections satisfy (C2) to (C4) for ``p = 4,`` ``6,`` and
+``8,`` while (C4) fails for ``p = 3.``
 
 ![The Morse sets of the periodic orbit example in three dimensions, clipped at x₂ = 0 (left), and the six subcollections of the Morse set of the periodic orbit, seen from above (right)](img/strongmvf_cycle3d.png)
 
 In the left panel, the tetrahedral mesh and the two Morse sets are clipped
-at the plane ``{x_2 = 0}``, so that the Morse set of the unstable focus
+at the plane ``{x_2 = 0},`` so that the Morse set of the unstable focus
 becomes visible inside the Morse set of the periodic orbit. The right
 panel shows the Morse set of the periodic orbit from above, where each of
 the six subcollections is drawn in its own color. The image was created

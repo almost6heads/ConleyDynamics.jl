@@ -10,7 +10,7 @@ functionality is dimension dependent. This is the case for the function
 [`create_spatial_mvf`](@ref), which accepts tetrahedral meshes. What is 
 therefore needed in addition is a way to create tetrahedral meshes of 
 interesting domains, and a way to look at them. The package provides 
-three layers of functionality for the first task:
+three layers of functionality for the first task.
 
 * Core functions, which are available without loading any other package.
   They import meshes from arbitrary sources, create random point samples,
@@ -64,7 +64,7 @@ The functions in the section [Core Geometry Functions](@ref) only require
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 itself, which is loaded as usual with `using ConleyDynamics`.
 
-`TetGen.jl` and `Gmsh.jl`, on the other hand, are *weak dependencies*:
+`TetGen.jl` and `Gmsh.jl`, on the other hand, are *weak dependencies*.
 They are not installed together with
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 and the functions which need them only become available once they have
@@ -114,7 +114,7 @@ Base.get_extension(ConleyDynamics, :ConleyDynamicsTetGenExt) !== nothing
 ```
 
 If one of the extension functions is called without loading the
-corresponding package, Julia reports that no matching method exists:
+corresponding package, Julia reports that no matching method exists.
 
 ```julia
 using ConleyDynamics
@@ -149,7 +149,7 @@ are used throughout the chapter. Readers who are familiar with meshes
 and homology can skip it.
 
 **Simplices and meshes.** The building blocks of all meshes in this
-chapter are *simplices*: Vertices (dimension `0`), edges (dimension
+chapter are *simplices*, namely vertices (dimension `0`), edges (dimension
 `1`), triangles (dimension `2`), and tetrahedra (dimension `3`). The
 *faces* of a simplex are the simplices spanned by subsets of its
 vertices, see also the [Tutorial](@ref). For example, a tetrahedron has
@@ -176,14 +176,14 @@ homology can be computed directly.
 
 **Reading homology.** The function [`homology`](@ref) returns the Betti
 numbers `[b0, b1, b2, b3]` of a complex, which were introduced in the
-[Tutorial](@ref). In three dimensions, they have an intuitive meaning:
-`b0` counts the connected components, `b1` the independent closed
+[Tutorial](@ref). In three dimensions, they have an intuitive meaning.
+The number `b0` counts the connected components, `b1` the independent closed
 loops which cannot be contracted, such as the loop around the hole of
 a donut, and `b2` the enclosed cavities. For a complex in
 three-dimensional space, `b3` is always zero. The following table lists
 the homology of the spaces that occur most often in this chapter. Note
 that the result depends on whether a solid or only its surface is
-meshed:
+meshed.
 
 | Space | Homology |
 |:------|:---------|
@@ -232,12 +232,12 @@ available without loading any extension.
 ### Importing Meshes
 
 Every mesh generator describes a simplicial mesh in essentially the same
-way: By a list of vertex coordinates and a list of maximal simplices,
+way, namely by a list of vertex coordinates and a list of maximal simplices,
 each given by the indices of its vertices. The function
 [`tetmesh_to_euclidean`](@ref) turns such a description into an
 [`EuclideanComplex`](@ref), and it automatically adds all faces of the
 given simplices. As a first example, consider two tetrahedra which share
-a common triangle:
+a common triangle.
 
 ```julia
 using ConleyDynamics
@@ -267,7 +267,7 @@ from meshes look alike.
 The coordinates can be given as vectors or tuples, and the dimension of
 the space is arbitrary. Moreover, simplices of different dimensions can be
 mixed. The following complex consists of a triangle, an edge attached to
-one of its vertices, and an edge attached to another vertex:
+one of its vertices, and an edge attached to another vertex.
 
 ```julia
 mixed = tetmesh_to_euclidean([[0,0,0], [1,0,0], [0,1,0], [0,0,1], [2,0,0]],
@@ -283,7 +283,7 @@ found in the next section.
 
 Many mesh generators store the mesh in matrix form instead, with one
 column per vertex and one column per simplex. This form is accepted as
-well:
+well.
 
 ```julia
 P = [0.0 1.0 0.0 0.0 1.0;
@@ -302,7 +302,7 @@ simplex, for example geometry points outside of the meshed region or
 duplicate points. By default, such *orphaned* vertices are removed, and
 the remaining vertices are renumbered in their original order. If the
 optional argument `droporphans=false` is passed, they are kept as
-isolated vertices instead:
+isolated vertices instead.
 
 ```julia
 pts6 = vcat(points, [[5.0,5.0,5.0]])                    # unused vertex
@@ -316,7 +316,7 @@ Finally, as for all complex creation functions in
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 the optional argument `p` determines the coefficient field. The default
 `p=2` gives `GF(2)`, any other prime `p` gives `GF(p)`, and `p=0` gives
-the rationals:
+the rationals.
 
 ```julia
 ecq = tetmesh_to_euclidean(points, tets; p=0)
@@ -330,7 +330,7 @@ random sample of points with a prescribed minimum distance, a so-called
 *Poisson-disk sample*. Such samples are useful in any dimension, and they
 can be created with [`poisson_points_box`](@ref). Its first two arguments
 are the lower and upper corners of a box, and the third argument is the
-minimum distance between the points:
+minimum distance between the points.
 
 ```julia
 using Random
@@ -347,7 +347,7 @@ repeatedly tries to place new points at distances between `pdist` and
 `2*pdist` from already accepted points, and it gives up on an accepted
 point after `attempts` unsuccessful tries. The default `attempts=20`
 gives a good compromise between speed and density. Larger values fill
-the box more densely:
+the box more densely.
 
 ```julia
 pts3 = poisson_points_box([0,0,0], [2,1,1], 0.1; attempts=50, rng=Xoshiro(1234))
@@ -386,13 +386,13 @@ for each function.
 ![The six triangulated surface generators](img/meshing3d_surfaces.png)
 
 **Spheres and ellipsoids.** The function [`trisurface_sphere`](@ref)
-creates an *icosphere*: An icosahedron whose triangles are subdivided `n`
+creates an *icosphere*, i.e., an icosahedron whose triangles are subdivided `n`
 times, with all new vertices projected onto the sphere. This gives
 `10*4^n+2` vertices and `20*4^n` triangles of nearly equal size and
 shape, which is much better than a triangulation based on spherical
 coordinates with its crowded poles. The function
 [`trisurface_ellipsoid`](@ref) scales such an icosphere along the
-coordinate axes:
+coordinate axes.
 
 ```julia
 V, T = trisurface_sphere([0,0,0], 1.0, 2)           # center, radius, n
@@ -406,7 +406,7 @@ cylinder of radius `r` around the segment from `p0` to `p1`, which can
 have any direction. The lateral surface is divided into `ntheta` parts
 around the axis and `nz` parts along it. By default, both ends are closed
 by triangle fans, which gives a closed surface. With `capped=false`, the
-result is an open tube, as in the figure of the six surface generators:
+result is an open tube, as in the figure of the six surface generators.
 
 ```julia
 V, T = trisurface_cylinder([0,0,-1], [0,0,1], 0.5, 24, 6)                 # closed
@@ -419,7 +419,7 @@ tube), the minor radius `r` (the radius of the tube), and the numbers of
 subdivisions `nu` around the axis and `nv` around the tube. The axis of
 rotational symmetry is the `z`-axis by default, but it can be changed
 with the optional argument `axis`. The torus in the figure of the six
-surface generators was created with a tilted axis:
+surface generators was created with a tilted axis.
 
 ```julia
 V, T = trisurface_torus([0,0,0], 2.0, 0.6, 32, 12; axis=[1,0,1])
@@ -431,7 +431,7 @@ the unit interval, subdivided into `nu` times `nv` small parallelograms,
 each of which is split into two triangles. Its normal vector points in
 the direction of the cross product of `u` and `v`. The following command
 creates the patch in the figure of the six surface generators, which
-is not parallel to any coordinate plane:
+is not parallel to any coordinate plane.
 
 ```julia
 V, T = trisurface_plane_patch([-1,-1,0], [2,0,0], [0.5,2,0.5], 8, 8)
@@ -452,7 +452,7 @@ to be scaled with the size of the surface. For a surface of diameter
 `1e-6`, and points such as the poles of a sphere are only merged with a
 correspondingly larger `tol`. The seams of `uperiodic` and `vperiodic`
 are glued by construction, independently of `tol`. As an example, the
-following commands create a unit sphere in spherical coordinates:
+following commands create a unit sphere in spherical coordinates.
 
 ```julia
 fsph(u,v) = [cos(u)*sin(v), sin(u)*sin(v), cos(v)]
@@ -490,7 +490,7 @@ glued with a twist, even though `uperiodic` is not set.
 **Surfaces as complexes.** Every triangulated surface can be turned into
 a two-dimensional simplicial complex embedded in three dimensions with
 [`tetmesh_to_euclidean`](@ref). This is a convenient way to check the
-topology of a surface:
+topology of a surface.
 
 ```julia
 homology(tetmesh_to_euclidean(trisurface_sphere([0,0,0], 1.0, 2)...))
@@ -527,7 +527,7 @@ its three vertex indices, such as `[a, b, c]`. The order of this list
 determines a direction in which the boundary of the triangle is
 traversed, namely from `a` to `b`, from `b` to `c`, and from `c` back
 to `a`. This direction is the orientation of the triangle. Only the
-cyclic order of the vertices matters:
+cyclic order of the vertices matters.
 
 * The lists `[a, b, c]`, `[b, c, a]`, and `[c, a, b]` describe the
   same closed path with different starting points, and therefore have
@@ -552,7 +552,7 @@ n = cross(b - a, c - a)
 ```
 
 which is perpendicular to the triangle. Its direction is given by the
-*right-hand rule*: If the fingers of the right hand curl in the
+*right-hand rule*. If the fingers of the right hand curl in the
 direction from `a` to `b` to `c`, then the thumb points in the
 direction of `n`. Equivalently, if the triangle is viewed from the
 side into which `n` points, then its vertices appear in
@@ -578,7 +578,7 @@ means that the normal vectors of neighboring triangles point to the
 same side of the surface, so that the normals of the whole surface
 point to one side of it. As an example, consider the boundary of the
 tetrahedron with the vertices `(0,0,0)`, `(1,0,0)`, `(0,1,0)`, and
-`(0,0,1)`:
+`(0,0,1)`.
 
 ```julia
 using LinearAlgebra
@@ -619,7 +619,7 @@ orientation of facets at all. For `TetGen`, a facet is a two-sided
 wall which tetrahedra cannot cross, and holes and regions are
 identified by points inside them, see [Describing a Domain](@ref)
 below. Such a point does not depend on any orientation. The orientation is only needed when the package has to
-find such a point by itself:
+find such a point by itself.
 
 * **Orientation matters:** [`tetgen_domain_add_surface`](@ref) with
   `hole=true` or with `region=(attr, maxvol)`. In this case, a point
@@ -647,7 +647,7 @@ find such a point by itself:
 In particular, a surface whose orientation is inconsistent can still
 bound a hole or a region, as long as a point inside it is known. It is
 then added without `hole` or `region`, and the point is given
-explicitly:
+explicitly.
 
 ```julia
 V, T = trisurface_sphere([0,0,0], 1.0, 2)
@@ -662,7 +662,7 @@ homology(tetgen_to_simplicial(tetgen_mesh(dom; maxvolume=0.05)))
 ```
 
 **Orientation of the generated surfaces.** The surface generators use
-the following conventions:
+the following conventions.
 
 * [`trisurface_sphere`](@ref), [`trisurface_ellipsoid`](@ref),
   [`trisurface_torus`](@ref), and [`trisurface_cylinder`](@ref) with
@@ -675,7 +675,7 @@ the following conventions:
   derivatives of `f` with respect to `u` and `v`. Reversing one of the
   two parameter ranges reverses the orientation. This is why the
   sphere in spherical coordinates above uses the range `(pi,0)` for
-  `v`: The range `(0,pi)` would give inward normals. Both versions can
+  `v`, since the range `(0,pi)` would give inward normals. Both versions can
   bound a hole or a region.
 * [`tetgen_domain_box`](@ref) creates the six faces of the box with
   outward normals.
@@ -697,7 +697,7 @@ Julia interface to Hang Si's mesh generator
 constrained Delaunay tetrahedralizations, see
 [Basic Notions](@ref meshing3d_notions), and quality tetrahedral meshes
 of three-dimensional domains. A domain is described as a *piecewise
-linear complex*: A collection of points, together with planar polygons,
+linear complex*, i.e., a collection of points, together with planar polygons,
 segments, and single points (the *facets*) which have to be contained in
 the final mesh. Note that the word *facet* is used here in the sense of
 `TetGen`, which differs from the facets of a simplex in the
@@ -706,7 +706,7 @@ domain are constraints. In addition, holes and regions can be specified
 by points inside them. This data model maps directly onto the
 `DelaunayTriangulation.jl` workflow in the plane described in the
 [Two-Dimensional Meshes](@ref) chapter, and the extension follows the same
-pattern:
+pattern.
 
 1. Describe the domain by a [`TetDomain`](@ref). Such a domain is usually
    created with [`tetgen_domain_box`](@ref) or with
@@ -726,7 +726,7 @@ in [Loading the Required Packages](@ref meshing3d_loading). Note that
 
 ### Describing a Domain
 
-A [`TetDomain`](@ref) is a plain Julia struct with five fields:
+A [`TetDomain`](@ref) is a plain Julia struct with five fields.
 
 * `points`: The vertices of the domain description, as tuples of three
   numbers,
@@ -749,7 +749,7 @@ extended step by step, and intermediate versions can be reused.
 The simplest domain is a box. The function [`tetgen_domain_box`](@ref)
 expects the lower and upper corners, and it creates the eight corners and
 the six faces of the box as quadrilateral facets with outward
-orientation:
+orientation.
 
 ```julia
 dom = tetgen_domain_box([-1.5,-1,-1], [1.5,1,1])
@@ -772,7 +772,7 @@ with a sphere inside, for example, has two chambers, namely the inside
 of the sphere and the box minus the ball. Without further instructions,
 `TetGen` meshes all chambers. The fields `holes` and `regions` attach
 instructions to individual chambers, each of which is identified by a
-point inside it:
+point inside it.
 
 * A *hole* point means that the chamber containing it is removed.
 * A *region* point means that the chamber containing it is kept, its
@@ -784,8 +784,8 @@ label which is attached to a chamber. The summary counts these
 instructions, i.e., it shows `length(dom.holes)` and
 `length(dom.regions)`, and not the number of chambers. A box with a
 spherical hole, as in the section on [Holes](@ref) below, has two
-chambers, but the summary reads `1 holes, 0 regions`:
-One chamber is removed, and the other one is meshed without a label.
+chambers, but the summary reads `1 holes, 0 regions`,
+since one chamber is removed, and the other one is meshed without a label.
 Labels are needed only for local refinement and for finding the
 tetrahedra of a chamber after meshing, as described in
 [Regions and Local Refinement](@ref). As soon as at least one region
@@ -798,7 +798,7 @@ region points, no attributes are assigned at all.
 The domain is meshed with [`tetgen_mesh`](@ref). Without any further
 arguments, `TetGen` only performs a mild quality refinement, and since
 the box contains no constraints, the result is the coarsest possible
-tetrahedralization:
+tetrahedralization.
 
 ```julia
 res = tetgen_mesh(dom)
@@ -807,7 +807,7 @@ length(res.points), length(res.tetrahedra)     # (8, 6)
 
 The optional argument `maxvolume` bounds the volume of the tetrahedra,
 and it is the main way of controlling the size of the mesh. The volume of
-the box is `12`, so the following mesh has about two thousand tetrahedra:
+the box is `12`, so the following mesh has about two thousand tetrahedra.
 
 ```julia
 res = tetgen_mesh(dom; maxvolume=0.01)
@@ -847,7 +847,7 @@ software.
 ### Mesh Size and Quality
 
 Besides `maxvolume`, the function [`tetgen_mesh`](@ref) accepts the
-following optional arguments:
+following optional arguments.
 
 * `minratio`: An upper bound for the radius-edge ratio of the
   tetrahedra, see [Basic Notions](@ref meshing3d_notions). This ratio is
@@ -882,7 +882,7 @@ following optional arguments:
 Passing `minratio=nothing` without `mindihedral` switches the quality
 refinement off. The following table shows the effect of these options on
 the box mesh from above, always with `maxvolume=0.01`. The last column
-contains the smallest dihedral angle in the mesh:
+contains the smallest dihedral angle in the mesh.
 
 | Optional arguments | Points | Tetrahedra | Smallest angle |
 |:-------------------|-------:|-----------:|---------------:|
@@ -928,7 +928,7 @@ of all switches.
 The function [`tetgen_domain_add_nodes`](@ref) adds points which become
 vertices of the final mesh. This gives direct control over the vertex
 distribution. For example, a Poisson-disk sample gives a mesh whose
-vertices are evenly spread throughout the domain:
+vertices are evenly spread throughout the domain.
 
 ```julia
 using Random
@@ -956,7 +956,7 @@ must not lie exactly on a face or an edge of the boundary or of a
 constraint, unless it is one of the vertices there, since `TetGen` then
 reports a self-intersection and fails. Combined with
 `steiner_on_boundary=false`, interior nodes do allow refinement, while
-the boundary stays as coarse as it is:
+the boundary stays as coarse as it is.
 
 ```julia
 res = tetgen_mesh(domn; steiner_on_boundary=false, maxvolume=0.01)
@@ -976,7 +976,7 @@ contains the surface as a union of its triangles. Similarly,
 [`tetgen_domain_add_curve`](@ref) adds a polygonal curve whose segments
 become edges of the final mesh. The following example embeds a sphere, a
 closed square curve above it, and a short open segment below it into a
-box:
+box.
 
 ```julia
 dom2 = tetgen_domain_box([-2,-2,-2], [2,2,2])
@@ -1003,7 +1003,7 @@ second time. Repeated consecutive points and segments which occur more
 than once are ignored. The sphere and the square automatically received
 the markers `1` and `2`, while the segment was given the marker `7`
 explicitly with the optional argument `marker`. Explicit markers are
-useful if several surfaces or curves form one geometric object: They can
+useful if several surfaces or curves form one geometric object. They can
 all be given the same marker, and they are then treated as one
 constraint.
 
@@ -1012,7 +1012,7 @@ indices of all cells of the complex which lie on the constraints with a
 given marker. By default, the result is the closure of the triangles on
 the constraint surfaces and the edges on the constraint curves, i.e., a
 closed subcomplex. Extracting these subcomplexes shows that the mesh
-contains a sphere, a circle, and an arc:
+contains a sphere, a circle, and an arc.
 
 ```julia
 sphere_cells = tetgen_marker_cells(res2, ec2, 1)
@@ -1036,7 +1036,7 @@ since their size is comparable to the mesh size inside the box.
 
 With the optional argument `closure=false`, only the cells of maximal
 dimension on the constraint are returned, i.e., the triangles of the
-constraint surfaces and the edges of the constraint curves:
+constraint surfaces and the edges of the constraint curves.
 
 ```julia
 sphere_tris = tetgen_marker_cells(res2, ec2, 1; closure=false)
@@ -1052,7 +1052,7 @@ section [Meshing a Box](@ref), the boundary is a sphere, and collapsing the
 boundary of a solid box to a point gives a three-dimensional sphere.
 Accordingly, the relative homology has a single nonzero entry in
 dimension three. The second argument of [`homology`](@ref) restricts
-the computation to the given closed subcomplex:
+the computation to the given closed subcomplex.
 
 ```julia
 resbox = tetgen_mesh(tetgen_domain_box([-1.5,-1,-1], [1.5,1,1]); maxvolume=0.01)
@@ -1070,7 +1070,7 @@ linear vector field `(x1, -x2, -x3)` has a saddle at the origin, and it
 leaves the cube `[-1,1]^3` exactly through the two faces `x1 = -1` and
 `x1 = 1`. These two faces form the exit set of the cube, and by Conley
 theory, the relative homology of the cube with respect to its exit set
-is the Conley index of the saddle:
+is the Conley index of the saddle.
 
 ```julia
 domx = tetgen_domain_box([-1,-1,-1], [1,1,1]; markers=[1,1,0,0,0,0])
@@ -1084,7 +1084,7 @@ relative_homology(ecx, exitset)                # [0, 1, 0, 0]
 
 The same Conley index is obtained from the multivector field of the
 vector field, using [`remove_exit_set`](@ref), which determines the exit
-set automatically:
+set automatically.
 
 ```julia
 saddlevf(x) = [x[1], -x[2], -x[3]]
@@ -1118,7 +1118,7 @@ raised for a mismatch, such as a complex from a different mesh.
 
 A closed constraint surface can be turned into the boundary of a hole by
 passing `hole=true` to [`tetgen_domain_add_surface`](@ref). The interior
-of the surface is then not meshed:
+of the surface is then not meshed.
 
 ```julia
 dom3 = tetgen_domain_box([-2,-2,-2], [2,2,2])
@@ -1133,7 +1133,7 @@ and triangles of a spherical surface.
 `TetGen` identifies holes by a point inside them, which it then uses to
 remove all tetrahedra that can be reached from this point without
 crossing a facet. With `hole=true`, such a point is determined
-automatically: Starting at the center of the largest triangle of the
+automatically. Starting at the center of the largest triangle of the
 surface, a ray is followed in the direction of the inward normal until
 it hits the surface again, and the midpoint of this segment is used.
 This requires a closed and consistently oriented surface, as created by
@@ -1141,7 +1141,7 @@ the `trisurface_*` functions, and both outward and inward normals are
 fine, see [Orientation of Surfaces](@ref meshing3d_orientation). The
 point is stored in the field `holes` of the domain. Holes of any
 topology are possible, such as the toroidal hole in the right panel of
-the figure of the domains with holes:
+the figure of the domains with holes.
 
 ```julia
 Vh, Th = trisurface_torus([0,0,0], 1.2, 0.4, 32, 12)
@@ -1159,7 +1159,7 @@ surfaces are placed inside a hole surface later, however, the hole point
 might end up in the wrong region. Consider two concentric spheres.
 Adding the outer sphere with `hole=true` creates a hole point at the
 origin. After adding the inner sphere, this point lies inside the inner
-ball, and only the inner ball is removed:
+ball, and only the inner ball is removed.
 
 ```julia
 V1, T1 = trisurface_sphere([0,0,0], 1.0, 2)
@@ -1180,7 +1180,7 @@ spherical shell between the two spheres, and adding `V2, T2` first and
 then `V1, T1` with `hole=true` gives the same result. The resulting mesh
 consists of two components, namely the inner ball and the box with a
 spherical cavity, as the middle panel of the figure of the domains with
-holes shows:
+holes shows.
 
 ```julia
 dom4 = tetgen_domain_box([-2,-2,-2], [2,2,2])
@@ -1197,7 +1197,7 @@ A hole point must lie in a chamber which is completely enclosed by facets.
 Otherwise, `TetGen` removes everything that can be reached from it, which
 is usually the whole domain. Holes and regions also require closed and
 consistently oriented surfaces, which is checked when the surface is
-added:
+added.
 
 ```julia
 Vp, Tp = trisurface_plane_patch([-1,-1,0], [2,0,0], [0,2,0], 4, 4)
@@ -1215,7 +1215,7 @@ tetgen_domain_add_surface(dom3, V, Tflip; hole=true)
 A surface may consist of several connected components. In that case, a
 hole point is determined for every component, so that all of them
 become holes. For example, two disjoint spheres combined into a single
-surface give two cavities:
+surface give two cavities.
 
 ```julia
 Va, Ta = trisurface_sphere([ 1.0,0,0], 0.5, 2)
@@ -1241,7 +1241,7 @@ Instead of removing the inside of a closed surface, one can declare it a
 and every region can have its own maximal tetrahedron volume. This is
 the standard way of refining a mesh locally, for example close to the
 equilibria of a vector field. With [`tetgen_domain_add_surface`](@ref),
-a region is created by passing `region=(attr, maxvol)`:
+a region is created by passing `region=(attr, maxvol)`.
 
 ```julia
 dom6 = tetgen_domain_box([-2,-2,-2], [2,2,2])
@@ -1259,7 +1259,7 @@ attribute `2` was not specified by us. `TetGen` assigns new attributes,
 larger than all given ones, to all parts of the domain which do not
 contain a region point. Here, this is the part of the box outside of the
 sphere. The function [`tetgen_region_cells`](@ref) returns the tetrahedra
-with a given attribute, by default together with all their faces:
+with a given attribute, by default together with all their faces.
 
 ```julia
 inner = tetgen_region_cells(res6, ec6, 1)
@@ -1281,7 +1281,7 @@ Regions can also be specified by an explicit point with
 point, the attribute, and optionally the maximal volume. A nonpositive
 maximal volume, which is the default, means that only the global bound
 applies. The following domain gives the same mesh as above, but the
-outer part now has the attribute `5`:
+outer part now has the attribute `5`.
 
 ```julia
 dom7 = tetgen_domain_box([-2,-2,-2], [2,2,2])
@@ -1299,7 +1299,7 @@ Not every domain is a box. The function
 boundary is a closed triangulated surface. All its facets get marker
 `0`, and the domain can then be extended in the same way as before. The
 following commands create a solid torus, and an ellipsoid with two
-spherical holes:
+spherical holes.
 
 ```julia
 Vt, Tt = trisurface_torus([0,0,0], 2.0, 0.8, 48, 16)
@@ -1323,7 +1323,7 @@ homology(ece)                  # [1, 0, 2, 0]
 Note the splatting operator `...`, which passes the pair `(V, T)`
 returned by [`trisurface_sphere`](@ref) as two separate arguments. The
 boundary surface has to be closed, i.e., every edge has to belong to
-exactly two triangles:
+exactly two triangles.
 
 ```julia
 tetgen_domain_from_surface(trisurface_cylinder([0,0,-1], [0,0,1], 0.5, 16, 4;
@@ -1347,7 +1347,7 @@ returns it directly as an [`EuclideanComplex`](@ref). It is the
 three-dimensional analogue of the planar function
 [`create_simplicial_delaunay`](@ref). There are two methods. The first
 one uses a Poisson-disk sample with minimum distance `pdist`, and the
-second one uses `npoints` uniformly distributed points:
+second one uses `npoints` uniformly distributed points.
 
 ```julia
 using Random
@@ -1386,7 +1386,7 @@ When `TetGen` cannot mesh a domain, [`tetgen_mesh`](@ref) raises an
 `ArgumentError` with an explanation, instead of the internal error codes
 of `TetGen`. The most common reason is a constraint which intersects
 another constraint or the boundary. The following example adds a plane
-patch which crosses the embedded sphere:
+patch which crosses the embedded sphere.
 
 ```julia
 Vp, Tp = trisurface_plane_patch([-1.5,-1.5,0.2], [3,0,0], [0,3,0], 4, 4)
@@ -1414,7 +1414,7 @@ line tools, [`tetgen_mesh`](@ref) removes them again; files with these
 names which existed before the call are not touched. The second typical
 failure is a mesh without any tetrahedra, which happens if the outer
 boundary is not closed, or if a hole point does not lie in an enclosed
-region:
+region.
 
 ```julia
 tetgen_mesh(tetgen_domain_add_hole(tetgen_domain_box([-2,-2,-2], [2,2,2]),
@@ -1444,7 +1444,7 @@ vector field points into the box everywhere on its boundary, so that no
 solution leaves the box in forward time. Since the
 interesting dynamics is concentrated close to the equilibria, we refine
 the mesh in small balls around them, and keep the mesh coarse
-everywhere else:
+everywhere else.
 
 ```julia
 using TetGen
@@ -1501,7 +1501,7 @@ plane `y = 0`, which reveals the three refined balls.
 ![Morse sets of a vector field on a locally refined TetGen mesh](img/meshing3d_conley.png)
 
 This figure was created with the following commands, using the plotting
-functions described in [Three-Dimensional Plotting with Makie](@ref):
+functions described in [Three-Dimensional Plotting with Makie](@ref).
 
 ```julia
 using CairoMakie
@@ -1574,7 +1574,7 @@ one and the CAD library OpenCASCADE, whose functions are collected in
 the module `gmsh.model.occ`. We always use OpenCASCADE, since only it
 supports boolean operations. The following commands create a box with
 `gmsh.model.occ.addBox`, mesh it with a maximal element size of `0.2`,
-and convert the mesh into a complex:
+and convert the mesh into a complex.
 
 ```julia
 gmsh.initialize()
@@ -1619,7 +1619,7 @@ For the box, this gives its boundary surface as a two-dimensional
 complex. If the model contains interior surfaces, such as the interface
 between two volumes, their triangles are included as well. Similarly,
 `dim=1` only converts the edges on the curves of the model, which for
-the box gives the graph formed by its twelve edges:
+the box gives the graph formed by its twelve edges.
 
 ```julia
 ecs = gmsh_to_simplicial(dim=2)
@@ -1663,7 +1663,7 @@ collected into *physical groups*, which are again identified by a
 dimension and a tag. The function [`gmsh_marker_cells`](@ref) returns
 the cells of the complex which belong to a physical group or an entity.
 For the box above, the six faces are the surface entities with tags `1`
-through `6`:
+through `6`.
 
 ```julia
 gmsh.model.getEntities(2)
@@ -1701,7 +1701,7 @@ of the box in which the plane and the sphere are both unions of
 triangles, and in which their intersection, the circle, is a union of
 edges. In the language of [Basic Notions](@ref meshing3d_notions), the
 plane, the sphere, and the circle are then subcomplexes of the mesh.
-The geometry is constructed as follows:
+The geometry is constructed as follows.
 
 ```julia
 using Gmsh: gmsh
@@ -1749,7 +1749,7 @@ inside the sphere and the rest, and the sphere surface into two caps.
 The pieces of the box can be listed with
 `gmsh.model.getEntitiesForPhysicalGroup`, and we collect the ones
 above the plane, which are identified by their centers of mass, into a
-further physical group:
+further physical group.
 
 ```julia
 volumes  = gmsh.model.getEntitiesForPhysicalGroup(3, pg_box)    # [1, 2, 3, 4]
@@ -1757,7 +1757,7 @@ upper    = [v for v in volumes if gmsh.model.occ.getCenterOfMass(3, v)[3] > 0.3]
 pg_upper = gmsh.model.addPhysicalGroup(3, upper)
 ```
 
-Now the model is meshed and converted:
+Now the model is meshed and converted.
 
 ```julia
 gmsh.option.setNumber("Mesh.MeshSizeMax", 0.25)
@@ -1802,7 +1802,7 @@ plane and the sphere intersecting in a circle.
 
 Individual pieces can be accessed through their entities. For example,
 the upper cap of the sphere is the sphere piece whose center of mass lies
-above the plane:
+above the plane.
 
 ```julia
 caps   = gmsh.model.getEntitiesForPhysicalGroup(2, pg_sphere)
@@ -1818,7 +1818,7 @@ Finding the intersection circle as an entity is slightly more involved,
 since the OpenCASCADE sphere has a *seam*, i.e., a meridian curve along 
 which the parametrization of the sphere is glued. Its pieces belong to the
 boundary of the caps as well. The intersection circle is the curve which
-the two caps have in common:
+the two caps have in common.
 
 ```julia
 capcurves(t) = Set(c for (d, c) in gmsh.model.getBoundary([(2, t)], false, false))
@@ -1836,7 +1836,7 @@ lists of the physical groups and their intersections, as above.
 [`gmsh_common_refinement`](@ref) is a thin wrapper around the
 OpenCASCADE function `gmsh.model.occ.fragment`, which splits a list of
 *object* entities and a list of *tool* entities along all their
-intersections. It returns two values: A vector `out` with all resulting
+intersections. It returns two values, namely a vector `out` with all resulting
 entities, and a vector `outmap`, whose `k`-th entry contains the pieces
 of the `k`-th input entity, in the order objects first, then tools. The
 tags of the pieces depend on the internal bookkeeping of OpenCASCADE,
@@ -1872,7 +1872,7 @@ The optional argument `physical=(pdim, ptag)` of
 group. Its dimension has to agree with `dim`. Continuing the example
 above, the following commands extract the mesh of the upper part of the
 box, which is shown in the right panel of the figure of the plane and
-the sphere intersecting in a circle, and the sphere as a surface complex:
+the sphere intersecting in a circle, and the sphere as a surface complex.
 
 ```julia
 ecu = gmsh_to_simplicial(physical=(3, pg_upper))
@@ -1894,7 +1894,7 @@ with its own labels, while [`gmsh_marker_cells`](@ref) returns cell
 indices in the given complex.
 
 We finish the example by saving the mesh to a file, which is used again
-in the next section, and by ending the `Gmsh` session:
+in the next section, and by ending the `Gmsh` session.
 
 ```julia
 gmsh.option.setNumber("Mesh.SaveAll", 1)
@@ -1911,7 +1911,7 @@ files such as STEP or IGES, and mesh files in the `.msh` format and many
 others. The function [`gmsh_file_to_simplicial`](@ref) opens any such
 file, generates a mesh if the file does not contain elements of the
 requested dimension, and converts the mesh. For example, the following
-`.geo` file describes a ball of radius `2`, together with a mesh size:
+`.geo` file describes a ball of radius `2`, together with a mesh size.
 
 ```
 SetFactory("OpenCASCADE");
@@ -1941,7 +1941,7 @@ previous models remain available, see `gmsh.model.list()` and
 conversion, including the physical groups stored in a mesh file. This
 allows the use of [`gmsh_marker_cells`](@ref) after reading a file. For
 example, the mesh of the intersecting surfaces which was saved at the
-end of the previous section can be read and analyzed as follows:
+end of the previous section can be read and analyzed as follows.
 
 ```julia
 gmsh.initialize()
@@ -1982,7 +1982,7 @@ unit spheres around the points `(-1/2, 0, 0)` and `(1/2, 0, 0)`, which
 intersect in a circle in the plane `x = 0`, together with the segment of
 the `x`-axis from `-1.9` to `1.9`, which crosses both spheres twice. The
 segment is a curve, i.e., an entity of dimension `1`, which is created
-from its two endpoints:
+from its two endpoints.
 
 ```julia
 gmsh.initialize()
@@ -2035,7 +2035,7 @@ Volumes can be used as objects as well. They are the natural way to
 describe *regions*, in which, for example, a vector field has a known
 behavior. Moreover, an object does not have to lie inside of the box. In
 the following example, the plane is larger than the box, and the solid
-unit ball is a region:
+unit ball is a region.
 
 ```julia
 gmsh.model.add("region")
@@ -2083,7 +2083,7 @@ consider a box which contains the unit sphere, a rectangle in the plane
 `x = 0.4`, and a triangulation of the paraboloid
 `z = -0.6 + (x^2 + y^2)/2` over the square `[-1.5, 1.5]^2`. The
 rectangle is created in a horizontal plane, then rotated by ninety
-degrees around the `y`-axis, and finally moved to the plane `x = 0.4`:
+degrees around the `y`-axis, and finally moved to the plane `x = 0.4`.
 
 ```julia
 gmsh.model.add("paraboloid")
@@ -2149,7 +2149,7 @@ the plane `y = 0`, together with the three surfaces.
 ![Common refinement of a sphere, a rectangle, and a triangulated paraboloid, meshed with Gmsh](img/meshing3d_trisurface.png)
 
 The following remarks summarize how common refinements are used in
-practice:
+practice.
 
 * **Describing the objects.** Constraint surfaces and regions have to
   be created as CAD entities with the functions in `gmsh.model.occ`, or,
@@ -2236,7 +2236,7 @@ has an attracting periodic orbit, the unit circle in the plane `x_3 = 0`,
 and an equilibrium at the origin with a two-dimensional unstable
 manifold, which is the open unit disk in the same plane. The ball of
 radius `2` is a trapping region. We mesh it with `Gmsh` and compute the
-connection matrix:
+connection matrix.
 
 ```julia
 using Gmsh: gmsh
@@ -2297,7 +2297,7 @@ Morse set with the Conley index of an attractor.
 itself is distributed under the MIT licence. The meshing backends
 `TetGen.jl` and `Gmsh.jl` are optional weak dependencies, which have to
 be installed and loaded separately by the user, and they are distributed
-under different licences:
+under different licences.
 
 * [TetGen](https://wias-berlin.de/software/tetgen/) is distributed under
   the GNU Affero General Public License, version 3 (AGPLv3). Commercial

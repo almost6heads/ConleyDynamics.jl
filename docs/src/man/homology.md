@@ -35,7 +35,7 @@ a brief introduction in the following. For more details, see
 
 As we saw earlier, a Lefschetz complex ``X`` is a collection of cells
 with associated nonnegative dimensions, together with a boundary map
-``\partial`` which is induced by the incidence coefficient map ``\kappa``.
+``\partial`` which is induced by the incidence coefficient map ``\kappa.``
 The fundamental idea behind homology is to turn this underlying information
 into an algebraic form in such a way that the boundary map becomes a linear
 map. For this, define the *``k``-th chain group* as
@@ -47,18 +47,18 @@ map. For this, define the *``k``-th chain group* as
 ```
 
 Since ``X_k`` denotes the collection of all cells of dimension
-``k``, this definition can be rephrased by saying that ``C_k(X)`` consists
+``k,`` this definition can be rephrased by saying that ``C_k(X)`` consists
 of all formal linear combinations of ``k``-dimensional cells with coefficients
-in the underlying field ``F``. It is not difficult to see that ``C_k(X)`` is
-in fact a vector space over ``F``. Moreover, its dimension is equal to the
-number of ``k``-dimensional cells in ``X``. The collection of all chain
-groups is ``C(X) = (C_k(X))_{k \in {\mathbb Z}}``, where we let
-``C_k(X) = \{ 0 \}`` for all ``k < 0`` and ``k > \dim X``.
+in the underlying field ``F.`` It is not difficult to see that ``C_k(X)`` is
+in fact a vector space over ``F.`` Moreover, its dimension is equal to the
+number of ``k``-dimensional cells in ``X.`` The collection of all chain
+groups is ``C(X) = (C_k(X))_{k \in {\mathbb Z}},`` where we let
+``C_k(X) = \{ 0 \}`` for all ``k < 0`` and ``k > \dim X.``
 
 We now turn our attention to the boundary map. It was already explained how
 the incidence coefficient map ``\kappa`` can be used to define the boundary
 ``\partial \sigma \in C_{k-1}(X)`` for every ``k``-dimensional cell
-``\sigma \in X_k``. If one further defines
+``\sigma \in X_k.`` If one further defines
 
 ```math
    \partial \left( \sum_{i=1}^m \alpha_i \sigma_i \right) =
@@ -67,11 +67,11 @@ the incidence coefficient map ``\kappa`` can be used to define the boundary
    \sum_{i=1}^m \alpha_i \sigma_i \in C_k(X) \; ,
 ```
 
-then one obtains a map ``\partial : C_k(X) \to C_{k-1}(X)``. It is not 
+then one obtains a map ``\partial : C_k(X) \to C_{k-1}(X).`` It is not 
 difficult to verify that this map is both well-defined and linear.
 Sometimes, we write ``\partial_k`` instead of ``\partial`` to emphasize
 that we consider the boundary map defined on the ``k``-th chain group
-``C_k(X)``.
+``C_k(X).``
 
 Altogether, the above definitions have equipped us with a sequence
 of vector spaces and maps between them in the form
@@ -98,17 +98,17 @@ In other words, the pair ``(C(X), \partial)`` is a *chain complex*,
 which consists of a sequence of vector spaces over ``F`` and linear
 maps between them. Recall from linear algebra that any linear map
 induces two important subspaces, which in the context of algebraic
-topology are given special names as follows:
+topology are given special names as follows.
 
 - The elements of the subspace ``Z_k(X) = \mathrm{ker}\;
-  \partial_k`` are called the *``k``-cycles* of ``X``.
+  \partial_k`` are called the *``k``-cycles* of ``X.``
 - The elements of the subspace ``B_k(X) = \mathrm{im}\;
-  \partial_{k+1}`` are called the *``k``-boundaries* of ``X``.
+  \partial_{k+1}`` are called the *``k``-boundaries* of ``X.``
 
 Both of these vector spaces are subspaces of the ``k``-th chain
-group ``C_k(X)``. Furthermore, in view of the above identity
-``\partial_k \circ \partial_{k+1} = 0``, one immediately obtains
-the subspace inclusion ``B_k(X) \subset Z_k(X)``. We can
+group ``C_k(X).`` Furthermore, in view of the above identity
+``\partial_k \circ \partial_{k+1} = 0,`` one immediately obtains
+the subspace inclusion ``B_k(X) \subset Z_k(X).`` We can
 therefore define the quotient space
 
 ```math
@@ -118,11 +118,11 @@ therefore define the quotient space
 ```
 
 This vector space is called the *``k``-th homology group* of the
-Lefschetz complex ``X``. It is again a vector space over ``F``,
+Lefschetz complex ``X.`` It is again a vector space over ``F,``
 and therefore its dimension provides important information. In
 view of this, the dimension of the ``k``-th homology group ``H_k(X)``
 is called the *``k``-th Betti number of ``X``*, and abbreviated
-as ``\beta_k(X) = \dim H_k(X)``.
+as ``\beta_k(X) = \dim H_k(X).``
 
 In order to shed some light on the actual meaning of homology,
 and in particular the Betti numbers, we turn to an example.
@@ -141,24 +141,24 @@ tutorial, with a hollow triangle `ABC` and a filled triangle `DEF`.
 ![The simplicial complex from the tutorial](img/tutorialsimplex.png)
 
 For simplicity, we consider the associated Lefschetz complex ``X``
-over the field ``F = GF(2)``. Then chains in a chain group are just
+over the field ``F = GF(2).`` Then chains in a chain group are just
 a sum of individual cells of the same dimension.
 
 In this simple example, one can determine the cycles and boundaries
 for ``k=1`` directly. The vector space ``Z_1(X)`` of ``1``-cycles
 contains the two nonzero chains
 ``c_1 = \mathrm{AB} + \mathrm{BC} + \mathrm{AC}`` and
-``c_2 = \mathrm{DE} + \mathrm{EF} + \mathrm{DF}``,
-since one can verify that ``\partial c_1 = \partial c_2 = 0``.
+``c_2 = \mathrm{DE} + \mathrm{EF} + \mathrm{DF},``
+since one can verify that ``\partial c_1 = \partial c_2 = 0.``
 These are, however, not all nontrivial ``1``-cycles, as their sum
 ``c_1 + c_2`` is another one. Thus, the first cycle group is given by
-``Z_1(X) = \{ 0, c_1, c_2, c_1 + c_2 \}``. It is a vector space over
+``Z_1(X) = \{ 0, c_1, c_2, c_1 + c_2 \}.`` It is a vector space over
 ``F = GF(2)`` of dimension two, and any two nonzero elements of
 ``Z_1(X)`` form a basis. What about the ``1``-boundaries? The
 simplicial complex ``X`` contains only one ``2``-cell, namely
-``\mathrm{DEF}``, and its boundary is given by the chain ``c_2``.
-Thus, the first boundary group is given by ``B_1(X) = \{ 0, c_2 \}``,
-which is a one-dimensional vector space over ``F``.
+``\mathrm{DEF},`` and its boundary is given by the chain ``c_2.``
+Thus, the first boundary group is given by ``B_1(X) = \{ 0, c_2 \},``
+which is a one-dimensional vector space over ``F.``
 
 Combined, one can show that the first homology group ``H_1(X)``
 consists of the two equivalence classes
@@ -167,58 +167,58 @@ consists of the two equivalence classes
    H_1(X) = \left\{ B_1(X) , \; c_1 + B_1(X) \right\} \; ,
 ```
 
-where the class ``B_1(X)`` is the zero element in ``H_1(X)``.
+where the class ``B_1(X)`` is the zero element in ``H_1(X).``
 This implies that the first homology group is one-dimensional,
-and we have ``\beta_1(X) = 1``. In some sense, the basis element
-of ``H_1(X)``, which is the unique nonzero equivalence class
-given by ``c_1 + B_1(X)``, is *represented* by the cycle ``c_1``.
+and we have ``\beta_1(X) = 1.`` In some sense, the basis element
+of ``H_1(X),`` which is the unique nonzero equivalence class
+given by ``c_1 + B_1(X),`` is *represented* by the cycle ``c_1.``
 
 The above mathematically precise description can be summarized as
 follows. All three nontrivial cycles in ``Z_1(X)`` have the potential
-to enclose two-dimensional holes in the simplicial complex ``X``,
+to enclose two-dimensional holes in the simplicial complex ``X,``
 since they are chains without boundary. However, some of these
 potential holes have been filled in by two-dimensional cells. Thus,
 while ``c_1`` does indeed represent a hole, the chain ``c_2``
-does not, since its interior is filled in by ``\mathrm{DEF}``.
+does not, since its interior is filled in by ``\mathrm{DEF}.``
 Note that the cycle ``c_1 + c_2`` does not create a second hole,
-since we have ``(c_1 + c_2) - c_1 = c_2 \in B_1(X)``. In other
+since we have ``(c_1 + c_2) - c_1 = c_2 \in B_1(X).`` In other
 words, the first Betti number counts the number of independent
-holes in the complex ``X``.
+holes in the complex ``X.``
 
 One can extend this discussion also to other dimensions and to
-general Lefschetz complexes ``X``. In this way, one obtains the
-following informal interpretations of the Betti numbers:
+general Lefschetz complexes ``X.`` In this way, one obtains the
+following informal interpretations of the Betti numbers.
 
 - ``\beta_0(X)`` counts the number of *connected components*
-  of ``X``,
+  of ``X,``
 - ``\beta_1(X)`` counts the number of independent *holes* 
-  in ``X``,
+  in ``X,``
 - ``\beta_2(X)`` counts the number of independent *cavities*
-  in ``X``.
+  in ``X.``
 
 In general, one can show that ``\beta_k(X)`` represents the
 number of independent ``k``-dimensional holes in the
-Lefschetz complex ``X``. For more details, see [munkres:84a](@cite).
+Lefschetz complex ``X.`` For more details, see [munkres:84a](@cite).
 
 The package
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
 provides two methods to compute standard homology, both of which use
-the function name `homology`:
+the function name `homology`.
 
 - In the first version, [`homology`](@ref) expects one input argument `lc`,
   which has to be of the Lefschetz complex type [`LefschetzComplex`](@ref).
   It returns a vector `betti` of integers, whose length is one more than 
   the dimension of the complex. The ``k``-th Betti number ``\beta_k(X)``
   is returned in `betti[k+1]`.
-- In the second version, [`homology`](@ref) expects two input arguments:
-  An underlying Lefschetz complex `lc` as above, together with an 
+- In the second version, [`homology`](@ref) expects two input arguments,
+  namely an underlying Lefschetz complex `lc` as above, together with an 
   argument of type [`Cells`](@ref), which describes a locally closed
   subset of `lc`. In this case, the function returns the homology of
   the associated subcomplex.
 
 In both versions of this function, one can also specify the optional
 argument `algorithm`, which has to be of type `String`. It selects the
-method used for computing homology:
+method used for computing homology.
 
 * `algorithm = "matrix"` selects the standard matrix algorithm,
   as for example described in [edelsbrunner:harer:10a](@cite),
@@ -230,7 +230,7 @@ method used for computing homology:
 By default, the function uses the Morse reduction algorithm `morse`.
 
 We would like to point out that the field ``F`` is implicit in the
-data structure for the Lefschetz complex ``X``, and therefore it does
+data structure for the Lefschetz complex ``X,`` and therefore it does
 not have to be specified. It can always be queried using the function
 [`lefschetz_field`](@ref). For the above example one obtains
 
@@ -258,7 +258,7 @@ simplices2 = [["A","B"],["A","F"],["B","F"],["B","C","G"],["D","E","H"],["C","D"
 sc2 = create_simplicial_complex(labels2,simplices2)
 ```
 
-and its homology can then be determined as follows:
+and its homology can then be determined as follows.
 
 ```julia
 julia> homology(sc2)
@@ -268,9 +268,9 @@ julia> homology(sc2)
  0
 ```
 
-This complex is also connected, and therefore one has ``\beta_0(X) = 1``.
+This complex is also connected, and therefore one has ``\beta_0(X) = 1.``
 However, this time one obtains two independent holes, which results in
-``\beta_1(X) = 2``.
+``\beta_1(X) = 2.``
 
 ![Sample cubical complex](img/lefschetzex4.png)
 
@@ -315,7 +315,7 @@ julia> homology(cc2bnd)
 
 This complex is connected and has no holes, but it does have one
 cavity. As shown, these observations translate into the Betti numbers
-``\beta_0(X) = 1`` and ``\beta_1(X) = 0``, as well as ``\beta_2(X) = 1``.
+``\beta_0(X) = 1`` and ``\beta_1(X) = 0,`` as well as ``\beta_2(X) = 1.``
 
 Beyond these simple illustrative examples, homology can be a useful
 tool in a variety of applied settings. For example, it can be used to
@@ -328,14 +328,14 @@ For the definition of the Conley index of an isolated invariant set
 another notion of homology is essential, namely *relative homology*.
 For this, we assume that ``X`` is a Lefschetz complex, and
 ``Y \subset X`` is a closed subset. In other words, for every 
-cell in ``Y``, all of its faces are contained in ``Y`` as well. 
+cell in ``Y,`` all of its faces are contained in ``Y`` as well. 
 Then *relative homology* defines a sequence of groups
 ``H_k(X,Y)`` for ``k \in \mathbb{Z}`` which basically measures
 the topological properties of ``X`` if the subset ``Y`` is contracted
 to a point and then forgotten.
 
 This admittedly very vague definition can be made precise in a number
-of ways. Two of these can easily be described:
+of ways. Two of these can easily be described.
 
 - We have already seen that any locally closed subset of a Lefschetz
   complex is again a Lefschetz complex. Since the subset ``Y \subset X``
@@ -350,10 +350,10 @@ of ways. Two of these can easily be described:
   ```
   In other words, the *relative homology* of the pair ``(X,Y)`` is just
   the regular homology of the Lefschetz complex given by the set
-  ``X \setminus Y``, with the incidence coefficient map inherited 
-  from ``X``.
+  ``X \setminus Y,`` with the incidence coefficient map inherited 
+  from ``X.``
 - On a more topological level, one can also think of the relative
-  homology of ``(X,Y)`` in the following way. In the complex ``X``,
+  homology of ``(X,Y)`` in the following way. In the complex ``X,``
   identify all cells in ``Y`` to a single point, in the sense of
   the *quotient space* ``X / Y`` defined in a standard topology course.
   Then one can show that
@@ -363,17 +363,17 @@ of ways. Two of these can easily be described:
      k \in \mathbb{Z} ,
   ```
   where ``\tilde{H}_k(Z)`` denotes the *reduced homology* of a space
-  ``Z``. While the details of this latter notion of homology can be
+  ``Z.`` While the details of this latter notion of homology can be
   found in [munkres:84a; Section 7](@cite), for our purposes it suffices
   to note that the Betti numbers in reduced homology can be obtained
   from the ones in regular homology by decreasing the ``0``-th Betti
-  number by ``1``, and keeping all other Betti numbers unchanged.
+  number by ``1,`` and keeping all other Betti numbers unchanged.
 
 The precise mathematical definition of relative homology can be found
 in [munkres:84a; Section 9](@cite), and it is briefly introduced in the
 following. Since the ``k``-th chain group of a Lefschetz complex consists
 of all formal linear combinations of ``k``-dimensional cells, one can
-consider the vector space ``C_k(Y)`` as a subspace of ``C_k(X)``. Thus,
+consider the vector space ``C_k(Y)`` as a subspace of ``C_k(X).`` Thus,
 it makes sense to form the quotient groups
 
 ```math
@@ -381,7 +381,7 @@ it makes sense to form the quotient groups
 ```
 
 as in linear algebra. Moreover, if one considers a class ``[x] \in
-C_k(X,Y)`` represented by some ``x \in C_k(X)``, then the definition
+C_k(X,Y)`` represented by some ``x \in C_k(X),`` then the definition
 
 ```math
    \partial [x] = [\partial x] \in C_{k-1}(X, Y)
@@ -390,23 +390,23 @@ C_k(X,Y)`` represented by some ``x \in C_k(X)``, then the definition
 ```
 
 gives a well-defined linear map ``\partial : C_k(X,Y) \to C_{k-1}(X,Y)``
-which satisfies ``\partial \circ \partial = 0``. In other words, the
+which satisfies ``\partial \circ \partial = 0.`` In other words, the
 collection ``(C_k(X,Y))_{k \in \mathbb{Z}}`` equipped with this boundary
 operator ``\partial`` is a chain complex, and its associated homology
 groups ``H_k(X,Y)`` are called the *relative homology groups of the
 pair ``(X,Y)``*. Notice that by forming the quotient spaces
-``C_k(X) / C_k(Y)``, the chains in the subspace are all identified
+``C_k(X) / C_k(Y),`` the chains in the subspace are all identified
 and set to zero, as mentioned earlier.
 
 In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 relative homology can be computed using [`relative_homology`](@ref).
-There are two possible ways to invoke this function:
+There are two possible ways to invoke this function.
 
 - The method
   [`relative_homology(lc::LefschetzComplex, subc::Cells)`](@ref)
-  expects a Lefschetz complex `lc` which represents ``X``, together
+  expects a Lefschetz complex `lc` which represents ``X,`` together
   with a list of cells `subc`. The closure of this cell list
-  determines the closed subcomplex ``Y``.
+  determines the closed subcomplex ``Y.``
 - The method
   [`relative_homology(lc::LefschetzComplex, subc::Cells, subc0::Cells)`](@ref)
   expects an ambient Lefschetz complex specified by the argument `lc`.
@@ -438,9 +438,9 @@ simplices2 = [["A","B"],["A","F"],["B","F"],["B","C","G"],["D","E","H"],["C","D"
 sc2 = create_simplicial_complex(labels2,simplices2)
 ```
 
-If we identify the vertices ``\mathrm{A}`` and ``\mathrm{E}``,
+If we identify the vertices ``\mathrm{A}`` and ``\mathrm{E},``
 then an additional loop is created along the bottom of the original
-simplicial complex. This leads to the following relative homology:
+simplicial complex. This leads to the following relative homology.
 
 ```julia
 julia> relative_homology(sc2, ["A","E"])
@@ -452,9 +452,10 @@ julia> relative_homology(sc2, ["A","E"])
 
 Note that the ``0``-th Betti number becomes zero, since these
 identified vertices are considered as zero in the chain
-group ``C_0(X,Y)``.
+group ``C_0(X,Y).``
 On the other hand, if we consider the boundary of the triangle
-``\mathrm{DEH}`` as the subcomplex ``Y``, then one obtains:
+``\mathrm{DEH}`` as the subcomplex ``Y,`` then one obtains the
+following result.
 
 ```julia
 julia> relative_homology(sc2, ["DE","DH","EH"])
@@ -469,8 +470,9 @@ the first Betti number does not change, as no new holes are created.
 Nevertheless, collapsing the boundary of the triangle to a point
 does create a cavity, and therefore the ``2``-nd Betti number is
 now one. One can also just consider the closure of the triangle 
-``\mathrm{BCG}`` as a Lefschetz complex ``X``, and use its
-boundary as subcomplex ``Y``. In this case we get:
+``\mathrm{BCG}`` as a Lefschetz complex ``X,`` and use its
+boundary as subcomplex ``Y.`` In this case, the relative
+homology is as follows.
 
 ```julia
 julia> relative_homology(sc2, ["BCG"], ["BC","BG","CG"])
@@ -482,10 +484,10 @@ julia> relative_homology(sc2, ["BCG"], ["BC","BG","CG"])
 
 This is the reduced homology of a two-dimensional sphere,
 which is the topological space obtained from the quotient
-space ``X / Y``.
+space ``X / Y.``
 As our final example, consider the closed edge ``\mathrm{AB}``
-as Lefschetz complex ``X``, and the vertex ``\mathrm{B}`` as
-subcomplex ``Y``, then the relative homology of the pair
+as Lefschetz complex ``X,`` and the vertex ``\mathrm{B}`` as
+subcomplex ``Y,`` then the relative homology of the pair
 ``(X,Y)`` is given by
 
 ```julia
@@ -500,7 +502,7 @@ In this case, all Betti numbers are zero. This can also be
 seen by recalling that this relative homology is isomorphic
 to the relative homology of the two-element Lefschetz complex
 which consists only of the edge ``\mathrm{AB}`` and the
-vertex ``\mathrm{A}``:
+vertex ``\mathrm{A}{:}``
 
 ```julia
 julia> homology(lefschetz_subcomplex(sc2, ["A","AB"]))
@@ -518,23 +520,23 @@ The Betti numbers tell us how many independent holes a Lefschetz
 complex ``X`` has, but not where they are. Recall from the discussion
 of the simplicial complex from the tutorial that the class of the
 cycle ``c_1 = \mathrm{AB} + \mathrm{BC} + \mathrm{AC}`` is the unique
-nonzero element of ``H_1(X)`` over ``GF(2)``. In this sense, the cycle
+nonzero element of ``H_1(X)`` over ``GF(2).`` In this sense, the cycle
 ``c_1`` describes the location of the hole. This leads to the
 following notion.
 
 !!! tip "Definition: Homology generators"
-    Let ``X`` be a Lefschetz complex over the field ``F``, and let
-    ``k \ge 0``. A collection of ``k``-cycles
+    Let ``X`` be a Lefschetz complex over the field ``F,`` and let
+    ``k \ge 0.`` A collection of ``k``-cycles
     ``z_1, \ldots, z_m \in Z_k(X)`` is called a *set of homology
     generators in dimension ``k``*, if the homology classes
     ``z_1 + B_k(X), \ldots, z_m + B_k(X)`` form a basis of the vector
-    space ``H_k(X)``. In particular, one then has ``m = \beta_k(X)``.
+    space ``H_k(X).`` In particular, one then has ``m = \beta_k(X).``
 
 Homology generators are far from unique. If ``z_1`` is a generator,
-then ``z_1 + b`` is another one for every ``b \in B_k(X)``.
+then ``z_1 + b`` is another one for every ``b \in B_k(X).``
 In addition, one can always replace a basis by any other basis of the
 same vector space. In the example from the tutorial, both ``c_1`` and
-``c_1 + c_2`` are generators of ``H_1(X)``, since they represent the
+``c_1 + c_2`` are generators of ``H_1(X),`` since they represent the
 same homology class. For a complex with many cells, the cycles that
 an algorithm finds can be quite different from the shortest possible
 ones. Finding small, or in some sense optimal, generators is a hard
@@ -545,7 +547,7 @@ In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
 homology generators are computed by the functions
 [`homology_generators`](@ref) and [`relative_homology_generators`](@ref).
 They accept the same forms of arguments as [`homology`](@ref) and
-[`relative_homology`](@ref), respectively:
+[`relative_homology`](@ref), respectively.
 
 - The method `homology_generators(lc)` computes generators of the
   homology of the Lefschetz complex `lc`.
@@ -557,15 +559,15 @@ They accept the same forms of arguments as [`homology`](@ref) and
   cycles of the subcomplex `subc`, and they may well be boundaries in
   `lc`. As explained in the section on [Relative Homology](@ref), if
   `subc` is the difference ``X \setminus Y`` of closed sets
-  ``Y \subset X``, then these are generators of the relative homology ``H_k(X,Y)``. An error is
+  ``Y \subset X,`` then these are generators of the relative homology ``H_k(X,Y).`` An error is
   raised if `subc` is not locally closed.
 - The method `relative_homology_generators(lc, subc)` computes
   generators of the relative homology of the pair
-  ``(\mathrm{lc}, \mathrm{cl}\,\mathrm{subc})``, in the same way
+  ``(\mathrm{lc}, \mathrm{cl}\,\mathrm{subc}),`` in the same way
   as the method `relative_homology(lc, subc)`.
 - The method `relative_homology_generators(lc, subc, subc0)` computes
   generators of the relative homology of the pair
-  ``(\mathrm{cl}\,\mathrm{subc}, \mathrm{cl}\,\mathrm{subc0})``,
+  ``(\mathrm{cl}\,\mathrm{subc}, \mathrm{cl}\,\mathrm{subc0}),``
   in the same way as the method `relative_homology(lc, subc, subc0)`.
 
 In all four cases, the functions return a vector `gens` of sparse
@@ -576,7 +578,7 @@ generator. Its rows are indexed by all cells of the complex `lc`, and
 the entries of a column are the coefficients of the generator. Since
 a cycle of a large complex usually involves only a small fraction of
 its cells, these matrices are very sparse. The number of
-columns of `gens[k+1]` is the Betti number ``\beta_k``, and the
+columns of `gens[k+1]` is the Betti number ``\beta_k,`` and the
 cells of the ``j``-th generator can be found with the command
 `lc.labels[sparse_get_nz_column(gens[k+1], j)]`. The coefficients
 are contained in the vector `sparse_get_column(gens[k+1], j)`, which
@@ -591,9 +593,9 @@ generators of the homology of the whole complex, then the product
 `lc.boundary * gens[k+1]` is the zero matrix. For a subset `subc`,
 the same is true after removing all rows of this product which do
 not belong to `subc`. Similarly, the generators computed by
-[`relative_homology_generators`](@ref) are relative cycles: They are
+[`relative_homology_generators`](@ref) are relative cycles. They are
 supported in the locally closed set
-``\mathrm{cl}\,\mathrm{subc} \setminus \mathrm{cl}\,\mathrm{subc0}``,
+``\mathrm{cl}\,\mathrm{subc} \setminus \mathrm{cl}\,\mathrm{subc0},``
 or in ``\mathrm{lc} \setminus \mathrm{cl}\,\mathrm{subc}`` for the
 method with two arguments, and their boundaries vanish on this set.
 
@@ -634,7 +636,7 @@ julia> length(sparse_get_nz_column(gens[2], 1))
 ```
 
 The generator in dimension zero is a single vertex, namely the center
-of the unit square ``[9,10] \times [8,9]``, and the one in dimension
+of the unit square ``[9,10] \times [8,9],`` and the one in dimension
 one is a cycle which consists of ``29`` edges. Both are shown in the
 figure of the annulus generator. The cycle goes once around the hole,
 as it has to, but it is not the shortest such cycle. This illustrates
@@ -681,25 +683,25 @@ The two cycles in dimension one are shown in the figure of the torus
 generators. Since the boundary edges appear twice in the net, they are
 drawn twice. The first cycle runs from ``\mathrm{c}`` on the bottom
 side through ``\mathrm{2}`` and ``\mathrm{3}`` to ``\mathrm{b}`` on
-the top side, and then along the top edge back to ``\mathrm{c}``, which
+the top side, and then along the top edge back to ``\mathrm{c},`` which
 is identified with the vertex ``\mathrm{c}`` on the bottom side. Thus,
 it goes once around the torus in the vertical direction. Similarly,
 the second cycle goes once around the torus in the horizontal
 direction, since it leaves the square on the right side through the
-edge ``\mathrm{3e}``, and comes back on the left side through the edge
-``\mathrm{ae}``, from where it runs along the bottom edge
-``\mathrm{ab}`` back to ``\mathrm{b}``. Note that both cycles share the edge ``\mathrm{3b}``,
+edge ``\mathrm{3e},`` and comes back on the left side through the edge
+``\mathrm{ae},`` from where it runs along the bottom edge
+``\mathrm{ab}`` back to ``\mathrm{b}.`` Note that both cycles share the edge ``\mathrm{3b},``
 and that they are nevertheless independent in homology. The generator
 in dimension two is the sum of all ``20`` triangles of the torus, i.e.,
 it is the *fundamental cycle* of the torus, and a generator in
-dimension zero is the vertex ``\mathrm{b}``.
+dimension zero is the vertex ``\mathrm{b}.``
 
 ![The two generators in dimension one of the torus](img/gen_torus.png)
 
 Over the rationals, the generators in this example are chains with
-coefficients ``\pm 1``. For `sc = simplicial_torus(0)` one obtains the same cells
+coefficients ``\pm 1.`` For `sc = simplicial_torus(0)` one obtains the same cells
 as before, but the coefficients now encode the orientation of the
-edges along the cycle:
+edges along the cycle.
 
 ```julia
 julia> sc = simplicial_torus(0);
@@ -723,8 +725,8 @@ projective plane generator, where this time opposite points on the
 boundary of the square are identified, i.e., the vertex ``\mathrm{a}``
 in the lower left corner is identified with the vertex ``\mathrm{a}``
 in the upper right corner. Over ``GF(2)`` the Betti numbers are given
-by ``1``, ``1``, and ``1``, and there is a generator in every
-dimension:
+by ``1,`` ``1,`` and ``1,`` and there is a generator in every
+dimension.
 
 ```julia
 julia> rp = simplicial_projective_plane(2);
@@ -750,9 +752,9 @@ top side of the square, and it runs vertically down through the
 vertices ``\mathrm{3}`` and ``\mathrm{2}`` to the vertex
 ``\mathrm{c}`` on the bottom side. Since this vertex is identified
 with the vertex ``\mathrm{c}`` on the top side, the cycle closes up
-along the boundary edge ``\mathrm{bc}``, which appears both on the
+along the boundary edge ``\mathrm{bc},`` which appears both on the
 top side and on the bottom side of the square. Denote this cycle
-by ``z``.
+by ``z.``
 In contrast to the torus, the cycle ``z`` goes around a hole which
 disappears when it is traversed twice, and this is why the result
 depends on the field.
@@ -764,7 +766,7 @@ add them up. In the boundary of this sum, every edge inside the square
 appears twice, once in each direction, and therefore cancels. An edge
 on the boundary of the square, however, is identified with the
 opposite edge, and both copies are traversed in the same direction.
-Thus the boundary of the sum of all triangles equals ``2 w``, where
+Thus the boundary of the sum of all triangles equals ``2 w,`` where
 ``w`` is the closed path which runs once along half of the boundary of
 the square, from the vertex ``\mathrm{a}`` in the lower left corner to
 the vertex ``\mathrm{a}`` in the upper right corner. Since ``z`` and
@@ -772,14 +774,14 @@ the vertex ``\mathrm{a}`` in the upper right corner. Since ``z`` and
 therefore also ``2 z`` is a boundary, see
 [munkres:84a; Section 6](@cite). The two fields now behave differently:
 
-- Over ``GF(2)`` we have ``2 z = 0``, so the above statement contains
+- Over ``GF(2)`` we have ``2 z = 0,`` so the above statement contains
   no information. In fact, ``z`` is not a boundary, as the computation
   shows. Moreover, the sum of
   all triangles is a cycle, since its boundary ``2 w`` vanishes, and
   it generates the homology in dimension two.
-- Over the rationals one can divide by ``2``. If ``2 z`` is the
-  boundary of a chain ``c``, then ``z`` is the boundary of
-  ``c / 2``. So ``z`` is no longer a generator, and the hole
+- Over the rationals one can divide by ``2.`` If ``2 z`` is the
+  boundary of a chain ``c,`` then ``z`` is the boundary of
+  ``c / 2.`` So ``z`` is no longer a generator, and the hole
   disappears. Moreover, the sum of all triangles has the
   nonzero boundary ``2 w.`` Changing the orientations of some
   triangles does not help, since the edges inside the square only
@@ -788,7 +790,7 @@ therefore also ``2 z`` is a boundary, see
   projective plane is not orientable.
 
 Correspondingly, over the rationals there is only the generator in
-dimension zero:
+dimension zero.
 
 ```julia
 julia> rp = simplicial_projective_plane(0);
@@ -826,17 +828,17 @@ julia> lc.labels[sparse_get_nz_column(gens[2], 1)]
 
 i.e., the generator in dimension one is the periodic orbit itself.
 Similarly, the generators of the Morse sets ``\{\mathrm{ADE}\}`` and
-``\{\mathrm{EF}\}``, whose Conley indices are concentrated in
+``\{\mathrm{EF}\},`` whose Conley indices are concentrated in
 dimensions two and one, are the cells ``\mathrm{ADE}`` and
-``\mathrm{EF}``. In these cases the generators are not cycles of
-``X``, but only relative cycles, since their boundaries are not zero.
+``\mathrm{EF}.`` In these cases the generators are not cycles of
+``X,`` but only relative cycles, since their boundaries are not zero.
 Their boundaries, however, lie in the mouths of the Morse sets.
 
 The same can be seen in a larger example. Consider the planar vector
 field `cyclevf` from the chapter on
 [Strong Isolation and Periodicity](@ref),
 which has an attracting periodic orbit, the circle of radius one
-around the point ``(2,2)``, and an unstable focus at its center. Its
+around the point ``(2,2),`` and an unstable focus at its center. Its
 finest strongly accumulating multivector field on a triangulation of
 the square ``[0,4]^2`` is computed via
 
@@ -873,16 +875,16 @@ generators.
 ![The Morse set of the periodic orbit (light orange) with its generator in dimension one (red), and the generator in dimension two of the focus (light blue) with its boundary (blue)](img/gen_periodic.png)
 
 **Example 5: Relative homology generators.** For the pair
-``(X,Y)`` of a Lefschetz complex ``X`` and a closed subcomplex ``Y``,
+``(X,Y)`` of a Lefschetz complex ``X`` and a closed subcomplex ``Y,``
 the function [`relative_homology_generators`](@ref) computes
-generators of the relative homology ``H_k(X,Y)``. These are chains in
-``X \setminus Y`` whose boundaries lie in ``Y``, and in contrast to
-the cycles of ``X`` they can start and end in ``Y``. To see this,
+generators of the relative homology ``H_k(X,Y).`` These are chains in
+``X \setminus Y`` whose boundaries lie in ``Y,`` and in contrast to
+the cycles of ``X`` they can start and end in ``Y.`` To see this,
 consider again the simplicial complex `sc2` with the vertices
 ``\mathrm{A}`` to ``\mathrm{H}`` from the section on
 [Relative Homology](@ref). Identifying the two vertices
 ``\mathrm{A}`` and ``\mathrm{E}`` leads to the relative Betti numbers
-``(0,3,0)``, and the corresponding generators are
+``(0,3,0),`` and the corresponding generators are
 
 ```julia
 julia> gens = relative_homology_generators(sc2, ["A","E"]);
@@ -895,23 +897,23 @@ julia> [sc2.labels[sparse_get_nz_column(gens[2], j)] for j in 1:3]
 ```
 
 The first generator is the cycle of ``X`` around the hollow triangle
-``\mathrm{ABF}``. The other two
-generators, however, are paths from ``\mathrm{A}`` to ``\mathrm{E}``,
+``\mathrm{ABF}.`` The other two
+generators, however, are paths from ``\mathrm{A}`` to ``\mathrm{E},``
 one along the bottom of the complex and one through the vertices
-``\mathrm{G}`` and ``\mathrm{H}``. Their boundary is
+``\mathrm{G}`` and ``\mathrm{H}.`` Their boundary is
 ``\mathrm{A} + \mathrm{E},`` which is zero in the relative chain group
-``C_0(X,Y)``. Once the endpoints are identified, both paths become
+``C_0(X,Y).`` Once the endpoints are identified, both paths become
 loops. The difference of the two paths is a cycle of ``X`` which
-goes around the hole bounded by ``\mathrm{C}``, ``\mathrm{D}``,
-``\mathrm{G}``, and ``\mathrm{H}``. Note that one obtains something completely
+goes around the hole bounded by ``\mathrm{C},`` ``\mathrm{D},``
+``\mathrm{G},`` and ``\mathrm{H}.`` Note that one obtains something completely
 different with the command `homology_generators(sc2, ["A","E"])`.
 It computes generators of the homology of the set
 ``\{\mathrm{A}, \mathrm{E}\}`` itself, considered as a Lefschetz
 complex, i.e., the two vertices ``\mathrm{A}`` and ``\mathrm{E}`` as
 generators in dimension zero.
 
-Similarly, if ``Y`` is the boundary of the triangle ``\mathrm{DEH}``,
-then the relative Betti numbers are ``(0,2,1)``, and one obtains
+Similarly, if ``Y`` is the boundary of the triangle ``\mathrm{DEH},``
+then the relative Betti numbers are ``(0,2,1),`` and one obtains
 
 ```julia
 julia> gens = relative_homology_generators(sc2, ["DE","DH","EH"]);
@@ -926,19 +928,19 @@ julia> sc2.labels[sparse_get_nz_column(gens[3], 1)]
  "DEH"
 ```
 
-The generator in dimension two is the triangle ``\mathrm{DEH}``,
-whose boundary lies in ``Y``, and which becomes a sphere once its
+The generator in dimension two is the triangle ``\mathrm{DEH},``
+whose boundary lies in ``Y,`` and which becomes a sphere once its
 boundary is collapsed to a point. In dimension one, the Betti number
 is the same as for ``X`` itself. Nevertheless, the second generator
-is not the cycle around the hole bounded by ``\mathrm{C}``,
-``\mathrm{D}``, ``\mathrm{G}``, and ``\mathrm{H}``, but a path from
-``\mathrm{D}`` to ``\mathrm{H}``. In ``H_1(X,Y)``, these two chains
+is not the cycle around the hole bounded by ``\mathrm{C},``
+``\mathrm{D},`` ``\mathrm{G},`` and ``\mathrm{H},`` but a path from
+``\mathrm{D}`` to ``\mathrm{H}.`` In ``H_1(X,Y),`` these two chains
 represent the same class, since they differ by the boundary of the
-triangle ``\mathrm{BCG}`` and the edge ``\mathrm{DH}``, which lies
-in ``Y``. All six generators are shown in
+triangle ``\mathrm{BCG}`` and the edge ``\mathrm{DH},`` which lies
+in ``Y.`` All six generators are shown in
 the figure of the relative homology generators.
 
-![Relative homology generators of the sample simplicial complex, where the closed subcomplex Y is shown in purple. Top row: Y consists of the vertices A and E. Bottom row: Y is the boundary of the triangle DEH](img/gen_relative.png)
+![Relative homology generators of the sample simplicial complex, where the closed subcomplex Y is shown in purple. In the top row, Y consists of the vertices A and E, and in the bottom row, Y is the boundary of the triangle DEH](img/gen_relative.png)
 
 **How the generators are computed.** The algorithm `"matrix"` applies
 the standard reduction algorithm of [edelsbrunner:harer:10a](@cite) to
@@ -959,7 +961,7 @@ algorithm. Finally, every generator is lifted back to the original
 complex through the chain equivalences between the complexes of
 consecutive reduction steps, see [harker:etal:14a; Theorem 3.10](@cite)
 and [harker:etal:21a](@cite). In each step, a cycle ``z`` of the Morse
-complex is mapped to the cycle ``\varphi(z) = z + \gamma(\partial z)``,
+complex is mapped to the cycle ``\varphi(z) = z + \gamma(\partial z),``
 where ``\gamma`` adds multiples of matched cells along gradient paths
 in such a way that the boundary of the lifted chain vanishes. These
 lifts are computed with the same algorithm that is used for the
@@ -967,7 +969,7 @@ reductions themselves.
 
 The following table compares [`homology_generators`](@ref) with the
 computation of the Betti numbers by [`homology`](@ref) for some larger
-complexes over ``GF(2)``, in the columns labeled "Betti numbers"
+complexes over ``GF(2),`` in the columns labeled "Betti numbers"
 and "generators", respectively. Both functions used the Morse reduction
 algorithm, and the computations were performed sequentially with
 Julia 1.13. The last column contains the memory allocated by
@@ -1012,59 +1014,59 @@ More precisely, consider the sequence of Lefschetz complexes
 ```
 
 where we assume that ``X^{(k)}`` is closed in ``X^{(n)}`` for 
-all ``1 \le k < n``. This is called a *filtration* of Lefschetz
+all ``1 \le k < n.`` This is called a *filtration* of Lefschetz
 complexes. As we have seen above, every one of the complexes
 ``X^{(k)}`` has associated homology groups, and the notion of
 persistence is concerned with how these groups change as ``k``
-is increased from ``1`` to ``n``. More precisely, this is
-based on the following intuition:
+is increased from ``1`` to ``n.`` More precisely, this is
+based on the following intuition.
 
-- For ``k = 1``, the Betti numbers of the Lefschetz complex
+- For ``k = 1,`` the Betti numbers of the Lefschetz complex
   ``X^{(1)}`` describe how many nontrivial holes the complex
   has in each dimension. Each of these holes is represented
   by a cycle which generates the associated homology class.
   One then says that each of these homology classes is
-  *born* at ``k=1``.
+  *born* at ``k=1.``
 - As one passes from the complex ``X^{(k)}`` to the 
-  complex ``X^{(k+1)}``, for ``k = 1,\ldots,n-1,`` these
-  Betti numbers can change in a number of ways:
-  - A new homology class is created in ``X^{(k+1)}``, which
+  complex ``X^{(k+1)},`` for ``k = 1,\ldots,n-1,`` these
+  Betti numbers can change in a number of ways.
+  - A new homology class is created in ``X^{(k+1)},`` which
     leads to an increase in the corresponding Betti number.
     As before, this means that a new homology class
-    is *born* at level ``k+1``.
+    is *born* at level ``k+1.``
   - A homology class that was present in ``X^{(k)}``
-    is no longer present in ``X^{(k+1)}``. On the one hand,
+    is no longer present in ``X^{(k+1)}.`` On the one hand,
     this could be the result of the merging of two separate
     topological features, such as for example two
     separate connected components of the complex
     ``X^{(k)}`` which become one connected component
-    in ``X^{(k+1)}``. On the other hand, the corresponding
+    in ``X^{(k+1)}.`` On the other hand, the corresponding
     hole in the complex could have been filled in through
     the introduction of cells in the set difference
-    ``X^{(k+1)} \setminus X^{(k)}``. In either case,
-    we say that the homology class *died* at level ``k+1``.
+    ``X^{(k+1)} \setminus X^{(k)}.`` In either case,
+    we say that the homology class *died* at level ``k+1.``
 - The *persistent homology* associated with this filtration
   then consists of a collection of *persistence intervals*
   for each dimension. All of these intervals are of the form
-  ``[b,d)``, where ``b`` denotes the *birth time* and ``d``
+  ``[b,d),`` where ``b`` denotes the *birth time* and ``d``
   the *death time* of a topological feature. Note that some
   homology classes might still be present in the homology of
   the final Lefschetz complex ``X^{(n)},`` and in this case
-  one obtains an interval of the form ``[b,\infty)``, i.e.,
+  one obtains an interval of the form ``[b,\infty),`` i.e.,
   the *feature never dies*.
 
 With the above intuitive description one usually can work
 out the collection of persistence intervals for small and
 simple examples. There is, however, one final ambiguity
 that has to be resolved. Suppose that two topological
-features are born at times ``b_1`` and ``b_2``, and they
-merge to a single feature at time ``d``. Which of these
+features are born at times ``b_1`` and ``b_2,`` and they
+merge to a single feature at time ``d.`` Which of these
 survives into the next complex, and which dies? In this
 situation, the *elder rule* applies, which says that the
-older feature persists. Thus, if ``b_1 \ge b_2``, then 
-one obtains the persistence interval ``[b_1,d)``, while
+older feature persists. Thus, if ``b_1 \ge b_2,`` then 
+one obtains the persistence interval ``[b_1,d),`` while
 the death time ``e`` in the interval ``[b_2,e)`` will be
-determined by a later level, i.e., we have ``e > d``.
+determined by a later level, i.e., we have ``e > d.``
 
 In order to illustrate this informal definition, we consider
 the filtration given by the four simplicial complexes shown
@@ -1078,36 +1080,36 @@ last one is equal to, one of our earlier examples.
 ![The 4-th complex in the filtration](img/persistence4.png)
 
 In this simple example, the persistence intervals in each
-dimension can be determined easily:
+dimension can be determined easily.
 
 - **Dimension 0**: The first complex has one connected 
   component. A second component, namely the vertex
-  ``\mathrm{H}``, is added in ``X^{(2)}``. Both of these 
-  components merge in ``X^{(3)}``, and no additional
+  ``\mathrm{H},`` is added in ``X^{(2)}.`` Both of these 
+  components merge in ``X^{(3)},`` and no additional
   components are created. In view of the elder rule, this
   gives the two persistence intervals ``[1,\infty)``
-  and ``[2,3)``.
+  and ``[2,3).``
 - **Dimension 1**: The first hole is created in ``X^{(2)},``
   given by the cycle ``\mathrm{AB} + \mathrm{AF} +
-  \mathrm{BF}``. Moreover, in ``X^{(3)}`` the hole determined
+  \mathrm{BF}.`` Moreover, in ``X^{(3)}`` the hole determined
   by the chain ``\mathrm{DE} + \mathrm{DH} + \mathrm{EH}``
   is added to the mix. Finally, in ``X^{(4)}`` the latter hole
-  is removed through filling in the triangle ``\mathrm{DEH}``,
+  is removed through filling in the triangle ``\mathrm{DEH},``
   while the hole bounded by the cycle ``\mathrm{CD} + \mathrm{DH} +
   \mathrm{CG} + \mathrm{GH}`` is created. This gives the
   unbounded persistence intervals ``[2,\infty)`` and
-  ``[4,\infty)``, as well as the bounded one ``[3,4)``.
+  ``[4,\infty),`` as well as the bounded one ``[3,4).``
 - **Dimension 2**: None of the complexes form any cavities,
   and therefore there are no persistence intervals in 
   dimension two.
 
 In [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl),
-there are two functions that provide basic persistence functionality:
+there are two functions that provide basic persistence functionality.
 
 - The function [`persistent_homology`](@ref) computes the persistence
   intervals, and it is usually invoked using the command
   `pinf, ppairs = persistent_homology(lc, filtration)`.
-  It expects two arguments: The first is an underlying
+  It expects two arguments. The first is an underlying
   Lefschetz complex `lc` of type [`LefschetzComplex`](@ref), which has
   to be the complex ``X^{(n)}`` in the above notation. The second
   argument `filtration` is of type `Vector{Int}` and has to have
@@ -1115,12 +1117,12 @@ there are two functions that provide basic persistence functionality:
   level ``k`` of the the first complex ``X^{(k)}`` in which the
   cell appears. The function returns two vectors, `pinf` and `ppairs`,
   each of which have length `1 + lc.dim`, and which contain
-  the following information:
+  the following information.
   - `pinf[k]` contains a vector of birth times for all unbounded
-    persistence intervals in dimension ``k-1``. It is an empty
+    persistence intervals in dimension ``k-1.`` It is an empty
     vector if no such intervals exist.
   - `ppairs[k]` contains a vector of pairs `(b,d)` for each of the
-    bounded persistence interval ``[b,d)`` in dimension ``k-1``.
+    bounded persistence interval ``[b,d)`` in dimension ``k-1.``
     Again, this vector is empty if no such intervals exist.
   Note that the integer vector `filtration` has to contain every
   integer between ``1`` and ``n`` at least once, and only these
@@ -1136,13 +1138,13 @@ there are two functions that provide basic persistence functionality:
 - The function [`lefschetz_filtration`](@ref) is meant to simplify
   the construction of the argument `filtration`, especially
   in the situation that ``X^{(n)}`` is a proper subcomplex of some
-  ambient Lefschetz complex ``X``. The function is invoked using
+  ambient Lefschetz complex ``X.`` The function is invoked using
   the form `lcsub, filtration = lefschetz_filtration(lc, partialfil)`.
-  The argument `lc` contains the Lefschetz complex ``X``. The 
+  The argument `lc` contains the Lefschetz complex ``X.`` The 
   argument `partialfil` has the type `Vector{Int}` and is of length
   `lc.ncells`. For each cell index `j` it contains an integer
-  `partialfil[j]` between ``0`` and ``n``. If the cell appears first
-  in complex ``X^{(k)}``, then `partialfil[j] = k`. This time, however,
+  `partialfil[j]` between ``0`` and ``n.`` If the cell appears first
+  in complex ``X^{(k)},`` then `partialfil[j] = k`. This time, however,
   not all cells have to be specified, since the function automatically
   computes the complex closure at every level. Clearly, this means
   that the final complex is the closure of all cells with positive
@@ -1155,7 +1157,7 @@ We close this section with two examples illustrating these
 functions. As first example, we consider the filtration
 given above, which consists of four simplicial complexes.
 In this case the persistence can be computed using the 
-commands:
+commands.
 
 ```julia
 labels     = ["A","B","C","D","E","F","G","H"]
@@ -1168,7 +1170,7 @@ pinf, ppairs = persistent_homology(sc, filtration)
 ```
 
 The first three lines establish the simplicial complex
-``X^{(4)}``, while the next command defines the filtration.
+``X^{(4)},`` while the next command defines the filtration.
 For easier reading, we used different lines for the cells of each
 dimension. Finally, the last command computes the persistence
 intervals. The unbounded ones have the birth times
@@ -1207,7 +1209,7 @@ With the second example we illustrate the use of the function
 [`lefschetz_filtration`](@ref). For this, suppose that the ambient
 Lefschetz complex ``X`` is the final simplicial complex in the
 filtration of the previous example. Within this complex, we 
-consider the following new filtration:
+consider the following new filtration.
 
 - The complex ``X^{(1)}`` is the closure of ``\{ \mathrm{CD},
   \mathrm{GH} \}.``
@@ -1217,7 +1219,7 @@ consider the following new filtration:
   \{ \mathrm{BCG} \}.``
 
 The persistent intervals of this filtration can be determined
-using the following commands:
+using the following commands.
 
 ```julia
 labels    = ["A","B","C","D","E","F","G","H"]
@@ -1266,7 +1268,7 @@ for general Lefschetz complexes are given in [dlotko:wanner:18a](@cite).
 
 See the [full bibliography](@ref References) for a complete list
 of references cited throughout this documentation. This section cites
-the following references:
+the following references.
 
 ```@bibliography
 Pages = ["homology.md"]
