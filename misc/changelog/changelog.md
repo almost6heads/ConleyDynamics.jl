@@ -13,6 +13,46 @@ description, etc.
 
 Release notes:
 
+## v0.9.2 (December 10, 2026)
+
+This release adds homology and cohomology generators, as well as circular
+coordinates, which can be used to divide the Morse set of a periodic orbit
+into sectors. For more details, see the new section `Homology Generators`
+in the chapter on homology, and the new chapter `Cohomology` in the manual.
+
+* New functions `homology_generators` and `relative_homology_generators`,
+  which compute cycles whose homology classes form a basis of the homology
+  of a Lefschetz complex, of a locally closed set, or of a pair. The
+  generators of each dimension are returned as the columns of a sparse
+  matrix. By default they are computed with Morse reductions, and the
+  standard matrix algorithm is available as an alternative.
+* New functions `cohomology_generators` and
+  `relative_cohomology_generators`, which compute cocycles whose
+  cohomology classes form a basis of the cohomology, in the same format.
+* New function `circular_coordinates`, which turns a cocycle in dimension
+  one into a map from a closed subcomplex to the circle. The map is
+  obtained from the harmonic representative of the cocycle, which is
+  computed by the method of conjugate gradients, with optional weights on
+  the edges.
+* New function `cyclic_partition_circular`, which divides a set of
+  multivectors, such as a Morse set with the Conley index of a periodic
+  orbit, into sectors of a circular coordinate. The result can be passed
+  to `check_cyclic_conditions`. In contrast to the existing partitions, it
+  needs neither a center nor seeds, and it works in any dimension.
+* New function `cyclic_nonwinding_cycles`, which finds the cycles of a
+  digraph along which a circular parameter does not wind around the
+  circle. Such cycles violate hypothesis (C4) of `check_cyclic_conditions`
+  for the sectors of the parameter, and their multivectors can be merged
+  with `create_strong_mvf`.
+* `persistent_homology` now uses the Morse reduction algorithm by default,
+  which is usually faster for large complexes. The persistence intervals
+  are now sorted in every dimension, so that the result does not depend
+  on the algorithm, and an unknown algorithm leads to an `ArgumentError`.
+* The manual was revised throughout, and its PDF version no longer has
+  text in the margins.
+
+This release contains no breaking changes.
+
 ## v0.9.1 (December 6, 2026)
 
 This release adds the computation of large isolating blocks for
