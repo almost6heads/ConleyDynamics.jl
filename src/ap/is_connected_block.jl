@@ -6,14 +6,14 @@ export is_connected_block, is_connected_partition
 Whether `block` is connected as a subspace of `lc`.
 
 This is a genuinely different question from `block_rho`'s `rho_0` and
-`beta_0`: those come from the *restricted boundary operator* on the block
+`beta_0`, since those come from the *restricted boundary operator* on the block
 and measure homological cancellation, which is 0 for any regular
 (non-critical) multivector regardless of whether it is topologically
 connected -- e.g. a Forman pair `{v,e}` with `v` a face of `e` is connected
 as a subspace but has `beta(V) = (0,0,...)` because it is non-critical.
-Connectivity here instead means: is the comparability graph of `block`
+Connectivity here instead means that the comparability graph of `block`
 (edges wherever one cell is a direct face of another, both cells inside
-`block`) a single connected component. Reachability via direct face
+`block`) is a single connected component. Reachability via direct face
 relations already captures full order-comparability, since any longer chain
 `x < y < z` decomposes into direct-face steps.
 """

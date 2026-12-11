@@ -63,12 +63,12 @@ using the golden-ratio subdivision rule.
 
 # Subdivision rule
 
-At each recursive step the current box is examined:
+At each recursive step the current box is examined.
 
 * If its recursion depth is > `sdmax`, it becomes a leaf (hard cap).
 * If its depth is < `sdmin`, it is always split (guaranteed minimum).
-* Otherwise `sdfunction([xmin,ymin],[xmax,ymax])` decides: `true` splits,
-  `false` makes it a leaf.
+* Otherwise `sdfunction([xmin,ymin],[xmax,ymax])` decides. The value `true` splits
+  it, and `false` makes it a leaf.
 
 The default `sdfunction` always returns `false`, so with default arguments
 exactly `sdmin` levels of uniform subdivision are performed.
@@ -85,7 +85,7 @@ ratios stay within the three values {1, φ, φ²} under further subdivision
 An `EuclideanComplex` whose 2-cells are all rectangles (leaf boxes).  The
 boundary of each rectangle is made up of the minimal set of line segments
 whose endpoints come from the corners of adjacent leaf boxes, oriented
-exactly as in a cubical complex: each bottom or right segment has coefficient
+exactly as in a cubical complex. Each bottom or right segment has coefficient
 +1 and each top or left segment has coefficient -1 in the boundary of its
 enclosing rectangle.
 """

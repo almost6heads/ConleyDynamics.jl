@@ -30,7 +30,7 @@ more than a handful of cells; `construct_ap_stratum` targets a single
 Morse-vector stratum directly and can remain tractable well past that
 point.
 
-Returns a `Vector{Vector{Vector{Int}}}`: each entry is one element of
+Returns a `Vector{Vector{Vector{Int}}}`. Each entry is one element of
 `AP^d(X)` (or `AP(X)`) as a multivector field in integer form (singletons
 omitted, matching the usual `CellSubsets` convention).
 """

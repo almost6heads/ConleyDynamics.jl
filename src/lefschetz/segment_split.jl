@@ -123,8 +123,8 @@ end
     split_segments(segments; eps_snap=1e-6, eps_abs=1e-10)
         -> (Vector{Vector{Float64}}, Vector{Tuple{Int,Int}})
 
-Compute a planar straight-line arrangement from a collection of line segments:
-the output covers the same point-set as the input but no two output segments
+Compute a planar straight-line arrangement from a collection of line segments.
+The output covers the same point-set as the input but no two output segments
 share an interior point (no crossings, no overlaps).
 
 # Arguments
@@ -143,7 +143,7 @@ share an interior point (no crossings, no overlaps).
 
 # Returns
 
-A tuple `(points, edges)` where:
+A tuple `(points, edges)`, where
 - `points :: Vector{Vector{Float64}}` is the deduplicated vertex list
   (centroids of snap-rounding clusters), and
 - `edges :: Vector{Tuple{Int,Int}}` lists each output sub-segment as a pair

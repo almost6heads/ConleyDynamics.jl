@@ -33,7 +33,7 @@ accumulating multivector field `mvf` together with its dual `dualmvf`,
 which are uniquely determined. Both are given in the format of
 `create_mvf_hull`, i.e., only multivectors with at least two cells are
 listed. If `details=true`, the function returns in addition a dictionary
-`info`, which contains the following entries:
+`info`, which contains the following entries.
 
 * `"exit cells"`, `"entrance cells"`: The sorted vectors of the exit cells
   and of the entrance cells, see below. If the keywords `exitcells` and
@@ -71,7 +71,7 @@ The boundary of the domain is described by the *exit cells*, through which
 the flow leaves the domain, and the *entrance cells*, through which it
 enters. Cells at which the flow touches the boundary from outside belong to
 both families. If `exitcells` and `entrancecells` are not given, they are
-inferred from the transitions of the boundary faces of codimension one:
+inferred from the transitions of the boundary faces of codimension one.
 Such a face is an exit cell if only its backward transition reaches its
 toplex, an entrance cell if only its forward transition does, and both if
 neither does. The two families are then the closures of these faces. A

@@ -13,7 +13,7 @@ over the rationals if `p=0`, and over `GF(p)` if `p>0`.
 
 The vector `cubes` contains a list of all the highest-dimensional cubes
 necessary to define the cubical complex. Every cube is represented as a
-string as follows:
+string as follows.
 
 * d integers, which correspond to the coordinates of a point in
   d-dimensional Euclidean space
@@ -31,7 +31,7 @@ three dimensions. The dimensions are 1, 0, and 1, and therefore this string
 corresponds to the cube `[3,4] x [6] x [0,1]`. The same cube could have also
 been represented by `360.101` or by `003006000.101`.
 
-When `euclidean=false` (default), the function returns:
+When `euclidean=false` (default), the function returns the following.
 * A cubical complex `cc::LefschetzComplex`
 * A vector `coords::Vector{Vector{Float64}}` of vertex coordinates
 
@@ -238,7 +238,7 @@ end
 Compute a cube's coordinate information.
 
 The function returns an integer vector with the cubes coordinate information.
-The return vector `intinfo` contains in its components the following data:
+The return vector `intinfo` contains in its components the following data.
 
 * `1:pointdim`: Coordinates of the anchor point
 * `1+pointdim:2*pointdim`: Interval length in each dimension

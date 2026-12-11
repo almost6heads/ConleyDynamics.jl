@@ -8,7 +8,7 @@ Determine the measures of the cells of a Euclidean complex.
 The input argument `ec` contains the Euclidean complex, and `cells`
 lists the cell indices whose measure is needed. The function returns
 a `Vector{Float64}` with the `k`-dimensional measure of every given
-`k`-cell: One for vertices, the length of edges, the area of triangles
+`k`-cell, namely one for vertices, the length of edges, the area of triangles
 and quadrilaterals, and the volume of tetrahedra and hexahedra.
 
 Lengths, areas, and the volumes of tetrahedra are computed in any

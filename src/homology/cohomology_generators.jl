@@ -22,7 +22,7 @@ The cohomology of `lc` is the homology of the dual complex, whose
 boundary matrix is the transpose of the boundary matrix of `lc`, with
 the order of the cells reversed. The function computes generators of
 the homology of the dual complex. The optional argument `algorithm`
-selects one of two algorithms, as in [`homology_generators`](@ref):
+selects one of two algorithms, as in [`homology_generators`](@ref).
 
 * `algorithm = "morse"` reduces the dual complex by iterated Morse
   matchings, and lifts the generators of the final Morse complex,

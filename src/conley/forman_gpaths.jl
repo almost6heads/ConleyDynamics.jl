@@ -114,7 +114,7 @@ Find all Forman gradient paths between two cells.
 For the Forman gradient vector field `fvf` on the Lefschetz
 complex `lc` this function finds all gradient paths between
 the cells `x` and `y`. The dimensions of these cells have to
-satisfy one of the following three conditions:
+satisfy one of the following three conditions.
 
 * `dim(x) = dim(y) - 1`: In this case the function
   returns all solution paths between `x` and `y` which

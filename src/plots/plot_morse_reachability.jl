@@ -4,8 +4,8 @@ export plot_morse_reachability
     plot_morse_reachability(lc, ap, fname; A=nothing, title="", figw=nothing, figh=nothing, pv=false)
 
 Hasse-style diagram of *eventual* reachability between the Morse-vector
-strata of AP^d(X), i.e. the multi-step generalization of `plot_morse_strata`:
-an edge `M2 -> M1` here means some element of `AP_{M2}` reaches `AP_{M1}`
+strata of AP^d(X), i.e. the multi-step generalization of `plot_morse_strata`.
+An edge `M2 -> M1` here means some element of `AP_{M2}` reaches `AP_{M1}`
 via a chain of atomic refinements of any length (`stratum_reachability`),
 not just a single one (`stratum_adjacency`). Nodes are laid out exactly as
 in `plot_morse_strata` -- distinct Morse vectors, drawn as circles labeled
@@ -25,12 +25,12 @@ anything needing the raw data.
 
 Edges are labeled `|c|=<weight>, <covered>/<total>` (how many of the
 coarser stratum's partitions *eventually* reach the finer one, out of how
-many total), and colored:
+many total), and colored as follows.
   * solid green:  uniform -- every partition of the coarser stratum
                   eventually reaches the finer one
   * dashed red:   not uniform -- at least one partition of the coarser
                   stratum never reaches the finer one
-Unlike `plot_morse_strata`, there is no weight-based three-way split: the
+Unlike `plot_morse_strata`, there is no weight-based three-way split. The
 weight-1 uniformity guarantee is specifically about single atomic
 refinements and does not extend to multi-step chains, so no analogous
 "guaranteed" tier exists here to draw a distinction around.
@@ -39,7 +39,7 @@ refinements and does not extend to multi-step chains, so no analogous
 
 # Examples
 
-Consider the triangle `ABC` with a pendant edge `CD` attached at `C`:
+Consider the triangle `ABC` with a pendant edge `CD` attached at `C`.
 
 ```julia
 labels    = ["A", "B", "C", "D"]
@@ -53,7 +53,7 @@ plot_morse_reachability(lc, ap, "reachability.pdf",
 
 If both `plot_morse_reachability` and `plot_morse_strata` are wanted for the
 same complex, precompute `atomic_distances` once and pass it to both, since
-it is the expensive step and is otherwise recomputed by each call:
+it is the expensive step and is otherwise recomputed by each call.
 
 ```julia
 A = atomic_distances(lc, ap)

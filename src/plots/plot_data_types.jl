@@ -97,7 +97,7 @@ end
 Plot a planar simplicial complex. Requires `using Plots` before
 `using ConleyDynamics`.
 
-Optional keyword arguments:
+Optional keyword arguments.
 - `mvf::CellSubsets=[]`: Forman vector field to overlay (arrows + critical
   cells)
 - `labeldir::Vector{<:Real}=[]`: label directions per cell (0=E,1=N,2=W,3=S)
@@ -112,7 +112,7 @@ function plot_simplicial end
 Plot a planar cubical complex. Requires `using Plots` before
 `using ConleyDynamics`.
 
-Optional keyword arguments:
+Optional keyword arguments.
 - `mvf::CellSubsets=[]`: multivector field to overlay (arrows +
   critical-cell dots)
 - `pdim::Vector{Bool}=[true,true,true]`: which dimensions (0,1,2) to draw
@@ -127,7 +127,7 @@ Plot a planar simplicial complex with Morse sets highlighted.
 
 Requires `using Plots` before `using ConleyDynamics`.
 
-Optional keyword arguments:
+Optional keyword arguments.
 - `pdim::Vector{Bool}=[false,true,true]`: which dimensions (0,1,2) to draw
 - `ci::Bool=false`: color Morse sets by their Conley index
 - `addcritical::Bool=false`: when true, cells absent from morsesets are
@@ -143,7 +143,7 @@ Plot a planar cubical complex with Morse sets highlighted.
 
 Requires `using Plots` before `using ConleyDynamics`.
 
-Optional keyword arguments:
+Optional keyword arguments.
 - `pdim::Vector{Bool}=[false,true,true]`: which dimensions (0,1,2) to draw
 - `ci::Bool=false`: color Morse sets by their Conley index
 - `addcritical::Bool=false`: when true, cells absent from morsesets are
@@ -160,7 +160,7 @@ Each multivector is rendered as a single colored region, inset from
 cell boundaries so adjacent multivectors are visually distinct.
 Requires `using Plots` before `using ConleyDynamics`.
 
-Optional keyword arguments:
+Optional keyword arguments.
 - `pdim::Vector{Bool}=[true,true,true]`: which dimensions to show in background
 - `tubefac::Real=0.05`: tube half-width as fraction of average edge length
 - `mvfcolor::Union{String,Vector{String}}="darkorange"`: color(s) for
@@ -181,7 +181,7 @@ function plot_simplicial_mvf end
 Plot a planar cubical complex with multivector field regions shaded.
 Requires `using Plots` before `using ConleyDynamics`.
 
-Optional keyword arguments:
+Optional keyword arguments.
 - `pdim::Vector{Bool}=[true,true,true]`: which dimensions to show in background
 - `tubefac::Real=0.05`: tube half-width as fraction of average edge length
 - `mvfcolor::Union{String,Vector{String}}="darkorange"`: color(s) for
@@ -204,7 +204,7 @@ Requires `using Plots` before `using ConleyDynamics`.
 
 `mv` may be a `Vector{Int}` (cell indices) or `Vector{String}` (cell labels).
 
-Optional keyword arguments:
+Optional keyword arguments.
 - `pdim::Vector{Bool}=[true,true,true]`: which background dimensions to draw
 - `tubefac::Real=0.05`: inflation radius as fraction of average edge length
 - `mvfcolor::String="darkorange"`: X11 color name for the region
@@ -268,15 +268,15 @@ Plot an isolating block `S` of a multivector field on a planar simplicial
 or cubical complex. Requires `using Plots` before `using ConleyDynamics`.
 
 Every multivector is drawn as a region, as in `plot_simplicial_mvf`, and
-it is colored by its role: The invariant part of `S`, the rest of `S`,
-and the multivectors outside of `S`. The exit set of `S`, i.e., its
+it is colored by its role, depending on whether it belongs to the
+invariant part of `S`, to the rest of `S`, or lies outside of `S`. The exit set of `S`, i.e., its
 closure minus `S`, is drawn as cells. The multivectors which meet `A`
 are outlined, and the ones which meet `B` are outlined and filled. If
 `S` is not a union of multivectors, then the multivectors which are only
 partly in `S` are cross-hatched as "split". The colors are given by
 [`ISOBLOCK_COLORS`](@ref), and the legend names the roles.
 
-Optional keyword arguments:
+Optional keyword arguments.
 - `mvf::CellSubsets=[]`: the multivector field, nontrivial multivectors only
 - `A::Cells=Int[]`, `B::Cells=Int[]`: the cells which were required in,
   respectively excluded from the block

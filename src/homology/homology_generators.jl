@@ -17,7 +17,7 @@ homology in dimension `k`. In particular, the number of columns of
 not unique, and the function makes no attempt to find generators
 with small support.
 
-The optional argument `algorithm` selects one of two algorithms:
+The optional argument `algorithm` selects one of two algorithms.
 
 * `algorithm = "morse"` reduces the complex by iterated Morse matchings,
   computes generators of the final Morse complex, and lifts them to

@@ -19,13 +19,13 @@ abstract type AbstractComplex end
 
 Collect the Lefschetz complex information in a struct.
 
-The struct is created via the following fields:
+The struct is created via the following fields.
 * `labels::Vector{String}`: Vector of labels associated with cell indices
 * `dimensions::Vector{Int}`: Vector cell dimensions
 * `boundary::SparseMatrix`: Boundary matrix, columns give the cell boundaries
 It is expected that the dimensions are given in increasing order, and that
 the square of the boundary matrix is zero. Otherwise, exceptions are raised.
-In addition, the following fields are created during initialization:
+In addition, the following fields are created during initialization.
 * `ncells::Int`: Number of cells
 * `dim::Int`: Dimension of the complex
 * `indices::Dict{String,Int}`: Dictionary for finding cell index from label
@@ -109,7 +109,7 @@ end
 
 Collect the connection matrix information in a struct.
 
-The struct has the following fields:
+The struct has the following fields.
 * `matrix::SparseMatrix{T}`: Connection matrix
 * `columns::Vector{Int}`: Corresponding columns in the boundary matrix
 * `poset::Vector{Int}`: Poset indices for the connection matrix columns
@@ -134,7 +134,7 @@ end
 
 A Lefschetz complex with embedded Euclidean coordinates for every cell.
 
-The struct shares the fields of `LefschetzComplex`:
+The struct shares the fields of `LefschetzComplex`.
 * `labels::Vector{String}`: Vector of labels associated with cell indices
 * `dimensions::Vector{Int}`: Vector of cell dimensions
 * `boundary::SparseMatrix`: Boundary matrix, columns give the cell boundaries
@@ -142,9 +142,9 @@ The struct shares the fields of `LefschetzComplex`:
 * `dim::Int`: Dimension of the complex (must satisfy `dim ≤ 3`)
 * `indices::Dict{String,Int}`: Dictionary for finding cell index from label
 
-In addition it carries:
+In addition, it has the following fields.
 * `coords::Vector{Vector{Vector{Float64}}}`: Per-cell vertex coordinates.
-  `coords[k]` is the list of vertex coordinate vectors needed to draw cell `k`:
+  `coords[k]` is the list of vertex coordinate vectors needed to draw cell `k`.
   - Vertex: `[[x,y]]` (length 1)
   - Edge: `[[x1,y1],[x2,y2]]` (length 2)
   - Triangle: `[[x1,y1],[x2,y2],[x3,y3]]` (length 3)

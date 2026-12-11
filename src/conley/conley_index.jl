@@ -18,9 +18,9 @@ associated with the Lefschetz complex boundary matrix. Since the
 Conley index of a locally closed set is the Lefschetz homology of
 the set itself, only the cells in `subcomp` are used, and the
 computational cost does not depend on the size of `lc`. The
-following optional arguments are supported:
+following optional arguments are supported.
 
-* `algorithm::String` selects the homology algorithm:
+* `algorithm::String` selects the homology algorithm.
   - `algorithm = "auto"` chooses between `rank` and `morse` based
     on the size of `subcomp`, see below. This is the default.
   - `algorithm = "morse"` selects an algorithm based on Morse

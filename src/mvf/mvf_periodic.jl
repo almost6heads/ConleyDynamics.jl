@@ -44,7 +44,7 @@ and `p` of the subcollection `C_i` which contains the multivector
 subcollections are numbered cyclically, i.e., `C_{p+1} = C_1`. The
 following hypotheses of the theorem "Periodic orbits via multivector
 fields" in the paper *Global dynamics via multivector fields on Lefschetz
-complexes* are checked:
+complexes* are checked.
 
 * `(C2)`: The closures of the unions `U_i` of consecutive subcollections
   intersect.

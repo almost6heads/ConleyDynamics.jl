@@ -9,7 +9,7 @@ This function returns the support of a chain, given in the form of a
 sparse vector. In the default usage, the function returns a `Vector{String}`
 which contains the labels of all the cells which have nonzero coefficients
 in the chain. If one passes the optional parameter `coeff=true`, then the
-function returns two arguments: In addition to the vector of labels as
+function returns two arguments. In addition to the vector of labels as
 above, it also returns the vector of associated coefficients.
 """
 function chain_support(lc::AbstractComplex, cvec::SparseMatrix; coeff::Bool=false)

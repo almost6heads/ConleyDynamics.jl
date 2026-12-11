@@ -39,7 +39,7 @@ end
     block_rho(lc::AbstractComplex, block::Cells)
 
 The rank vector `(rho_0(V),...,rho_n(V))` of a single locally closed
-multivector `block`, recovered from `beta(V)` and `f(V)`:
+multivector `block`, recovered from `beta(V)` and `f(V)` via
 `f(V) - beta(V) = sum_k rho_k(V) (e_k + e_{k-1})`.
 
 Uses `beta(V) = conley_index(lc, block)`, which coincides with the

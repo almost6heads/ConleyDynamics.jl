@@ -10,7 +10,7 @@ where `betti[k]` is the Betti number in dimension `k-1`. The
 computations are performed over the field associated with the
 Lefschetz complex boundary matrix. It is possible to invoke
 the computation with one of three different algorithms, by
-passing the optional argument `algorithm::String`:
+passing the optional argument `algorithm::String`.
 
 * `algorithm = "matrix"` selects the standard matrix algorithm,
   as for example described in the book by Edelsbrunner and Harer,
@@ -48,7 +48,7 @@ of Betti numbers, where `betti[k]` is the Betti number in
 dimension `k-1`. The computations are performed over the field
 associated with the Lefschetz complex boundary matrix. It is
 possible to invoke the computation with one of three different
-algorithms, by passing the optional argument `algorithm::String`:
+algorithms, by passing the optional argument `algorithm::String`.
 
 * `algorithm = "matrix"` selects the standard matrix algorithm,
   as for example described in the book by Edelsbrunner and Harer,

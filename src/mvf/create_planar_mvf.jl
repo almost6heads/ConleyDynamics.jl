@@ -24,7 +24,7 @@ this is based on finitely many evaluations of the vector field, the result
 is not rigorous.
 
 The input data `lc` and `coords` can be generated using one of the following
-methods:
+methods.
 
 * `create_cubical_rectangle`
 * `create_simplicial_rectangle`
@@ -118,7 +118,7 @@ fname2 = "morse_test2.pdf"
 plot_planar_cubical_morse(lc2, fname2, cm2.morse, pv=true)
 ```
 
-In this case, one obtains three Morse sets: One is a stable equilibrium,
+In this case, one obtains three Morse sets. One is a stable equilibrium,
 one is an unstable periodic orbit, and the last is a stable periodic orbit.
 """
 function create_planar_mvf(lc::AbstractComplex, coords::Vector{<:Vector{<:Real}}, vf;

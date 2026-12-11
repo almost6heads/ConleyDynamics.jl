@@ -44,7 +44,7 @@ fname = "sc_plot_test.pdf"
 ```
 
 Then the following code creates an image of the simplicial complex
-without labels, but with a preview:
+without labels, but with a preview.
 
 ```julia
 plot_planar_simplicial(sc, coords, fname, pv=true)

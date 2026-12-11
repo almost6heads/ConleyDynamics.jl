@@ -8,7 +8,7 @@ Compute the multivector digraph of a multivector field.
 The vertices of the digraph are the indices of the multivectors in `mvf`,
 and there is an edge from `k` to `m != k` if the mouth of `mvf[k]`, i.e.,
 the set `cl(mvf[k]) ∖ mvf[k]`, intersects `mvf[m]`. The function returns
-three vectors:
+three vectors.
 
 * `out`: The adjacency lists of the digraph, i.e., `out[k]` contains the
   indices of the targets of all edges starting at `k`, without

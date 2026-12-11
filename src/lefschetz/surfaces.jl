@@ -132,7 +132,7 @@ end
 Create a triangulation of a space with 1-dimensional torsion.
 
 The function returns a simplicial complex which has the following
-integer homology groups:
+integer homology groups.
 
 - In dimension 0 it is the group of integers.
 - In dimension 1 it is the integers modulo `n`.

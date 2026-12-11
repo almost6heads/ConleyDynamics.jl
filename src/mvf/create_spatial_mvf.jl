@@ -22,7 +22,7 @@ faces, see `spatial_transitions`. Since all of this is based on finitely
 many evaluations of the vector field, the result is not rigorous.
 
 The input data `lc` and `coords` has to be of one of the following
-two types:
+two types.
 
 * `lc` is a tetrahedral mesh of a region in three dimensions. In other
   words, the underlying Lefschetz complex is in fact a simplicial 

@@ -8,7 +8,7 @@ Convert a set partition into a multivector field.
 `sp` is a full partition of a complex's cells into blocks, including
 singleton blocks (the representation used internally by `construct_ap_space`
 and `construct_ap_stratum`). Returns the corresponding `CellSubsets`-style
-multivector field: singleton blocks are dropped (they are implicit critical
+multivector field. Singleton blocks are dropped (they are implicit critical
 cells) and every remaining block is returned as a sorted `Vector{Int}`.
 """
 function convert_partition_mvf(sp::Set{Set{Int}})
@@ -31,7 +31,7 @@ end
 
 Convert a multivector field into a set partition.
 
-The inverse of `convert_partition_mvf`: adds the implicit singleton blocks
+This is the inverse of `convert_partition_mvf`. It adds the implicit singleton blocks
 (every cell of `lc` not already covered by `mvf`) and returns the result as
 a `Set{Set{Int}}`, the full-partition representation used internally by
 `construct_ap_space` and `construct_ap_stratum`.

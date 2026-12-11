@@ -11,7 +11,7 @@ The rectangle is given by the subset `[0,nx] x [0,ny]` of the plane,
 and each unit square gives a two-dimensional cube in the resulting
 cubical complex.
 
-When `euclidean=false` (default), the function returns:
+When `euclidean=false` (default), the function returns the following.
 * A cubical complex `cc::LefschetzComplex`
 * A vector `coords::Vector{Vector{Float64}}` of vertex coordinates
 

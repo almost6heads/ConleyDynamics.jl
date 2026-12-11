@@ -9,7 +9,7 @@ gradient field
 This function returns the chain maps and chain homotopy associated with
 the Conley complex of a Forman gradient vector field. These maps are
 computed via the stabilized combinatorial flow. The function returns
-the following variables:
+the following variables.
 * `pp:SparseMatrix`: The chain equivalence which maps the Lefschetz
   complex to the Conley complex
 * `jj:SparseMatrix`: The chain equivalence which maps the Conley

@@ -20,7 +20,7 @@ the value `NaN`.
 
 Every multivector `mvf[C[k]]` is assigned the circular mean `param[k]`
 of the coordinates of its vertices. The orientation of the circle is
-chosen in the direction of the flow: For every edge of the multivector
+chosen in the direction of the flow. For every edge of the multivector
 digraph within `C`, the increment of the parameter along the edge is
 its difference modulo one, taken in `(-1/2,1/2]`. If the sum of these
 increments is negative, the parameter is replaced by `-param` modulo

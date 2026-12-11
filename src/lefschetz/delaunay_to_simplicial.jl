@@ -12,7 +12,7 @@ package's boundary sentinel elements) are automatically excluded via the
 `each_solid_*` iterators, so the result contains only the geometric simplices.
 
 The keyword argument `p` specifies the field characteristic of the resulting
-complex: `p=0` gives the rationals, `p>0` gives GF(p). The default is `p=2`.
+complex. The value `p=0` gives the rationals, `p>0` gives GF(p). The default is `p=2`.
 
 Vertex labels are zero-padded decimal strings (`"001"`, `"002"`, …) whose
 width is determined by the total vertex count. The resulting `EuclideanComplex`

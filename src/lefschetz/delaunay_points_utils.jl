@@ -17,7 +17,7 @@ corners are stored as `Float64` tuples in counter-clockwise order. The
 returned `bndcurve` encodes the closed loop in the format expected by the
 `boundary_nodes` keyword of `triangulate`.
 
-Returns a tuple `(points, bndcurve)` where:
+Returns a tuple `(points, bndcurve)`, where
 - `points` is a `Vector{Tuple{Float64,Float64}}` containing the four
   corner vertices,
 - `bndcurve` is a `Vector{Vector{Int}}` that closes the rectangular
@@ -55,7 +55,7 @@ constrained Delaunay triangulation.
 
 `newseg` is a `Vector{Vector{<:Real}}` where each element `[x, y]` is a
 2D point on the curve. If the first and last entries of `newseg` coincide
-(Euclidean distance less than `1e-9`) the curve is treated as *closed*: only
+(Euclidean distance less than `1e-9`) the curve is treated as *closed*. Then only
 one copy of the shared endpoint is stored and the closing edge connects the
 last new point back to the first. Otherwise the curve is treated as *open*
 and both endpoints are stored separately.
@@ -152,8 +152,8 @@ as an empty set. The three-argument form takes an existing
 `segments::Set{Tuple{Int,Int}}` and extends it.
 
 If the keyword argument `verbose` is `true`, the function prints a brief
-summary: number of input segments, number of intersection points created,
-and number of output vertices and edges added to `points`.
+summary with the numbers of input segments, of intersection points created,
+and of output vertices and edges added to `points`.
 
 Returns the updated `(points, segments)`.
 

@@ -11,7 +11,7 @@ Spendlove (Journal of Applied and Computational Topology, 2021).
 Assumes that `matrix` is upper triangular and filtered according
 to `psetvec`.
 
-# Return values:
+# Return values
 * `cmatrix`: Connection matrix
 * `cmatrix_cols`: Columns of the connection matrix in the boundary
 """
@@ -68,7 +68,7 @@ This function uses a parallelized Morse matching algorithm.
 Assumes that `matrix` is upper triangular and filtered according
 to `psetvec`.
 
-# Return values:
+# Return values
 * `cmatrix`: Connection matrix
 * `cmatrix_cols`: Columns of the connection matrix in the boundary
 """

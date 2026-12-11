@@ -12,7 +12,7 @@ Mrozek, and Slechta (SIAM Journal on Applied Dynamical Systems, 2024).
 It assumes that `matrix` is upper triangular and filtered according
 to `psetvec`. Modifies the argument `matrix`.
 
-# Return values:
+# Return values
 * `cmatrix`: Connection matrix
 * `cmatrix_cols`: Columns of the connection matrix in the boundary
 * `basisvecs` (optional): If the argument `returnbasis=true` is given,
@@ -104,7 +104,7 @@ Lipinski (SIAM Journal on Applied Dynamical Systems, 2026).
 Assumes that `matrix` is upper triangular and filtered according
 to `psetvec`. Modifies the argument `matrix`.
 
-# Return values:
+# Return values
 * `cmatrix`: Connection matrix
 * `cmatrix_cols`: Columns of the connection matrix in the boundary
 """

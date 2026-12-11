@@ -8,7 +8,7 @@ export tetgen_domain_add_hole, tetgen_domain_add_region
 Description of a three-dimensional domain for tetrahedral mesh generation
 with `TetGen.jl`, as a piecewise linear complex.
 
-The struct has the following fields:
+The struct has the following fields.
 * `points::Vector{NTuple{3,Float64}}`: The vertices of the domain description.
 * `facets::Vector{Vector{Int}}`: The facets, each given as a vector of
   indices into `points`. A facet with at least three vertices is a planar
@@ -197,7 +197,7 @@ or `1` if this maximum is zero or less. The cells of the final complex
 on the surface can be found with `tetgen_marker_cells`.
 
 For closed surfaces, two additional options are available, which
-cannot be combined:
+cannot be combined.
 * `hole=true` removes the inside of the surface from the domain.
 * `region=(attr, maxvol)` marks the inside of the surface as a region
   with integer attribute `attr`, and with maximum tetrahedron volume

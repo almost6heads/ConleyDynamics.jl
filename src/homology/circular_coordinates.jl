@@ -14,7 +14,7 @@ the field of the boundary matrix, for example a column of the matrix
 `gens[2]` returned by [`cohomology_generators`](@ref). Only the values
 on the edges of `subc` are used.
 
-The cocycle is first lifted to an integral cocycle: Over `GF(p)` with
+The cocycle is first lifted to an integral cocycle. Over `GF(p)` with
 an odd prime `p`, every value is replaced by its representative in
 `(-p/2, p/2]`, and over the rationals the cocycle is multiplied by the
 least common multiple of the denominators and divided by the greatest

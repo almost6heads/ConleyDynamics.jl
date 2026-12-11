@@ -18,12 +18,12 @@ Since every atomic refinement increases the total block count
 count and hence acyclic; reachability is computed with a single dynamic-
 programming pass in decreasing block-count order (finest elements, which
 have no successors, first), rather than a full pairwise transitive
-closure: `reach[v] = {M(v)} \\cup \\bigcup_{v \\to w} reach[w]`.
+closure. The recursion is `reach[v] = {M(v)} \\cup \\bigcup_{v \\to w} reach[w]`.
 
 `A`, if supplied, must be `atomic_distances(lc, ap)`; otherwise computed
 internally.
 
-Returns `(reach, edges)`:
+Returns `(reach, edges)`.
 - `reach::Vector{Set{Vector{Int}}}`: `reach[i]` is the set of Morse vectors
   reachable from `ap[i]`, including `morse_vector(lc, ap[i])` itself.
 - `edges::Vector{NamedTuple}`: one entry per pair of distinct strata
@@ -93,7 +93,7 @@ end
 
 Transitive reduction of the stratum graph described by `edges` (as
 returned by `stratum_reachability`, or any `NamedTuple` vector with `.M1`
-and `.M2` fields defining a directed arc `M2 -> M1`): drop an arc
+and `.M2` fields defining a directed arc `M2 -> M1`). It drops an arc
 `M2 -> M1` whenever some other direct successor `w` of `M2` (`w != M1`)
 already reaches `M1` via the remaining arcs, since that makes `M2 -> M1`
 redundant for reachability -- it is implied by the two-hop-or-longer path

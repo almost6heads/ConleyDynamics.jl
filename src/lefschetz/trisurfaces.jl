@@ -7,7 +7,7 @@ export trisurface_torus, trisurface_plane_patch, trisurface_parametric
 
 Create a triangulated sphere with center `center` and radius `r`.
 
-The triangulation is an icosphere: an icosahedron whose triangles are
+The triangulation is an icosphere, i.e., an icosahedron whose triangles are
 subdivided `n` times, with all vertices projected onto the sphere. The
 result has `10*4^n + 2` vertices and `20*4^n` triangles, which are all of
 roughly the same size and shape.

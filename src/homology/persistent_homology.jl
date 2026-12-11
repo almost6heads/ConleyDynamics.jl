@@ -19,7 +19,7 @@ are sorted in every dimension, so that the result does not depend on
 the algorithm. It is
 possible to invoke the persistent homology computation with one of
 three different algorithms, by passing the optional
-argument `algorithm::String`:
+argument `algorithm::String`.
 
 * `algorithm = "matrix"` selects the standard matrix algorithm,
   as for example described in the book by Edelsbrunner and Harer,

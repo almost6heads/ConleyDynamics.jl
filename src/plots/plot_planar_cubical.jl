@@ -36,14 +36,14 @@ fname = "cc_plot_test.pdf"
 ```
 
 Then the following code creates an image of the simplicial complex
-without labels, but with a preview:
+without labels, but with a preview.
 
 ```julia
 plot_planar_cubical(cc, coords, fname, pv=true)
 ```
 
 If one only wants to plot the edges in the complex, but not the
-vertices or rectangles, then one can use:
+vertices or rectangles, then one can proceed as follows.
 
 ```julia
 plot_planar_cubical(cc, coords, fname, pv=true, pdim=[false,true,false])

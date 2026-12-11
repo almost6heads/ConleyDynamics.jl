@@ -15,7 +15,7 @@ reduction sequence, one cell has to be a face of the other. The function
 returns a new Lefschetz complex, where all cells in `redpairs` have been
 removed, as well as the associated chain maps.
 
-The return values are as follows:
+The return values are as follows.
 - `lcred`: The first variable contains the reduced Lefschetz complex.
 - `pp`: This is a sparse matrix representation of the chain equivalence
   between the original complex and the reduced one.

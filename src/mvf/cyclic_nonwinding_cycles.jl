@@ -30,7 +30,7 @@ with more than one vertex are projected to `C`, and projections which
 share a vertex are combined.
 
 The function returns the vector `cycles` of the resulting sets, as in
-`cyclic_local_cycles`: Every set is a sorted vector of vertices of the
+`cyclic_local_cycles`. Every set is a sorted vector of vertices of the
 digraph, i.e., of elements of `C` such as multivector indices, and not
 of positions in `C`. The sets are pairwise disjoint and sorted by their
 smallest vertex, and the result is empty if there is no cycle with

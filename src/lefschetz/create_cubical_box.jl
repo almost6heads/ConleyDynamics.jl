@@ -11,7 +11,7 @@ The box is given by the subset `[0,nx] x [0,ny] x [0,nz]` of space,
 and each unit cube gives a three-dimensional cube in the resulting
 cubical complex.
 
-When `euclidean=false` (default), the function returns:
+When `euclidean=false` (default), the function returns the following.
 * A cubical complex `cc::LefschetzComplex`
 * A vector `coords::Vector{Vector{Float64}}` of vertex coordinates
 

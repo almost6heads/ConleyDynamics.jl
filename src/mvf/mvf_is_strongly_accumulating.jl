@@ -15,7 +15,7 @@ The arguments have the format of the input and output of
 `create_strong_mvf`, and the boundary cells are inferred from the
 transitions in the same way, unless both `exitcells` and `entrancecells`
 are given. Cells which are not listed in `mvf` or `dualmvf` are
-singletons. The following conditions are checked:
+singletons. The following conditions are checked.
 
 * The sets in `mvf` are disjoint, locally closed, and contain no exit
   cells, and the sets in `dualmvf` are disjoint, locally closed, and
@@ -40,7 +40,7 @@ if and only if the corresponding condition is satisfied, and `ok` is `true`
 if and only if all entries except the last two are empty. Cells and
 multivectors are given by their indices, where multivector indices refer
 to the positions in `mvf` or `dualmvf`. The dictionary has the following
-keys:
+keys.
 
 * `"overlapping cells"`, `"dual overlapping cells"`: The cells which lie
   in more than one multivector of `mvf` or `dualmvf`, respectively.

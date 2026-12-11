@@ -17,7 +17,7 @@ a new coordinate vector `coordsNew`.
 
 More precisely, if the x-coordinates are spanning the interval
 `[xmin,xmax]` and the y-coordinates span `[ymin,ymax]`, then the
-point `(x,y)` is transformed to `(xn,yn)` with:
+point `(x,y)` is transformed to `(xn,yn)`, where
 
 * `xn = p0x + (p1x-p0x) * (x-cxmin) / (cxmax-cxmin)`
 * `yn = p0y + (p1y-p0y) * (y-cymin) / (cymax-cymin)`
@@ -66,7 +66,7 @@ returns a new coordinate vector `coordsNew`.
 
 More precisely, if the coordinates span the box
 `[xmin,xmax] x [ymin,ymax] x [zmin,zmax]`, then the point `(x,y,z)` is
-transformed to `(xn,yn,zn)` with:
+transformed to `(xn,yn,zn)`, where
 
 * `xn = p0x + (p1x-p0x) * (x-cxmin) / (cxmax-cxmin)`
 * `yn = p0y + (p1y-p0y) * (y-cymin) / (cymax-cymin)`

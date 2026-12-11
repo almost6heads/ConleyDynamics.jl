@@ -6,7 +6,7 @@ export tetgen_marker_cells, tetgen_region_cells, create_simplicial_delaunay3d
 
 Tetrahedral mesh created by `tetgen_mesh`.
 
-The struct has the following fields:
+The struct has the following fields.
 * `points::Vector{Vector{Float64}}`: The vertex coordinates of the mesh,
   including all points added by the mesh generator.
 * `tetrahedra::Vector{Vector{Int}}`: The tetrahedra, as vectors of four
@@ -52,11 +52,11 @@ Create a constrained tetrahedral mesh of a domain with `TetGen.jl`.
 
 The domain `dom` is described by a `TetDomain`, see for example
 `tetgen_domain_box` and `tetgen_domain_add_surface`. The keyword
-arguments control the mesh quality and size:
+arguments control the mesh quality and size.
 * `maxvolume`: Maximum volume of the tetrahedra. If `nothing`, there is
   no global volume constraint. Regional volume constraints of the domain
   are always applied. Note that `TetGen` treats volume constraints as
-  approximate: typically about one percent of the tetrahedra exceed
+  approximate. Typically about one percent of the tetrahedra exceed
   them, by up to about fifty percent.
 * `minratio`: Maximum ratio of circumradius to shortest edge length of
   the tetrahedra. Smaller values give better shaped tetrahedra, but

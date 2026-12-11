@@ -9,7 +9,7 @@ Morse vector.
 
 By the local characterization of the top layer (every block is either a
 hyperbolic singleton, a Forman doubleton, or a genuinely rigid multivector),
-this comes down to a per-block test: `mvf` is in the top layer iff none of
+this comes down to a per-block test, i.e., `mvf` is in the top layer iff none of
 its explicit blocks admits an atomic split with `delta = 0`. Implicit
 singletons need no check, since they cannot be split further.
 
@@ -113,7 +113,7 @@ end
     construct_ap_stratum_top(lc::AbstractComplex, target::Vector{Int}; connected::Bool=true)
 
 Directly compute the top layer of the Morse stratum with Morse vector
-`target`: the elements of `AP_target(X)` (or `AP^d_target(X)` if
+`target`, i.e., the elements of `AP_target(X)` (or `AP^d_target(X)` if
 `connected=false`) that admit no atomic refinement preserving `target`.
 
 Equivalent to

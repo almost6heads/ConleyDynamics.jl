@@ -10,7 +10,7 @@ and the matrix has entry `v[k]` at `(r[k],c[k])`. Zero
 entries will be ignored, and multiple entries for the same
 matrix position raise an error.
 
-The input arguments have the following meaning:
+The input arguments have the following meaning.
 * `nr::Int`: Number of rows
 * `nc::Int`: Number of columns
 * `tchar`: Field characteristic if `T==Int`

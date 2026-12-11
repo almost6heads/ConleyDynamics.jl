@@ -23,7 +23,7 @@ given by the closure of `mv`.
 Since the transitions list only toplexes as targets, the function in fact
 returns the cells whose immediate past contains a toplex of `mv`. If `mv`
 is a multivector of an accumulating multivector field, this is the same
-set: If a cell `ρ` of `mv` which is not a toplex lies in `Ipt(c)`, then
+set. If a cell `ρ` of `mv` which is not a toplex lies in `Ipt(c)`, then
 `mv` contains a toplex of `Ift(ρ)`, which lies in the star of `ρ`, and
 therefore also in the open set `Ipt(c)`. For other sets `mv`, however,
 cells whose immediate past meets `mv` only in cells of lower dimension

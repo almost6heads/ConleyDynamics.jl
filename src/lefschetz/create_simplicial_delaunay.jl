@@ -14,7 +14,7 @@ of attempts when trying to add points. A standard value is 20, and larger
 values tend to fill holes better, but at the expense of runtime. From the
 random sample, the function then creates a Delaunay triangulation.
 
-When `euclidean=false` (default), the function returns:
+When `euclidean=false` (default), the function returns the following.
 * A simplicial complex `sc::LefschetzComplex`.
 * A vector `coords::Vector{Vector{Float64}}` of vertex coordinates.
 
@@ -87,7 +87,7 @@ The function selects a random sample of `npoints` points inside the rectangular
 box `[0,boxw] x [0,boxh]`. From the random sample, the function then creates a
 Delaunay triangulation.
 
-When `euclidean=false` (default), the function returns:
+When `euclidean=false` (default), the function returns the following.
 * A simplicial complex `sc::LefschetzComplex`.
 * A vector `coords::Vector{Vector{Float64}}` of vertex coordinates.
 

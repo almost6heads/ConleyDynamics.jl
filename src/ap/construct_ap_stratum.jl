@@ -9,7 +9,7 @@ rest of the poset.
 
 Uses the same merge-based search as `construct_ap_space`, but prunes a
 branch the moment its current Morse vector fails to dominate `target` in
-every coordinate: refinement never decreases the Morse vector
+every coordinate, since refinement never decreases the Morse vector
 (`delta = beta(A)+beta(B)-beta(C) >= 0` for any merge of two blocks `A`, `B`
 into `C`; this monotonicity holds for all refinements, not only atomic
 ones), so once some coordinate has dropped below `target[k]`, no further
@@ -29,8 +29,8 @@ merged block carries no such guarantee, so the acyclicity check always runs
 first.
 
 Whether this is actually faster than calling `construct_ap_space` and
-filtering by Morse vector afterward is target-dependent, not automatic:
-`target = beta(X)` is a *global* lower bound on the Morse vector of every
+filtering by Morse vector afterward is target-dependent, not automatic.
+The vector `target = beta(X)` is a *global* lower bound on the Morse vector of every
 element of `AP^d(X)` (the "Extremes" property), so pruning
 against it never triggers and this degenerates to the full enumeration
 with extra per-node overhead. For a genuinely intermediate target,

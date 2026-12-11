@@ -7,7 +7,7 @@ Create a Lefschetz complex over `GF(2)` by specifying its essential
 cells and boundaries.
 
 The input argument `defcellbnd` has to be a vector of vectors. Each
-entry `defcellbnd[k]` has to be of one of the following two forms:
+entry `defcellbnd[k]` has to be of one of the following two forms.
 
 * `[String, Int, String, String, ...]`: The first `String` contains
    the label for the cell `k`, followed by its dimension in the second

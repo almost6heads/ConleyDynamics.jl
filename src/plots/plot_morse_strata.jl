@@ -7,14 +7,14 @@ Hasse-style diagram of the Morse-vector strata of AP^d(X). Nodes are
 distinct Morse vectors, drawn as circles labeled `(M)` and `n=...` (the
 number of AP^d(X) partitions with that Morse vector), placed by *level*
 sum(M) (monotone under refinement) -- note that "adjacent"
-levels need not differ by 1 in sum(M): every weight-1 jump already
+levels need not differ by 1 in sum(M). Every weight-1 jump already
 raises it by 2, since e_k + e_{k-1} sums to 2.
 
 Edges are drawn between every pair of strata found adjacent by
 `stratum_adjacency`, labeled `|c|=<weight>, <covered>/<total>` (how
 many of the coarser stratum's partitions admit an atomic refinement
 into the finer one, out of how many total), and styled by the
-classification spelled out in the figure's own legend:
+classification spelled out in the figure's own legend.
   * solid green:  weight |c| = 1 (always uniform)
   * solid gray:   weight |c| >= 2, but every partition happens to be
                   covered for this particular complex anyway
@@ -23,7 +23,7 @@ classification spelled out in the figure's own legend:
 An edge that skips an intermediate level is bent aside so it doesn't
 draw on top of the shorter edges passing through that level.
 
-`figw` and `figh` default to `nothing`, which auto-sizes the canvas: the
+`figw` and `figh` default to `nothing`, which auto-sizes the canvas. The
 full layout (nodes and every bend point) is computed first, then the
 canvas is sized and the whole picture shifted to fit it exactly (with
 a floor wide enough for the legend text even when there's very little
@@ -38,7 +38,7 @@ adjacency.
 
 # Examples
 
-Consider the triangle `ABC` with a pendant edge `CD` attached at `C`:
+Consider the triangle `ABC` with a pendant edge `CD` attached at `C`.
 
 ```julia
 labels    = ["A", "B", "C", "D"]
@@ -51,7 +51,7 @@ plot_morse_strata(lc, ap, "strata.pdf", title="Triangle ABC with pendant edge CD
 
 If both `plot_morse_strata` and `plot_morse_reachability` are wanted for the
 same complex, precompute `atomic_distances` once and pass it to both, since
-it is the expensive step and is otherwise recomputed by each call:
+it is the expensive step and is otherwise recomputed by each call.
 
 ```julia
 A = atomic_distances(lc, ap)
@@ -105,14 +105,14 @@ end
                          edge_style, legend_header, legend_swatches)
 
 Shared Luxor rendering core behind `plot_morse_strata` and
-`plot_morse_reachability`: lays out one node per key of `strata` (a
+`plot_morse_reachability`. It lays out one node per key of `strata` (a
 `Dict{Vector{Int},Vector{Int}}` as returned by `stratum_partition`) by
 level sum(M), and draws an edge for every element of `edges`
 (`NamedTuple`s shaped like the output of `stratum_adjacency` and
 `stratum_reachability`, using `.M1`, `.M2`, `.weight`, `.ncovered`,
 `.ntotal`).
 
-The legend is built from two pieces:
+The legend is built from two pieces.
   * `legend_header`: plain text lines shown at the top of the legend.
   * `legend_swatches`: one colored line-and-caption block per entry,
     given as a vector of named tuples with fields `color`, `dash`,

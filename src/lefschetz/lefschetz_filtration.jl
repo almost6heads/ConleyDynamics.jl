@@ -8,7 +8,7 @@ Compute a filtration on a Lefschetz subset.
 The considered Lefschetz complex is given in `lc`. The vector `fvalues`
 assigns an integer between 0 and N to every cell in `lc`. For every k
 the complex `L_k` is given by the closure of all cells with values
-between 1 and k. The function returns the following variables:
+between 1 and k. The function returns the following variables.
 * `lcsub`: The subcomplex `L_N`
 * `fvalsub`: The filtration on the subcomplex with values 1,...,N
 
@@ -99,7 +99,7 @@ vectors `strfilt` contains the necessary simplices to build the filtration.
 The list `strfilt[k]` contains the simplices that are added at the k-th
 step, together with their closures. Thus, for every k the complex `L_k`
 is given by the closure of all cells listed in `strfilt[i]` for `i`
-between 1 and k. The function returns the following variables:
+between 1 and k. The function returns the following variables.
 * `lcsub`: The subcomplex `L_N`, where `N = length(strfilt)`
 * `fvalsub`: The filtration on the subcomplex with values 1,...,N
 

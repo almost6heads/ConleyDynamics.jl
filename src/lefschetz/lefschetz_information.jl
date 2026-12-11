@@ -7,7 +7,7 @@ Extract basic information about a Lefschetz complex.
 
 The input argument `lc` contains the Lefschetz complex. The function returns
 the information in the form of a `Dict{String,Any}`. You can use the command
-`keys` to see the keyset of the return dictionary:
+`keys` to see the keyset of the return dictionary.
 - `"Dimension"`: Dimension of the Lefschetz complex
 - `"Coefficient field"`: Underlying coefficient field
 - `"Euler characteristic"`: Euler characteristic of the complex
