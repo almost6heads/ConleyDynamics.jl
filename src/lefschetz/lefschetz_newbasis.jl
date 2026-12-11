@@ -10,7 +10,7 @@ represent the new basis in terms of the existing one. This matrix has to
 respect the grading by dimension, i.e., the cells which are used to form a
 new basis chain have to have the same dimensions as the cell which is being
 replaced. The function returns the new Lefschetz complex `lcnew`. If the
-optional parameter `maps = true` is passed, the the function also returns
+optional parameter `maps = true` is passed, the function also returns
 the chain maps `pp` and `jj` which are the isomorphisms from `lc` to `lcnew`,
 and vice versa, as well as the zero chain homotopy `hh`.
 """

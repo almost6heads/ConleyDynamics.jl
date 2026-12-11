@@ -12,7 +12,7 @@ The third return argument is a boolean flag which indicates whether or
 not the combinatorial flow stabilized. If it did not, then either the 
 underlying Forman vector field is not gradient (this is not checked!),
 or the maximal number of iterations has been reached. In the latter case,
-one has to pass the optional paramter `maxit` with a larger number of
+one has to pass the optional parameter `maxit` with a larger number of
 allowed iterations.
 
 # Example

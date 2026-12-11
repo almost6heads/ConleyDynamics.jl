@@ -502,7 +502,7 @@ In this case, all Betti numbers are zero. This can also be
 seen by recalling that this relative homology is isomorphic
 to the relative homology of the two-element Lefschetz complex
 which consists only of the edge ``\mathrm{AB}`` and the
-vertex ``\mathrm{A}{:}``
+vertex ``\mathrm{A}.``
 
 ```julia
 julia> homology(lefschetz_subcomplex(sc2, ["A","AB"]))
@@ -772,7 +772,7 @@ the square, from the vertex ``\mathrm{a}`` in the lower left corner to
 the vertex ``\mathrm{a}`` in the upper right corner. Since ``z`` and
 ``w`` go around the same hole, they differ only by a boundary, with suitable orientations, and
 therefore also ``2 z`` is a boundary, see
-[munkres:84a; Section 6](@cite). The two fields now behave differently:
+[munkres:84a; Section 6](@cite). The two fields now behave differently.
 
 - Over ``GF(2)`` we have ``2 z = 0,`` so the above statement contains
   no information. In fact, ``z`` is not a boundary, as the computation
@@ -1114,7 +1114,7 @@ there are two functions that provide basic persistence functionality.
   to be the complex ``X^{(n)}`` in the above notation. The second
   argument `filtration` is of type `Vector{Int}` and has to have
   length `lc.ncells`. For each cell index, it contains the integer
-  level ``k`` of the the first complex ``X^{(k)}`` in which the
+  level ``k`` of the first complex ``X^{(k)}`` in which the
   cell appears. The function returns two vectors, `pinf` and `ppairs`,
   each of which have length `1 + lc.dim`, and which contain
   the following information.

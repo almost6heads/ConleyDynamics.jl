@@ -437,8 +437,7 @@ for ns in relaxsteps
     vr = [v for v in annulus3 if ec3.dimensions[v] == 0]
     println("relaxation after ", ns, " steps, spread against theta: ",
             circ_spread(thetar[vr], theta3[vr]))
-    title = ns == 0 ? "start" : (ns == last(relaxsteps) ? "equilibrium" :
-                                 "$ns steps")
+    title = ns == 0 ? "start" : "$ns steps"
     pr = Plots.plot(aspect_ratio=:equal, framestyle=:none, legend=false,
                     title=title, titlefontsize=11)
     gen_plot_values(ec3, annulus3, thetar, cmap, p=pr)

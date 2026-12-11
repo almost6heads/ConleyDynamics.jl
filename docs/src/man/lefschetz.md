@@ -628,7 +628,7 @@ to worry about the sign of an integer.
 
 To describe this, fix a dimension ``d`` of the ambient space. Then
 every elementary cube in ``(\mathbb{R}_0^+)^d`` has the following
-label, which depends on a *coordinate width* ``L{:}``
+label, which depends on a *coordinate width* ``L.``
 
 - The first ``d \cdot L`` characters of the label encode the 
   starting points of the elementary intervals ``I_1, \ldots, I_d``
@@ -797,7 +797,7 @@ segments carry coefficient ``+1,`` top and left segments carry coefficient
 ``-1.``
 
 To illustrate the basic usage, the following commands create a golden ratio
-subdivision of the unit square at uniform depth 3:
+subdivision of the unit square at uniform depth 3.
 
 ```julia
 import Random; Random.seed!(42)
@@ -831,7 +831,7 @@ only be done in exceptional circumstances.
 
 Adaptive subdivision can be achieved by supplying an `sdfunction`.  The
 following example keeps refining until all rectangles have an ``x``-extent
-of at most ``0.1{:}``
+of at most ``0.1.``
 
 ```julia
 import Random; Random.seed!(7)

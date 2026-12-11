@@ -4,7 +4,7 @@ export plot_morse_reachability
     plot_morse_reachability(lc, ap, fname; A=nothing, title="", figw=nothing, figh=nothing, pv=false)
 
 Hasse-style diagram of *eventual* reachability between the Morse-vector
-strata of AP^d(X), i.e. the multi-step generalization of `plot_morse_strata`.
+strata of AP^d(X), i.e., the multi-step generalization of `plot_morse_strata`.
 An edge `M2 -> M1` here means some element of `AP_{M2}` reaches `AP_{M1}`
 via a chain of atomic refinements of any length (`stratum_reachability`),
 not just a single one (`stratum_adjacency`). Nodes are laid out exactly as

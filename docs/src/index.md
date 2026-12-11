@@ -13,7 +13,7 @@ generalizes Forman vector fields, which were originally introduced to study
 Morse theory in a discrete combinatorial setting.
 
 !!! note
-    This documentation is also available in PDF format: [ConleyDynamics.pdf](ConleyDynamics.pdf).
+    This documentation is also available in PDF format, see [ConleyDynamics.pdf](ConleyDynamics.pdf).
 
 ## Features
 

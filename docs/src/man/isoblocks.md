@@ -360,7 +360,7 @@ mouth consists of the edge and its two vertices, which is closed. For
 the criterion `:cells` the first option is better, since it removes one
 additional cell per edge instead of two. The optimal block therefore
 removes 20 triangles in addition to ``B,`` which reduces the area from
-8 to 7.857:
+8 to 7.857.
 
 ![Cells removed for the weight :cells](img/isoblock_delaunay_cells.png)
 
@@ -533,7 +533,7 @@ figure is created with [`plot_cells3d!`](@ref), see
 which are not in the block, namely ``B`` in vermillion and the
 collar in reddish purple, together with ``A`` in green. The two
 panels use the same viewing direction and the same axis limits, so that
-one can see how the collar wraps around ``B{:}``
+one can see how the collar wraps around ``B.``
 
 ![An isolating block in three dimensions](img/isoblock_spatial.png)
 

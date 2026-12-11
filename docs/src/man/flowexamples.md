@@ -115,7 +115,7 @@ of the Morse sets in the following way.
 With every interval ``\mathcal{I}`` of the Morse decomposition one
 can assign a smallest isolated invariant set ``X_{\mathcal{I}}
 \subset X`` which describes the complete dynamics within and
-between the Morse sets in ``\mathcal{I}.`` In fact, in can be
+between the Morse sets in ``\mathcal{I}.`` In fact, it can be
 characterized as follows.
 
 - The set ``X_{\mathcal{I}}`` consists of all cells in the 

@@ -249,7 +249,7 @@ Create an image of a planar simplicial complex from an `EuclideanComplex`.
 The vertex positions for every cell are taken directly from `ec.coords[k]`,
 which stores the complete vertex coordinates for each cell `k`. This means
 the function works correctly even when some vertices are no longer present
-as cells in the complex (e.g. after subcomplex creation), as long as the
+as cells in the complex (e.g., after subcomplex creation), as long as the
 higher-dimensional cells still carry their coordinates.
 """
 function plot_planar_simplicial(ec::EuclideanComplex,

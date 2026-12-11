@@ -356,7 +356,7 @@ if ``N`` is an isolating set for an isolated invariant set ``S,``
 then any closed set ``S \subset M \subset N`` also isolates ``S.``
 Thus, the closure ``\mathrm{cl}\, S`` is the smallest isolating
 set for ``S.`` With these observations in mind, one obtains
-the following result from [lipinski:etal:23a](@cite):
+the following result from [lipinski:etal:23a](@cite).
 
 !!! danger "Theorem: Characterization of isolated invariant sets"
     An invariant set ``S \subset X`` is an isolated invariant set,
@@ -578,7 +578,7 @@ associated with the multivalued flow map ``\Pi_{\mathcal{V}} :
 X \multimap X`` which contain essential solutions. The
 associated *Conley-Morse graph* is the partial order induced
 on ``\mathcal{M}`` by the existence of connections, and
-represented as a directed graph labelled with the Conley indices
+represented as a directed graph labeled with the Conley indices
 of the isolated invariant sets in ``\mathcal{M}`` in terms of
 their Poincare polynomials.
 
@@ -945,7 +945,7 @@ can therefore benefit from starting Julia with `julia --threads N` for some suit
 number of threads `N`.
 
 The following two examples illustrate how the runtime characteristics differ depending
-on the problem size. The timings were obtained on a standard laptop; exact results will
+on the problem size. The timings were obtained on a standard laptop. Exact results will
 vary by machine, but the relative scaling behavior is representative.
 
 ### Small Complexes

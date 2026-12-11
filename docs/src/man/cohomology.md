@@ -808,12 +808,16 @@ arises from the cocycle in an intuitive way. An integral cocycle
 ``\alpha`` already describes a map to the circle, but a very poor one.
 Think of ``\alpha`` as a wall, as in the section on
 [Measuring Holes with Functions](@ref), and place all vertices of the
-complex at the angle zero. Then a loop around the hole still has to make
-one full turn around the circle, but it makes this turn all at once,
-namely when it crosses the wall. Away from the wall the loop does not
-move at all. In other words, the increments of this map are the values
-of ``\alpha,`` which are zero away from the wall and plus or minus one on
-its edges.
+complex at the angle zero. Every edge away from the wall is mapped to
+this single point, while every edge of the wall is wrapped once around
+the circle, in the direction given by the sign of ``\alpha.`` Then a
+loop around the hole still has to make one full turn around the circle,
+but it makes this turn all at once, namely when it crosses the wall.
+Away from the wall the loop does not move at all. In other words, the
+change of the angle along an edge is the value of ``\alpha,`` which is
+zero away from the wall and plus or minus one on its edges. This map
+does not have small increments in the sense of the above definition,
+since the edges of the wall go all the way around the circle.
 
 Now imagine that the vertices are beads which can slide along a circular
 wire, and that every edge is a rubber band which connects two beads.
@@ -826,13 +830,18 @@ own neighbors, and so on, until the tension is distributed over the
 whole complex. In the equilibrium, every bead sits at the average of
 the positions of its neighbors, where a neighbor on the other side of
 the wall counts as one full turn ahead or behind. The full turn which
-was concentrated on the wall at the beginning is now spread evenly
-around the hole. Along a loop of ``m`` edges around the hole, every
+was concentrated on the wall at the beginning is now spread out
+around the whole hole. Along a loop of ``m`` edges around the hole, every
 edge carries roughly ``1/m`` of the turn. The beads move continuously,
 and therefore the number of turns along a closed loop cannot change
 while they move. Thus, the equilibrium describes a map in the same
 homotopy class, and the positions of the beads in the equilibrium are
-the circular coordinates.
+the circular coordinates. Strictly speaking, this requires that no
+rubber band remains stretched by half a turn or more, since otherwise
+the short arc between its endpoints goes the other way around the
+circle. This is the assumption of the theorem on the winding numbers of
+circular coordinates below, and on fine meshes it is satisfied by a
+wide margin.
 
 ![The relaxation of the beads on the annulus from the beginning of the chapter, with the cocycle (black). All vertices start at the angle zero, and in every step each vertex moves to the average of its neighbors (from left to right after 0, 10, 100, and 2000 steps)](img/coh_circular_relax.png)
 
@@ -856,14 +865,15 @@ picture. The real-valued function ``f`` describes how far every bead
 has moved, measured in full turns, and the rubber band on an edge ``e``
 with ``\partial e = w - v`` is stretched by
 ``\alpha(e) + f(w) - f(v)`` turns. Its energy is proportional to the
-square of this length, the weights ``\omega_e`` play the role of the
+square of this stretch, the weights ``\omega_e`` play the role of the
 stiffness of the rubber bands, and the equilibrium minimizes the total
-energy. The condition that every bead sits at the average of its
-neighbors is the normal equation of this minimization problem. There is
+energy. The condition that every bead sits at the weighted average of
+the positions of its neighbors, with the weights ``\omega_e,`` is the
+normal equation of this minimization problem. There is
 also an electrical version of the same picture. If every edge is a
 resistor and a battery of voltage one is inserted along the wall, then
-a current flows around the hole. The function ``f`` is the electric
-potential, the harmonic representative ``\alpha_h`` defined below gives
+a current flows around the hole. The function ``f`` is, up to its sign,
+the electric potential, the harmonic representative ``\alpha_h`` defined below gives
 the voltage drops along the edges, and its vanishing weighted sums at
 the vertices express Kirchhoff's current law. This electrical point of
 view helps to predict where the coordinate changes quickly, as we will
@@ -942,7 +952,7 @@ for all edges of ``z,`` and therefore
    = \langle \alpha, z \rangle .
 ```
 The harmonic smoothing spreads the jump of size one of the cocycle
-``\alpha`` evenly over the whole loop, and for fine meshes the values of
+``\alpha`` over the whole loop, and for fine meshes the values of
 ``\alpha_h`` are therefore small. A loop of ``m`` edges around the hole
 receives increments of roughly ``1/m.`` Thus, the assumption of the
 theorem is usually satisfied by a wide margin, and the circular
@@ -1087,10 +1097,10 @@ shown in the figure of the torus coordinates, together with the two
 cocycles in black. The edges of a cocycle on the left and right sides,
 or on the top and bottom sides, of the square are the same edges of the
 torus, and they are drawn on both sides. The first cocycle is a zigzag
-of vertical and diagonal edges, which every horizontal loop crosses
-once, while the vertical loops do not cross it at all. The second
-cocycle is a staircase of horizontal and vertical edges, which every
-horizontal loop and every vertical loop crosses once. In both panels,
+of horizontal and diagonal edges. Every horizontal loop uses exactly one
+of its edges, while the vertical loops use none of them. The second
+cocycle is a staircase of horizontal and vertical edges, and every
+horizontal loop and every vertical loop uses exactly one of its edges. In both panels,
 the cocycle lies across the direction in which the coordinate changes,
 and the coordinate makes one full turn between one side of the cocycle
 and the other. As on the annulus, the coordinate does not jump at the

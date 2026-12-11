@@ -66,7 +66,7 @@ and all successive pairs are added as directed constraint edges to
 
 The three-argument form takes an existing `segments::Set{Tuple{Int,Int}}`
 and extends it. The two-argument form is a convenience wrapper that
-initialises `segments` as an empty set; use it when adding the first
+initializes `segments` as an empty set. Use it when adding the first
 constraint curve after [`delaunay_points_bnd_rectangle`](@ref).
 
 Returns the updated `(points, segments)`.
@@ -147,7 +147,7 @@ input curves may intersect each other or have collinear overlaps.
 into a non-crossing arrangement, then appends the resulting vertices and
 edges to the existing `points` and `segments`.
 
-The two-argument form is a convenience wrapper that initialises `segments`
+The two-argument form is a convenience wrapper that initializes `segments`
 as an empty set. The three-argument form takes an existing
 `segments::Set{Tuple{Int,Int}}` and extends it.
 

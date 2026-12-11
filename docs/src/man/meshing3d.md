@@ -722,7 +722,7 @@ Only [`tetgen_mesh`](@ref) and [`create_simplicial_delaunay3d`](@ref)
 require `TetGen.jl`, which has to be installed and loaded as described
 in [Loading the Required Packages](@ref meshing3d_loading). Note that
 `TetGen` is distributed under the GNU Affero General Public License, see
-[Licences of the Meshing Backends](@ref) below.
+[Licenses of the Meshing Backends](@ref) below.
 
 ### Describing a Domain
 
@@ -1410,7 +1410,7 @@ constraints, and the same internal error occurs for quality bounds which
 intersecting facets, it writes the debugging files
 `tetgen-tmpfile_skipped.node` and `tetgen-tmpfile_skipped.face` into the
 current directory. Since they are of no use without the `TetGen` command
-line tools, [`tetgen_mesh`](@ref) removes them again; files with these
+line tools, [`tetgen_mesh`](@ref) removes them again. Files with these
 names which existed before the call are not touched. The second typical
 failure is a mesh without any tetrahedra, which happens if the outer
 boundary is not closed, or if a hole point does not lie in an enclosed
@@ -1545,8 +1545,8 @@ track of the resulting pieces, see
 [Intersecting Constraint Surfaces](@ref) and
 [Common Refinements of Several Objects](@ref) below.
 
-The extension provides five functions: [`gmsh_to_simplicial`](@ref)
-converts the mesh of the current `Gmsh` model into an
+The extension provides five functions. The function
+[`gmsh_to_simplicial`](@ref) converts the mesh of the current `Gmsh` model into an
 [`EuclideanComplex`](@ref), [`gmsh_marker_cells`](@ref) finds the cells
 of physical groups and entities, [`gmsh_common_refinement`](@ref)
 splits intersecting objects along their intersections and keeps track
@@ -1561,7 +1561,7 @@ assume that `Gmsh.jl` has been installed and loaded with
 `using Gmsh: gmsh` and `using ConleyDynamics`, as described in
 [Loading the Required Packages](@ref meshing3d_loading). Note that
 `Gmsh` is distributed under the GNU General Public License, see
-[Licences of the Meshing Backends](@ref) below.
+[Licenses of the Meshing Backends](@ref) below.
 
 ### Basic Usage
 
@@ -2291,22 +2291,22 @@ Morse set with the Conley index of an attractor.
 
 ![Morse sets of a vector field with a periodic orbit in a ball meshed by Gmsh](img/meshing3d_cycle.png)
 
-## Licences of the Meshing Backends
+## Licenses of the Meshing Backends
 
 [ConleyDynamics.jl](https://almost6heads.github.io/ConleyDynamics.jl)
-itself is distributed under the MIT licence. The meshing backends
+itself is distributed under the MIT license. The meshing backends
 `TetGen.jl` and `Gmsh.jl` are optional weak dependencies, which have to
 be installed and loaded separately by the user, and they are distributed
-under different licences.
+under different licenses.
 
 * [TetGen](https://wias-berlin.de/software/tetgen/) is distributed under
   the GNU Affero General Public License, version 3 (AGPLv3). Commercial
-  licences are available from its author.
+  licenses are available from its author.
 * [Gmsh](https://gmsh.info) is distributed under the GNU General Public
   License, version 2 or later, with some exceptions described on its web
   page.
 
 For computations and publications based on the generated meshes, these
-licences place no restrictions on the user. However, anyone who
+licenses place no restrictions on the user. However, anyone who
 redistributes software which includes or links to `TetGen` or `Gmsh`
-should check the respective licence terms.
+should check the respective license terms.

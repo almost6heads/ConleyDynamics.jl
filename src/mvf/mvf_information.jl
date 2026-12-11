@@ -10,7 +10,7 @@ the multivector field. The function returns the information in the form of
 a `Dict{String,Any}`. You can use the command `keys` to see the keyset of
 the return dictionary.
 - `"N mv"`: Number of multivectors
-- `"N critical"`: Number of critcal multivectors
+- `"N critical"`: Number of critical multivectors
 - `"N regular"`: Number of regular multivectors
 - `"Lengths critical"`: Length distribution of critical multivectors
 - `"Lengths regular"`: Length distribution of regular multivectors

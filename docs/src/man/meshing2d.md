@@ -74,7 +74,7 @@ package computes Delaunay triangulations of planar point sets, optionally with
 constrained edges and boundary curves. Of the five functions provided by
 the extension, the following three form the basic workflow.
 
-* [`delaunay_points_bnd_rectangle`](@ref) — initialise a point list and
+* [`delaunay_points_bnd_rectangle`](@ref) — initialize a point list and
   outer boundary for a rectangular domain,
 * [`delaunay_points_add_segment`](@ref) — append constraint curves (closed
   or open) to that point list, and
@@ -154,11 +154,11 @@ Such constraint curves can be generated as follows.
 point list and records successive point pairs as constrained edges. A curve
 is passed as a `Vector{Vector{<:Real}}` of `[x, y]` coordinates. If the
 first and last entries coincide (within a tolerance of `1e-9`), the curve is
-treated as *closed* and no duplicate endpoint is stored; otherwise it is
+treated as *closed* and no duplicate endpoint is stored. Otherwise, it is
 treated as *open*.
 
-The function has two calling forms. The two-argument form initialises a
-fresh segment set and is convenient for the first constraint curve; the
+The function has two calling forms. The two-argument form initializes a
+fresh segment set and is convenient for the first constraint curve, and the
 three-argument form extends an existing `segments::Set{Tuple{Int,Int}}`.
 
 ```julia
@@ -366,7 +366,7 @@ sub-segments are then appended to the existing point list and constraint-edge
 set exactly as `delaunay_points_add_segment` would.
 
 The function signature mirrors that of `delaunay_points_add_segment`. The
-two-argument form initialises a fresh segment set, and the three-argument
+two-argument form initializes a fresh segment set, and the three-argument
 form extends an existing one. An optional keyword argument `verbose=true`
 prints a brief summary of the splitting process.
 

@@ -22,7 +22,7 @@ in three dimensions, such as a triangulated surface. By default, only the
 boundary surface of the tetrahedra is shown, semi-transparent, together
 with its edges.
 
-Optional keyword arguments.
+The optional keyword arguments are as follows.
 - `pdim::Vector{Bool}=[false,true,true,true]`: which cell dimensions
   (0, 1, 2, 3) to draw. Three-dimensional cells are drawn as surfaces.
 - `hull_only::Bool=true`: draw only the boundary surface of the
@@ -97,7 +97,7 @@ tetrahedra in the Morse set as triangles, edges which are not faces of
 higher-dimensional cells as thick lines, and isolated vertices as
 spheres.
 
-Optional keyword arguments.
+The optional keyword arguments are as follows.
 - `ci::Bool=false`: color the Morse sets by their Conley index.
 - `addcritical::Bool=false`: cells which do not belong to any Morse set
   are shown as additional singleton Morse sets.
@@ -160,7 +160,7 @@ in the same way as a Morse set in `plot_simplicial3d_morse`, on top of
 the faint background complex. This is useful for checking the
 multivectors created by `create_spatial_mvf`.
 
-Optional keyword arguments.
+The optional keyword arguments are as follows.
 - `color=colorant"darkorange"`: the color of the multivector.
 - `alpha`, `bgalpha`, `pdim`, `hull_only`, `clip`, `linewidth`,
   `markersize`: as for `plot_simplicial3d_morse`.
@@ -216,7 +216,7 @@ different colors whenever the palette is large enough. Since
 multivectors fill the complex, such plots are only readable for small
 complexes, or together with the `clip` keyword.
 
-Optional keyword arguments.
+The optional keyword arguments are as follows.
 - `colors=nothing`: the color palette. By default, twelve light
   distinguishable colors are used.
 - `ci::Bool=false`: color each multivector by its Conley index instead.
@@ -276,7 +276,7 @@ according to their dimension, in the same way as a Morse set in
 three-dimensional plotting functions, and it can be used to add further
 cell subsets to a plot, such as exit sets or constraint surfaces.
 
-Optional keyword arguments.
+The optional keyword arguments are as follows.
 - `color=colorant"darkorange"`: the color of the cells.
 - `alpha::Real=1.0`: opacity of the faces.
 - `pdim::Vector{Bool}=[true,true,true,true]`: which cell dimensions to draw.
